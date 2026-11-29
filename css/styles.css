@@ -7145,3 +7145,8 @@ body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-log-legend { color
 body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-log-big { color: #ffffff; }
 body.simple-mode .prayer-log-big { font-size: 24px; }
 body.simple-mode .prayer-log-cell { font-size: 14px; }
+
+/* The install prompt is phone-only (styled in the mobile block); never show it on desktop */
+@media (min-width: 769px) {
+    .install-nudge { display: none !important; }
+}
