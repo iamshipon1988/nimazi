@@ -1,0 +1,21 @@
+name = "nimazi-push"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Check every minute for prayers that have just started
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nimazi-push"
+database_id = "00e20b16-25cd-415c-808e-a4c3b75a9bcd"
+
+[vars]
+VAPID_PUBLIC_KEY = "BEATgzaG9GDVnsd3A02rYZBTtpYNt0eXP-bRWdj3pQI3rJs5PVVTGO8ZM34_KLNqiqVWR4My-qxL6L8qIfYMFcA"
+VAPID_SUBJECT = "https://nimazi.com"
+ALLOWED_ORIGINS = "https://nimazi.com,https://www.nimazi.com"
+MAX_SENDS_PER_RUN = "40"
+MAX_REFILLS_PER_RUN = "3"
+
+# VAPID_PRIVATE_KEY is a secret: npx wrangler secret put VAPID_PRIVATE_KEY

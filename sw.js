@@ -10,7 +10,7 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v10';
+const CACHE_VERSION = 'nimazi-v13';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [
@@ -29,6 +29,7 @@ const APP_SHELL = [
     'js/settings.js',
     'js/qibla.js',
     'js/geomag.js',
+    'js/push.js',
     'assets/images/bg-green-mobile.jpg',
     'assets/images/bg-ramadan.jpg',
     'assets/images/bg-kids.jpg',
@@ -120,8 +121,28 @@ function withTimeout(promise, ms) {
 
 // ==================== NOTIFICATIONS ====================
 
+// Prayer alert from the push server (push-server/). Payload:
+// { title, body, tag, url: "index.html?athan=<Prayer>", prayer }
+self.addEventListener('push', (event) => {
+    let data = {};
+    try { data = event.data ? event.data.json() : {}; } catch (e) { /* plain text or empty */ }
+
+    const options = {
+        body: data.body || 'Tap to open Nimazi.',
+        icon: 'assets/favicon/web-app-manifest-192x192.png',
+        badge: 'assets/favicon/favicon-96x96.png',
+        data: { url: data.url || 'index.html' },
+        vibrate: [200, 100, 200],
+    };
+    // Same tag as the app's own alert, so the two never show twice
+    if (data.tag) { options.tag = data.tag; options.renotify = true; }
+
+    event.waitUntil(self.registration.showNotification(data.title || 'Prayer time', options));
+});
+
 self.addEventListener('notificationclick', (event) => {
     event.notification.close();
+    const target = new URL((event.notification.data && event.notification.data.url) || 'index.html', self.registration.scope).href;
 
     event.waitUntil((async () => {
         const allClients = await self.clients.matchAll({
@@ -131,16 +152,14 @@ self.addEventListener('notificationclick', (event) => {
 
         for (const client of allClients) {
             if ('focus' in client) {
-                client.focus();
-                if ('navigate' in client && event.notification.data && event.notification.data.url) {
-                    client.navigate(event.notification.data.url);
-                }
+                await client.focus();
+                if ('navigate' in client) await client.navigate(target);
                 return;
             }
         }
 
         if (self.clients.openWindow) {
-            await self.clients.openWindow((event.notification.data && event.notification.data.url) || './index.html');
+            await self.clients.openWindow(target);
         }
     })());
 });

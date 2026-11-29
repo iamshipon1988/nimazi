@@ -28,7 +28,7 @@ let pendingAdjustments = {};   // edited copy of settings.adjustments, saved on 
     document.getElementById('methodSelect').addEventListener('change', showDetectedMethod);
 
     registerNimaziServiceWorker();
-    updateNotificationPermissionUI();
+    updateAlertsUI();
 })();
 
 // Wire up shared autocomplete (utils.js)
@@ -73,32 +73,44 @@ function cancelSettings() {
     history.back();
 }
 
-function saveSettings() {
+// Settings as currently entered in the form (not yet saved)
+function readSettingsForm() {
     const input = document.getElementById('locationInput');
-    const location = input.value.trim();
-    const theme = document.getElementById('themeSelect').value;
-    const athan = document.getElementById('athanSelect').value;
-    const athanLength = document.getElementById('athanLengthSelect').value;
+    const methodValue = document.getElementById('methodSelect').value;
+    return {
+        ...loadSettingsFromStorage(),
+        location:     input.value.trim(),
+        lat:          input.dataset.lat ? parseFloat(input.dataset.lat) : null,
+        lng:          input.dataset.lng ? parseFloat(input.dataset.lng) : null,
+        locationType: input.dataset.locationType || 'address',
+        theme:        document.getElementById('themeSelect').value,
+        athan:        document.getElementById('athanSelect').value,
+        athanLength:  document.getElementById('athanLengthSelect').value,
+        method:       methodValue === 'auto' ? 'auto' : Number(methodValue),
+        school:       Number(document.getElementById('schoolSelect').value),
+        adjustments:  { ...pendingAdjustments },
+    };
+}
 
-    if (!location) {
+async function saveSettings() {
+    const next = readSettingsForm();
+
+    if (!next.location) {
         alert('Please enter a location to see prayer times');
         return;
     }
 
-    const lat          = input.dataset.lat ? parseFloat(input.dataset.lat) : null;
-    const lng          = input.dataset.lng ? parseFloat(input.dataset.lng) : null;
-    const locationType = input.dataset.locationType || 'address';
+    saveSettingsToStorage(next);
 
-    const methodValue = document.getElementById('methodSelect').value;
-    const method      = methodValue === 'auto' ? 'auto' : Number(methodValue);
-    const school      = Number(document.getElementById('schoolSelect').value);
-    const adjustments = { ...pendingAdjustments };
-
-    saveSettingsToStorage({
-        ...loadSettingsFromStorage(),
-        location, lat, lng, locationType, theme, athan, athanLength,
-        method, school, adjustments,
-    });
+    // Prayer alerts follow the new location / calculation settings
+    if (next.pushAlerts && typeof syncPushAlerts === 'function') {
+        const btn = document.querySelector('.settings-save-button');
+        if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+        await Promise.race([
+            syncPushAlerts(next, { force: true }).catch(err => console.warn('Alert sync failed:', err)),
+            new Promise(resolve => setTimeout(resolve, 5000)),
+        ]);
+    }
 
     // Navigate to prayer times so the app refreshes with new settings
     window.location.href = 'index.html';
@@ -144,6 +156,76 @@ function previewAthan() {
         window.clearTimeout(audio._previewStopTimer);
         previewButton.textContent = '🔊 Play';
     };
+}
+
+// ==================== PRAYER ALERTS ====================
+
+function pushAlertsAvailable() {
+    return typeof pushConfigured === 'function' && pushConfigured() && pushSupported();
+}
+
+function onAlertsButton() {
+    return pushAlertsAvailable() ? togglePushAlerts() : requestPrayerNotifications();
+}
+
+async function updateAlertsUI(message) {
+    if (!pushAlertsAvailable()) return updateNotificationPermissionUI();
+
+    const button = document.getElementById('notificationPermissionButton');
+    const status = document.getElementById('notificationStatus');
+    const s = loadSettingsFromStorage();
+    button.disabled = false;
+
+    if (pushNeedsHomeScreen()) {
+        button.disabled = true;
+        button.textContent = 'Add to Home Screen First';
+        status.textContent = 'On iPhone and iPad, prayer alerts work once Nimazi is on your Home Screen: tap Share, then “Add to Home Screen”, and open Nimazi from there.';
+        return;
+    }
+    if (Notification.permission === 'denied') {
+        button.disabled = true;
+        button.textContent = 'Notifications Blocked';
+        status.textContent = 'Notifications are blocked for Nimazi. Allow them in your browser or iPhone settings, then come back here.';
+        return;
+    }
+
+    const sub = await currentPushSubscription().catch(() => null);
+    const on = s.pushAlerts && sub && Notification.permission === 'granted';
+    button.textContent = on ? 'Turn Off Prayer Alerts' : 'Turn On Prayer Alerts';
+    status.textContent = message || (on
+        ? 'On. You’ll get a notification at each prayer, even when Nimazi is closed. Tap it to hear the Athan.'
+        : 'Get a notification at each prayer time, even when Nimazi is closed. Tap it to hear the Athan.');
+}
+
+async function togglePushAlerts() {
+    const button = document.getElementById('notificationPermissionButton');
+    const status = document.getElementById('notificationStatus');
+    const saved = loadSettingsFromStorage();
+    const sub = await currentPushSubscription().catch(() => null);
+    button.disabled = true;
+
+    try {
+        if (saved.pushAlerts && sub) {
+            button.textContent = 'Turning off…';
+            await disablePushAlerts();
+            saveSettingsToStorage({ ...saved, pushAlerts: false });
+            await updateAlertsUI('Prayer alerts are off for this device.');
+        } else {
+            const form = readSettingsForm();
+            if (!form.location) throw new Error('Enter your city first.');
+            button.textContent = 'Turning on…';
+            const result = await enablePushAlerts(form);
+            saveSettingsToStorage({ ...saved, pushAlerts: true });
+            const next = result && result.next ? ` Next: ${result.next.prayer} at ${result.next.label}.` : '';
+            await updateAlertsUI(`On. You’ll get a notification at each prayer, even when Nimazi is closed.${next}`);
+        }
+    } catch (err) {
+        console.warn('Prayer alerts:', err);
+        await updateAlertsUI();
+        status.textContent = err.message || 'Couldn’t change prayer alerts. Please try again.';
+    } finally {
+        button.disabled = false;
+    }
 }
 
 function updateNotificationPermissionUI() {

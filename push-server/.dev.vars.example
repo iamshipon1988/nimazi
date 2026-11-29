@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local development (npm run dev). Never commit .dev.vars.
+VAPID_PUBLIC_KEY=
+VAPID_PRIVATE_KEY=
+# Allow subscriptions pointing at a fake push service on localhost (testing only)
+DEV_ALLOW_LOCAL_PUSH=1
+ALLOWED_ORIGINS=http://localhost:3000,http://localhost:8099

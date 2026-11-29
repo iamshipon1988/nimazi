@@ -6653,3 +6653,109 @@ body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.preview-athan-button,
 body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .adjust-btn {
     border-color: rgba(255, 255, 255, 0.6);
 }
+
+/* Guide: optional (ghair mu'akkadah) Sunnah marker under the Rakat table */
+body .optional-mark { color: var(--ui-accent); font-weight: 700; margin-left: 1px; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .optional-mark { color: #f4d571; }
+body .guide-table-note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ui-muted);
+    margin: 8px 2px 4px;
+}
+body .guide-table-note em { font-style: italic; color: inherit; font-weight: 400; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .guide-table-note { color: rgba(255, 255, 255, 0.8); }
+body.simple-mode .guide-table-note { font-size: 15px; color: var(--s-text); }
+
+/* ============================================================
+   ATHAN MODE — home screen on/off control
+   ============================================================ */
+body .athan-mode {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    text-align: left;
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--ui-text);
+    background: var(--ui-surface);
+    border: 1.5px solid var(--ui-border);
+    border-radius: 16px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-backdrop-filter: var(--ui-blur);
+    backdrop-filter: var(--ui-blur);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+body .athan-mode:active { transform: scale(0.99); }
+
+body .athan-mode-icon { font-size: 26px !important; color: var(--ui-muted); flex-shrink: 0; }
+body .athan-mode-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+body .athan-mode-text strong { font-size: 16px; font-weight: 700; color: var(--ui-text); }
+body .athan-mode-text span   { font-size: 13px; line-height: 1.35; color: var(--ui-muted); }
+
+/* Switch */
+body .athan-mode-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 46px;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(127, 127, 127, 0.35);
+    transition: background-color 0.2s ease;
+}
+body .athan-mode-switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+body .athan-mode.is-on { border-color: var(--ui-accent); }
+body .athan-mode.is-on .athan-mode-icon { color: var(--ui-accent); }
+body .athan-mode.is-on .athan-mode-switch { background: var(--ui-accent); }
+body .athan-mode.is-on .athan-mode-switch::after { transform: translateX(18px); }
+body .athan-mode.needs-tap { border-style: dashed; border-color: var(--ui-accent); }
+body .athan-mode.needs-tap .athan-mode-icon { color: var(--ui-accent); }
+
+/* Green theme: beat the mobile "everything transparent" rule (see button fixes) */
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.athan-mode) {
+    background: rgba(10, 30, 18, 0.45) !important;
+    border-color: rgba(255, 255, 255, 0.22);
+}
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.athan-mode-switch) { background: rgba(255, 255, 255, 0.28) !important; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.athan-mode-switch)::after { background: #ffffff !important; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .athan-mode-text span { color: rgba(255, 255, 255, 0.78); }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.athan-mode.is-on, .athan-mode.needs-tap) { border-color: #f4d571; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .athan-mode.is-on .athan-mode-icon,
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .athan-mode.needs-tap .athan-mode-icon { color: #f4d571; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .athan-mode.is-on :is(.athan-mode-switch) { background: #f4d571 !important; }
+
+/* Kids on phones: see-through cards with white text */
+@media (max-width: 768px) {
+    body.kids-mode .athan-mode { background: rgba(0, 0, 0, 0.3); border-color: rgba(255, 255, 255, 0.5); }
+    body.kids-mode .athan-mode-text strong,
+    body.kids-mode .athan-mode-text span,
+    body.kids-mode .athan-mode-icon { color: #ffffff; }
+    body.kids-mode .athan-mode.is-on .athan-mode-switch { background: #ffffff; }
+    body.kids-mode .athan-mode.is-on .athan-mode-switch::after { background: #009B9E; }
+}
+
+body.simple-mode .athan-mode-text strong { font-size: 18px; }
+body.simple-mode .athan-mode-text span   { font-size: 15px; }
+
+/* Desktop: the control sits inside the wider layout */
+@media (min-width: 769px) {
+    body .athan-mode { max-width: 520px; margin: 0 auto 16px; }
+}
+@media (max-width: 768px) {
+    body.kids-mode .athan-mode.is-on .athan-mode-icon { color: #ffffff; }
+}

@@ -14,6 +14,8 @@ const DEFAULT_SETTINGS = Object.freeze({
     theme: 'auto',            // auto, default, ramadan, kids, simple
     athan: 'default',         // Athan voice file name (athan/<name>.mp3)
     athanLength: 'full',      // full or short (15 seconds)
+    athanMode: false,         // home screen "Athan on" switch (keeps the screen awake)
+    pushAlerts: false,        // prayer alerts when Nimazi is closed (push server)
 
     // Prayer time calculation (sent to the Aladhan API)
     method: 'auto',           // 'auto' = local authority picked by Aladhan, or a method id (see settings.html)

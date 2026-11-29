@@ -1141,16 +1141,18 @@ document.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 document.addEventListener('pointerdown', () => {
-    unlockAthanAudio();
+    unlockAthanAudio().then(renderAthanMode);
 }, { passive: true });
 
 document.addEventListener('keydown', () => {
-    unlockAthanAudio();
+    unlockAthanAudio().then(renderAthanMode);
 }, { passive: true });
 
 document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
         checkPrayerTime();
+        // The browser drops the wake lock when the page is hidden; take it back.
+        if (settings.athanMode) requestWakeLock().then(renderAthanMode);
     }
 });
 
@@ -1262,10 +1264,34 @@ function playAthan(prayerName, prayerTime) {
 
     // Play audio
     audio.currentTime = 0;
+    setPrayerModalButton('stop');
     scheduleAthanStop(stopAthan);
     audio.play().catch(error => {
-        console.error('Error playing athan:', error);
+        // Browsers block sound until the user has tapped the page (e.g. when
+        // opened from a notification). Offer a one-tap "Play Athan" instead.
+        console.warn('Athan playback blocked:', error);
+        setPrayerModalButton('play');
     });
+}
+
+function setPrayerModalButton(mode) {
+    const btn = document.getElementById('prayerModalButton');
+    if (!btn) return;
+    if (mode === 'play') {
+        btn.textContent = 'Play Athan';
+        btn.onclick = () => {
+            const audio = document.getElementById('athanAudio');
+            audio.muted = false;
+            audio.play().then(() => {
+                athanAudioUnlocked = true;
+                setPrayerModalButton('stop');
+                renderAthanMode();
+            }).catch(err => console.warn('Athan playback failed:', err));
+        };
+    } else {
+        btn.textContent = 'Stop Athan';
+        btn.onclick = stopAthan;
+    }
 }
 
 // Stop athan and close modal
@@ -1398,6 +1424,11 @@ async function unlockAthanAudio() {
 
     const audio = document.getElementById('athanAudio');
     if (!audio) return;
+
+    // Don't touch the element while the Athan pop-up is open or audio is
+    // playing: this muted play/pause would cut off a real "Play Athan" tap.
+    const prayerModal = document.getElementById('prayerModal');
+    if (!audio.paused || (prayerModal && prayerModal.classList.contains('show'))) return;
 
     updateAthanAudioSource();
 
@@ -1554,3 +1585,100 @@ function dismissInstallNudge() {
 
 showInstallNudge();
 
+
+// ==================== ATHAN MODE ====================
+//
+// Browsers only play sound after the user has tapped the page, and they
+// pause pages that aren't on screen. "Athan mode" makes both explicit:
+// one tap unlocks the audio, and the screen is kept awake (Wake Lock API)
+// so the Athan plays at every prayer while Nimazi stays open.
+
+let wakeLock = null;
+
+async function requestWakeLock() {
+    if (!('wakeLock' in navigator) || document.hidden) return false;
+    if (wakeLock) return true;
+    try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; renderAthanMode(); });
+        return true;
+    } catch (e) {
+        console.warn('Wake lock unavailable:', e);
+        return false;
+    }
+}
+
+function releaseWakeLock() {
+    if (wakeLock) wakeLock.release().catch(() => {});
+    wakeLock = null;
+}
+
+async function toggleAthanMode() {
+    const fullyOn = settings.athanMode && athanAudioUnlocked;
+    if (fullyOn) {
+        settings.athanMode = false;
+        releaseWakeLock();
+    } else {
+        settings.athanMode = true;
+        await unlockAthanAudio();
+        await requestWakeLock();
+    }
+    saveSettingsToStorage({ ...loadSettingsFromStorage(), athanMode: settings.athanMode });
+    renderAthanMode();
+}
+
+function renderAthanMode() {
+    const btn = document.getElementById('athanModeButton');
+    if (!btn) return;
+    const on = settings.athanMode && athanAudioUnlocked;
+    const needsTap = settings.athanMode && !athanAudioUnlocked;
+
+    btn.classList.toggle('is-on', on);
+    btn.classList.toggle('needs-tap', needsTap);
+    btn.setAttribute('aria-pressed', String(on));
+    document.getElementById('athanModeIcon').textContent = on ? 'volume_up' : needsTap ? 'touch_app' : 'volume_off';
+    document.getElementById('athanModeTitle').textContent =
+        on ? 'Athan is on' : needsTap ? 'Tap to turn the Athan back on' : 'Turn on the Athan';
+    document.getElementById('athanModeSub').textContent =
+        on ? (wakeLock ? 'Screen stays awake while Nimazi is open' : 'Keep Nimazi open on screen')
+           : needsTap ? 'Your browser needs a tap each time Nimazi opens'
+           : 'Plays at each prayer while Nimazi is open';
+}
+
+if (settings.athanMode) requestWakeLock().then(renderAthanMode);
+renderAthanMode();
+
+// ==================== OPENED FROM A PRAYER ALERT ====================
+//
+// Push alerts open index.html?athan=<Prayer>. Once times are loaded, show the
+// prayer pop-up and play the Athan (or offer "Play Athan" if the browser
+// blocks sound until a tap).
+
+(function handleAthanDeepLink() {
+    const params = new URLSearchParams(location.search);
+    const prayer = params.get('athan');
+    if (!prayer || !PRAYER_INFO[prayer]) return;
+    history.replaceState(null, '', location.pathname);   // don't replay on refresh
+
+    const started = Date.now();
+    const timer = setInterval(() => {
+        if (prayerTimesData && prayerTimesData[prayer]) {
+            clearInterval(timer);
+            const time = prayerTimesData[prayer].split(' ')[0];
+            const at = parsePrayerTimeToday(time, new Date());
+            // Only if the prayer started within the last 30 minutes
+            if (at && Date.now() >= at.getTime() - 60 * 1000 && Date.now() - at.getTime() < 30 * 60 * 1000) {
+                lastAnnouncedPrayer = prayer;
+                playAthan(prayer, time);
+            }
+        } else if (Date.now() - started > 15000) {
+            clearInterval(timer);
+        }
+    }, 250);
+})();
+
+// Keep the push server in step if the browser rotated this device's push
+// subscription (no-op unless prayer alerts are on; see js/push.js).
+if (typeof syncPushAlerts === 'function') {
+    syncPushAlerts(settings).catch(err => console.warn('Prayer alert sync failed:', err));
+}

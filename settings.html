@@ -15,7 +15,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=10" rel="stylesheet">
+<link href="css/styles.css?v=13" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
@@ -26,7 +26,7 @@
 </head>
 
 <body class="settingsPage">
-<script src="js/theme.js?v=10"></script>
+<script src="js/theme.js?v=13"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -190,9 +190,9 @@
             </div>
 
             <div class="form-group">
-                <label for="notificationPermissionButton">Prayer Notifications</label>
-                <button type="button" class="preview-athan-button" id="notificationPermissionButton" onclick="requestPrayerNotifications()">Enable Notifications</button>
-                <div class="settings-help-text" id="notificationStatus">Notifications are currently off.</div>
+                <label for="notificationPermissionButton">Prayer Alerts</label>
+                <button type="button" class="preview-athan-button" id="notificationPermissionButton" onclick="onAlertsButton()">Turn On Prayer Alerts</button>
+                <div class="settings-help-text" id="notificationStatus">Get a notification at each prayer time.</div>
             </div>
 
         </div>
@@ -265,7 +265,8 @@
     <source src="athan/default.mp3" type="audio/mpeg">
 </audio>
 
-<script src="js/utils.js?v=10"></script>
-<script src="js/settings.js?v=10"></script>
+<script src="js/utils.js?v=13"></script>
+<script src="js/push.js?v=13"></script>
+<script src="js/settings.js?v=13"></script>
 </body>
 </html>

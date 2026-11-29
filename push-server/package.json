@@ -1,0 +1,16 @@
+{
+  "name": "nimazi-push",
+  "private": true,
+  "type": "module",
+  "description": "Prayer-time push alerts for Nimazi (Cloudflare Worker + D1)",
+  "scripts": {
+    "generate-keys": "node scripts/generate-vapid-keys.mjs",
+    "db:init": "wrangler d1 execute nimazi-push --remote --file schema.sql",
+    "db:init:local": "wrangler d1 execute nimazi-push --local --file schema.sql",
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
