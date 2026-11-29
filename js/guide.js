@@ -1,42 +1,46 @@
-// Apply theme from main app settings.
-// Ramadan dates are maintained in utils.js — update RAMADAN_DATES there each year.
+// Guide page: a menu of topics (the hub) plus one screen per topic.
+// Topics are addressed by hash, e.g. guide.html#wudu, so the browser's
+// back button / swipe-back works, and each topic has a shareable link.
+
 (function () {
-    document.body.classList.remove('ramadan-mode', 'kids-mode');
+    const hub = document.getElementById('guideHub');
+    const topics = document.querySelectorAll('.guide-topic');
+    let hubScroll = 0;        // restore the menu position when coming back
+    let openedFromHub = false; // decides whether "back" can use history.back()
 
-    let theme = 'auto';
-    const saved = localStorage.getItem('athanClockSettings');
-    if (saved) {
-        try {
-            const s = JSON.parse(saved);
-            theme = s.theme || 'auto';
-        } catch (e) { /* ignore parse errors */ }
+    function showRoute() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const topic = id ? document.getElementById('topic-' + id) : null;
+
+        topics.forEach(t => { t.hidden = t !== topic; });
+        hub.hidden = Boolean(topic);
+        document.title = topic ? `${topic.dataset.title} - Nimazi` : 'Guide - Nimazi';
+        window.scrollTo(0, topic ? 0 : hubScroll);
+        if (!topic) openedFromHub = false;
     }
 
-    if (theme === 'ramadan') {
-        document.body.classList.add('ramadan-mode');
-    } else if (theme === 'kids') {
-        document.body.classList.add('kids-mode');
-    } else if (theme === 'auto' && isCurrentlyRamadan()) {
-        document.body.classList.add('ramadan-mode');
-    }
+    hub.addEventListener('click', (e) => {
+        if (e.target.closest('a.guide-link[href^="#"]')) {
+            hubScroll = window.scrollY;
+            openedFromHub = true;
+        }
+    });
+
+    // In-page back button. Needed because the installed iOS app has no browser back button.
+    document.querySelectorAll('.guide-back').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (openedFromHub) {
+                history.back();
+            } else {
+                // Arrived directly on a topic link: go to the menu without leaving the page.
+                history.pushState(null, '', location.pathname);
+                showRoute();
+            }
+        });
+    });
+
+    window.addEventListener('hashchange', showRoute);
+    window.addEventListener('popstate', showRoute);
+    showRoute();
 })();
-
-function toggleSection(id) {
-    const section = document.getElementById(id);
-    const body    = section.querySelector('.guide-section-body');
-    const chevron = section.querySelector('.guide-chevron');
-    const btn     = section.querySelector('.guide-section-header');
-    const isOpen  = section.classList.contains('open');
-
-    section.classList.toggle('open');
-
-    if (isOpen) {
-        body.style.maxHeight = '0';
-        chevron.style.transform = 'rotate(0deg)';
-        btn.setAttribute('aria-expanded', 'false');
-    } else {
-        body.style.maxHeight = body.scrollHeight + 'px';
-        chevron.style.transform = 'rotate(180deg)';
-        btn.setAttribute('aria-expanded', 'true');
-    }
-}

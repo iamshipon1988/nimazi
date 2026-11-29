@@ -1,28 +1,7 @@
 // ============================================================
 //  utils.js — Shared utilities for Nimazi
-//  Loaded before app.js, settings.js, and guide.js.
+//  Loaded after theme.js and before app.js / settings.js.
 // ============================================================
-
-// ==================== RAMADAN DATES ====================
-//
-// Update this table each year before the current year ends.
-// Dates are approximate Gregorian equivalents of the Islamic calendar.
-//
-const RAMADAN_DATES = {
-    2025: { start: new Date(2025, 2,  1), end: new Date(2025, 2, 30) }, // Mar  1 – Mar 30
-    2026: { start: new Date(2026, 1, 17), end: new Date(2026, 2, 18) }, // Feb 17 – Mar 18
-    2027: { start: new Date(2027, 1,  6), end: new Date(2027, 2,  7) }, // Feb  6 – Mar  7
-};
-
-function isCurrentlyRamadan() {
-    const now   = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const dates = RAMADAN_DATES[now.getFullYear()];
-    if (!dates) return false;
-    const start = new Date(dates.start.getFullYear(), dates.start.getMonth(), dates.start.getDate());
-    const end   = new Date(dates.end.getFullYear(),   dates.end.getMonth(),   dates.end.getDate());
-    return today >= start && today <= end;
-}
 
 // ==================== LOCATION DETECTION ====================
 //

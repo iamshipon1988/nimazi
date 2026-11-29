@@ -1,13 +1,5 @@
-// Settings with defaults
-let settings = {
-    location: '',       // City, postal code, or address string
-    lat: null,          // Latitude from GPS detect
-    lng: null,          // Longitude from GPS detect
-    locationType: 'address', // 'address' or 'coords'
-    theme: "auto", // auto, default, ramadan, kids
-    athan: "default", // Athan voice selection
-    athanLength: "full" // full or short (15 seconds)
-};
+// Settings (defaults + storage live in theme.js)
+let settings = loadSettingsFromStorage();
 
 const CALCULATION_METHOD = 2; // ISNA method
 
@@ -82,27 +74,6 @@ const CACHE_KEY = "athanClockPrayerCache";
 const CACHE_DAYS_RANGE = 3;     // ±3 days from today
 const CACHE_EXPIRY_DAYS = 7;    // Entries older than 7 days are stale
 
-// Load settings from localStorage
-function loadSettings() {
-    const savedSettings = localStorage.getItem('athanClockSettings');
-    if (savedSettings) {
-        const parsed = JSON.parse(savedSettings);
-        // Migrate legacy zipCode field
-        if (!parsed.location && parsed.zipCode) {
-            parsed.location = parsed.zipCode;
-            parsed.locationType = 'address';
-        }
-        settings = { ...settings, ...parsed };
-    }
-}
-
-// Save settings to localStorage
-function saveSettingsToStorage() {
-    localStorage.setItem('athanClockSettings', JSON.stringify(settings));
-}
-
-// Initialize settings on page load
-loadSettings();
 registerNimaziServiceWorker();
 
 // ==================== DATE HELPER FUNCTIONS ====================
@@ -953,24 +924,7 @@ function checkRamadanMode() {
 
 // Apply theme based on settings and Ramadan status
 function applyTheme() {
-    const body = document.body;
-
-    // Remove all theme classes first
-    body.classList.remove('ramadan-mode', 'kids-mode');
-
-    if (settings.theme === 'auto') {
-        // Auto mode: apply Ramadan theme during Ramadan
-        if (isRamadan) {
-            body.classList.add('ramadan-mode');
-        }
-    } else if (settings.theme === 'ramadan') {
-        // Always use Ramadan theme
-        body.classList.add('ramadan-mode');
-    } else if (settings.theme === 'kids') {
-        // Kids theme
-        body.classList.add('kids-mode');
-    }
-    // else: Default theme (no class needed)
+    applyThemeClass(settings.theme, isRamadan);
 }
 
 // ==================== DATE NAVIGATION FUNCTIONS ====================
@@ -1134,7 +1088,7 @@ function handleSwipeGesture() {
 // Add touch event listeners to the document body
 document.addEventListener('touchstart', (e) => {
     // Don't interfere with modal interactions
-    if (e.target.closest('.settings-modal, .prayer-modal, .prayer-details-modal')) {
+    if (e.target.closest('.prayer-modal, .prayer-details-modal')) {
         return;
     }
 
@@ -1160,7 +1114,7 @@ document.addEventListener('touchmove', (e) => {
 
 document.addEventListener('touchend', (e) => {
     // Don't interfere with modal interactions
-    if (e.target.closest('.settings-modal, .prayer-modal, .prayer-details-modal')) {
+    if (e.target.closest('.prayer-modal, .prayer-details-modal')) {
         return;
     }
 
@@ -1556,17 +1510,10 @@ function saveOnboardingLocation() {
     const lng          = input.dataset.lng ? parseFloat(input.dataset.lng) : null;
     const locationType = input.dataset.locationType || 'address';
 
-    const existing = JSON.parse(localStorage.getItem('athanClockSettings') || '{}');
-    localStorage.setItem('athanClockSettings', JSON.stringify({
-        ...existing, location, lat, lng, locationType,
-    }));
+    settings = { ...loadSettingsFromStorage(), location, lat, lng, locationType };
+    saveSettingsToStorage(settings);
 
     document.getElementById('onboardingModal').classList.remove('show');
-
-    // Reload settings and re-initialize
-    const defaults = { location: '', lat: null, lng: null, locationType: 'address', theme: 'auto', athan: 'default', athanLength: 'full' };
-    const saved = localStorage.getItem('athanClockSettings');
-    Object.assign(settings, defaults, saved ? JSON.parse(saved) : {});
     initializePrayerTimes();
 }
 
