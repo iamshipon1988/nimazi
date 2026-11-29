@@ -221,8 +221,11 @@ function cachePrayerTimes(date, timings, hijriData) {
     savePrayerCache();
 }
 
-// Check if mobile viewport
+// Compact phone layout (sundial arc, current time in place of the prayer name).
+// The Simple theme always uses the plain "label: value" layout instead, so
+// every number on screen says what it is.
 function isMobileViewport() {
+    if (document.body.classList.contains('simple-mode')) return false;
     return window.innerWidth <= 480 && window.matchMedia('(orientation: portrait)').matches;
 }
 
@@ -562,8 +565,10 @@ function displayPrayerTimes() {
         { key: 'Isha', name: 'Isha', label: 'Night Prayer' }
     ];
 
-    // On mobile, exclude Imsak from main list (shown in Ramadan banner instead)
-    if (isMobileViewport()) {
+    // On mobile, exclude Imsak from main list (shown in Ramadan banner instead).
+    // The Simple theme only lists Sehri (Imsak) during Ramadan, to keep the list short.
+    const simpleOutsideRamadan = document.body.classList.contains('simple-mode') && !isRamadan;
+    if (isMobileViewport() || simpleOutsideRamadan) {
         prayerList = prayerList.filter(p => p.key !== 'Imsak');
     }
 

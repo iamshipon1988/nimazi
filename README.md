@@ -20,7 +20,7 @@ A lightweight, open-source Islamic prayer time web app. Enter any city, postal c
 - **Guide** — a menu of topics, each on its own screen: step-by-step Wudu and Salah, essential recitations (Arabic, transliteration, meaning), dhikr after prayer, Jumu'ah, travel and missed prayers, Sujood as-Sahw, Tarawih, and Eid — plus quick links to the Zakat and Mirath calculators
 - **Qibla Compass** — points to the Kaaba using your phone's compass, with the bearing and distance to Makkah; works as a north-up dial on devices without a compass
 - **Offline Cache** — stores ±3 days of prayer times in localStorage so the app works without a connection
-- **Three Themes** — Default (green), Ramadan (golden), and Kids (colorful); Auto mode switches to Ramadan theme during Ramadan
+- **Four Themes** — Default (green), Ramadan (golden), Kids (colorful), and Simple (large text, easy on the eyes); Auto mode switches to Ramadan theme during Ramadan
 - **PWA / Add to Home Screen** — installable on iOS and Android with proper safe-area support for the iPhone home indicator
 - **Onboarding** — friendly first-run modal so new users never have to hunt for the Settings page
 
@@ -49,6 +49,7 @@ On first load, an onboarding modal will ask for your location. Type a city name 
 | **Default** (green) | Year-round default |
 | **Ramadan** (golden) | Manually selected, or Auto mode during Ramadan |
 | **Kids** (colorful) | Family-friendly high-contrast palette |
+| **Simple** (calm green) | Plain light background, larger text, no photos or effects — easier on the eyes for older readers |
 
 The `auto` theme switches to Ramadan golden automatically during the Ramadan month and returns to Default after Eid.
 

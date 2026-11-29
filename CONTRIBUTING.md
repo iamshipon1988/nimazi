@@ -83,6 +83,8 @@ A new entry should be added before the current year ends so the app is ready whe
 2. Add a CSS class (e.g. `body.my-theme`) in `styles.css`, following the Ramadan and Kids patterns.
 3. Map the setting value to the CSS class in `resolveThemeClass()` in `theme.js`. Every page picks it up from there.
 
+**About the Simple theme:** its colour rules (`body.simple-mode …`) sit right after each matching `body.ramadan-mode …` rule. They started as copies of the Ramadan rules with the gold palette swapped for green. The **SIMPLE THEME** block at the end of `styles.css` then removes decoration (photos, blur, glows) and enlarges text. When you change a Ramadan rule, check whether the `simple-mode` rule after it needs the same change. The default theme's phone rules exclude other themes with `body:not(.ramadan-mode):not(.kids-mode, .simple-mode)`. Add a new theme's class inside the second `:not(…)` list so the rules keep the same specificity.
+
 ---
 
 ## Submitting a Pull Request

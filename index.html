@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<!-- Let the page draw edge-to-edge behind the iOS status bar instead of
-     iOS adding its own tinted/gradient bar when launched from the home screen. -->
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- No apple-mobile-web-app-status-bar-style on purpose: since iOS 26.1,
+     "black-translucent" makes iOS draw a gradient over the top of the app.
+     With the default style the status bar takes the page/theme colour
+     (set per theme in js/theme.js). -->
+<meta name="theme-color" content="#545d3c">
 
 <title>Nimazi - Prayer Companion</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=4" rel="stylesheet">
+<link href="css/styles.css?v=7" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
@@ -24,7 +26,7 @@
 </head>
 
 <body>
-<script src="js/theme.js?v=4"></script>
+<script src="js/theme.js?v=7"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -190,8 +192,8 @@
     </button>
 </div>
 
-<script src="js/utils.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/utils.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 
 </body>
 </html>

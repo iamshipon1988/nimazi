@@ -11,7 +11,7 @@ const DEFAULT_SETTINGS = Object.freeze({
     lat: null,                // Latitude (GPS detect or autocomplete pick)
     lng: null,                // Longitude
     locationType: 'address',  // 'address' or 'coords'
-    theme: 'auto',            // auto, default, ramadan, kids
+    theme: 'auto',            // auto, default, ramadan, kids, simple
     athan: 'default',         // Athan voice file name (athan/<name>.mp3)
     athanLength: 'full',      // full or short (15 seconds)
 });
@@ -63,13 +63,28 @@ function saveSettingsToStorage(newSettings) {
 function resolveThemeClass(theme, ramadan = isCurrentlyRamadan()) {
     if (theme === 'ramadan' || (theme === 'auto' && ramadan)) return 'ramadan-mode';
     if (theme === 'kids') return 'kids-mode';
+    if (theme === 'simple') return 'simple-mode';
     return null; // default green theme needs no class
 }
 
+// Solid colour at the top of each theme. iOS colours the status bar from the
+// page, so this keeps it matching instead of grey; Android uses theme-color.
+const THEME_TOP_COLORS = {
+    default:       '#545d3c',
+    'ramadan-mode': '#f8f6ef',
+    'kids-mode':    '#2da4ba',
+    'simple-mode':  '#f3f6f4',
+};
+
 function applyThemeClass(theme, ramadan) {
     const cls = resolveThemeClass(theme, ramadan);
-    document.body.classList.remove('ramadan-mode', 'kids-mode');
+    document.body.classList.remove('ramadan-mode', 'kids-mode', 'simple-mode');
     if (cls) document.body.classList.add(cls);
+
+    const top = THEME_TOP_COLORS[cls || 'default'];
+    document.documentElement.style.backgroundColor = top;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', top);
 }
 
 applyThemeClass(loadSettingsFromStorage().theme);

@@ -50,8 +50,24 @@ body.ramadan-mode {
     background: url('../assets/images/bg-ramadan.jpg') center center / cover no-repeat fixed;
     color: #3a3939;
 }
+body.simple-mode {
+    background: none center center / cover no-repeat fixed;
+    color: #1d2b23;
+}
 
 body.ramadan-mode::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    z-index: 1;
+}
+
+body.simple-mode::before {
     content: '';
     position: fixed;
     top: 0;
@@ -68,8 +84,18 @@ body.ramadan-mode .container {
     z-index: 10;
 }
 
+body.simple-mode .container {
+    position: relative;
+    z-index: 10;
+}
+
 body.ramadan-mode .bismillah {
     color: #6b5016;
+    text-shadow: none;
+}
+
+body.simple-mode .bismillah {
+    color: #1a673e;
     text-shadow: none;
 }
 
@@ -78,10 +104,22 @@ body.ramadan-mode .current-time {
     text-shadow: none;
 }
 
+body.simple-mode .current-time {
+    color: #1d7245;
+    text-shadow: none;
+}
+
 body.ramadan-mode .settings-button {
     background: #ffffff;
     border: 1px solid #d4a54a;
     color: #6b5016;
+    font-weight: 600;
+}
+
+body.simple-mode .settings-button {
+    background: #ffffff;
+    border: 1px solid #259358;
+    color: #1a673e;
     font-weight: 600;
 }
 
@@ -94,9 +132,23 @@ body.ramadan-mode .hijri-date {
     text-shadow: none;
 }
 
+body.simple-mode .gregorian-date,
+body.simple-mode .hijri-date {
+    background: rgba(29, 114, 69, 0.15);
+    border: 1px solid rgba(26, 103, 62, 0.4);
+    color: #1a673e;
+    font-weight: 500;
+    text-shadow: none;
+}
+
 body.ramadan-mode .next-prayer-section {
     background: rgba(255, 255, 255, 0.8);
     border: 2px solid rgba(139, 105, 20, 0.4);
+}
+
+body.simple-mode .next-prayer-section {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(29, 114, 69, 0.4);
 }
 
 body.ramadan-mode .next-prayer-info-label,
@@ -107,8 +159,22 @@ body.ramadan-mode .countdown-label {
     text-shadow: none;
 }
 
+body.simple-mode .next-prayer-info-label,
+body.simple-mode .next-prayer-time-label,
+body.simple-mode .countdown-label {
+    color: #1a673e;
+    font-weight: 500;
+    text-shadow: none;
+}
+
 body.ramadan-mode .next-prayer-name {
     color: #8b6914;
+    font-weight: 700;
+    text-shadow: none;
+}
+
+body.simple-mode .next-prayer-name {
+    color: #1d7245;
     font-weight: 700;
     text-shadow: none;
 }
@@ -119,8 +185,20 @@ body.ramadan-mode .next-prayer-time {
     text-shadow: none;
 }
 
+body.simple-mode .next-prayer-time {
+    color: #1a673e;
+    font-weight: 700;
+    text-shadow: none;
+}
+
 body.ramadan-mode .countdown {
     color: #8b6914;
+    font-weight: 600;
+    text-shadow: none;
+}
+
+body.simple-mode .countdown {
+    color: #1d7245;
     font-weight: 600;
     text-shadow: none;
 }
@@ -130,6 +208,11 @@ body.ramadan-mode .prayer-card {
     border: 2px solid rgba(139, 105, 20, 0.3);
 }
 
+body.simple-mode .prayer-card {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(29, 114, 69, 0.3);
+}
+
 body.ramadan-mode .prayer-card.active {
     background: rgba(255, 255, 255, 0.95);
     border-color: #8b6914;
@@ -137,8 +220,21 @@ body.ramadan-mode .prayer-card.active {
     box-shadow: 0 4px 12px rgba(139, 105, 20, 0.3);
 }
 
+body.simple-mode .prayer-card.active {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: #1d7245;
+    border-width: 3px;
+    box-shadow: 0 4px 12px rgba(29, 114, 69, 0.3);
+}
+
 body.ramadan-mode .prayer-card .prayer-label {
     color: #6b5016;
+    font-weight: 600;
+    text-shadow: none;
+}
+
+body.simple-mode .prayer-card .prayer-label {
+    color: #1a673e;
     font-weight: 600;
     text-shadow: none;
 }
@@ -149,8 +245,20 @@ body.ramadan-mode .prayer-name {
     text-shadow: none;
 }
 
+body.simple-mode .prayer-name {
+    color: #1a673e;
+    font-weight: 700;
+    text-shadow: none;
+}
+
 body.ramadan-mode .prayer-time {
     color: #8b6914;
+    font-weight: 600;
+    text-shadow: none;
+}
+
+body.simple-mode .prayer-time {
+    color: #1d7245;
     font-weight: 600;
     text-shadow: none;
 }
@@ -161,9 +269,20 @@ body.ramadan-mode .ramadan-banner {
     border: 2px solid rgba(107, 80, 22, 0.4);
 }
 
+body.simple-mode .ramadan-banner {
+    background: rgba(29, 114, 69, 0.15);
+    color: #1a673e;
+    border: 2px solid rgba(26, 103, 62, 0.4);
+}
+
 body.ramadan-mode .ramadan-time-box {
     background: rgba(255, 255, 255, 0.6);
     border-color: rgba(139, 105, 20, 0.4);
+}
+
+body.simple-mode .ramadan-time-box {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(29, 114, 69, 0.4);
 }
 
 body.ramadan-mode .prayer-card.ramadan-special {
@@ -171,6 +290,13 @@ body.ramadan-mode .prayer-card.ramadan-special {
     border-color: #8b6914;
     border-width: 3px;
     box-shadow: 0 0 20px rgba(139, 105, 20, 0.3);
+}
+
+body.simple-mode .prayer-card.ramadan-special {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: #1d7245;
+    border-width: 3px;
+    box-shadow: 0 0 20px rgba(29, 114, 69, 0.3);
 }
 
 /* ==================== KIDS THEME ==================== */
@@ -903,9 +1029,19 @@ body.ramadan-mode .complete-main {
     color: #6b5016;
     text-shadow: none;
 }
+body.simple-mode .complete-main {
+    color: #1a673e;
+    text-shadow: none;
+}
 
 body.ramadan-mode .complete-sub {
     color: #8b6914;
+    opacity: 0.85;
+    text-shadow: none;
+}
+
+body.simple-mode .complete-sub {
+    color: #1d7245;
     opacity: 0.85;
     text-shadow: none;
 }
@@ -958,6 +1094,12 @@ body.ramadan-mode .date-badge-date {
     text-shadow: none;
 }
 
+body.simple-mode .date-badge-date {
+    color: #1d7245;
+    font-weight: 700;
+    text-shadow: none;
+}
+
 .back-to-today-button {
     font-size: 9px;
     text-transform: uppercase;
@@ -991,10 +1133,24 @@ body.ramadan-mode .back-to-today-button {
     text-shadow: none;
 }
 
+body.simple-mode .back-to-today-button {
+    background: linear-gradient(90deg, #1d7245, #1d7245);
+    border-color: #1d7245;
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: none;
+}
+
 body.ramadan-mode .back-to-today-button:hover {
     background: linear-gradient(90deg, #b38f10, #8b6914);
     opacity: 0.9;
     border-color: #8b6914;
+}
+
+body.simple-mode .back-to-today-button:hover {
+    background: linear-gradient(90deg, #1d7245, #1d7245);
+    opacity: 0.9;
+    border-color: #1d7245;
 }
 
 .next-prayer-time-info {
@@ -1074,10 +1230,23 @@ body.ramadan-mode .date-nav-button {
     color: #6b5016;
 }
 
+body.simple-mode .date-nav-button {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(26, 103, 62, 0.5);
+    border-width: 2px;
+    color: #1a673e;
+}
+
 body.ramadan-mode .date-nav-button:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.8);
     border-color: #8b6914;
     box-shadow: 0 0 15px rgba(139, 105, 20, 0.4);
+}
+
+body.simple-mode .date-nav-button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: #1d7245;
+    box-shadow: 0 0 15px rgba(29, 114, 69, 0.4);
 }
 
 body.ramadan-mode .date-nav-button:active:not(:disabled) {
@@ -1085,7 +1254,17 @@ body.ramadan-mode .date-nav-button:active:not(:disabled) {
     box-shadow: 0 0 10px rgba(139, 105, 20, 0.6);
 }
 
+body.simple-mode .date-nav-button:active:not(:disabled) {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 10px rgba(29, 114, 69, 0.6);
+}
+
 body.ramadan-mode .date-nav-button.pressing {
+    transform: scale(0.9);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+body.simple-mode .date-nav-button.pressing {
     transform: scale(0.9);
     background: rgba(255, 255, 255, 0.9);
 }
@@ -1511,6 +1690,10 @@ body.ramadan-mode .date-nav-button.pressing {
         background: #F5F2E8;
     }
 
+    body.simple-mode {
+        background: #f0f5f1;
+    }
+
     body.kids-mode {
         background: #F0F8FF;
     }
@@ -1772,6 +1955,9 @@ body.ramadan-mode .date-nav-button.pressing {
     body.ramadan-mode .prayer-card.ramadan-special {
         margin-top: -2px;
     }
+    body.simple-mode .prayer-card.ramadan-special {
+        margin-top: -2px;
+    }
 
     .prayer-grid {
         display: flex;
@@ -1961,14 +2147,30 @@ body.ramadan-mode .date-nav-button.pressing {
     body.ramadan-mode {
 
     }
+    body.simple-mode {
+
+    }
 
     body.ramadan-mode .bismillah {
         color: #8B6914;
         font-size: 18px;
     }
 
+    body.simple-mode .bismillah {
+        color: #1d7245;
+        font-size: 18px;
+    }
+
     body.ramadan-mode .gregorian-date {
         color: #5D4E37;
+        background: none;
+        border: none;
+        width: 100%;
+        text-align: center;
+    }
+
+    body.simple-mode .gregorian-date {
+        color: #1d7245;
         background: none;
         border: none;
         width: 100%;
@@ -1983,9 +2185,22 @@ body.ramadan-mode .date-nav-button.pressing {
         text-align: center;
     }
 
+    body.simple-mode .hijri-date {
+        color: #1d7245;
+        background: none;
+        border: none;
+        width: 100%;
+        text-align: center;
+    }
+
     body.ramadan-mode .settings-button {
         background: transparent;
         color: #8B6914;
+    }
+
+    body.simple-mode .settings-button {
+        background: transparent;
+        color: #1d7245;
     }
 
     body.ramadan-mode .date-nav-button {
@@ -1994,8 +2209,18 @@ body.ramadan-mode .date-nav-button.pressing {
         color: #8B6914;
     }
 
+    body.simple-mode .date-nav-button {
+        background: rgba(37, 147, 88, 0.3);
+        border-color: #259358;
+        color: #1d7245;
+    }
+
     body.ramadan-mode .next-prayer-section::before {
         border-color: rgba(196, 165, 116, 0.6);
+    }
+
+    body.simple-mode .next-prayer-section::before {
+        border-color: rgba(37, 147, 88, 0.6);
     }
 
     body.ramadan-mode .next-prayer-name,
@@ -2003,8 +2228,18 @@ body.ramadan-mode .date-nav-button.pressing {
         color: #8B6914;
     }
 
+    body.simple-mode .next-prayer-name,
+    body.simple-mode .next-prayer-time {
+        color: #1d7245;
+    }
+
     body.ramadan-mode .countdown-info::before {
         color: #B8935F;
+        display: none;
+    }
+
+    body.simple-mode .countdown-info::before {
+        color: #259358;
         display: none;
     }
 
@@ -2012,7 +2247,15 @@ body.ramadan-mode .date-nav-button.pressing {
         color: #B8935F;
     }
 
+    body.simple-mode .countdown {
+        color: #259358;
+    }
+
     body.ramadan-mode .prayer-grid {
+        background: rgba(255, 255, 255, 0.7);
+    }
+
+    body.simple-mode .prayer-grid {
         background: rgba(255, 255, 255, 0.7);
     }
 
@@ -2020,12 +2263,24 @@ body.ramadan-mode .date-nav-button.pressing {
         color: #5D4E37;
     }
 
+    body.simple-mode .prayer-name {
+        color: #1d7245;
+    }
+
     body.ramadan-mode .prayer-rakats {
         color: #B8935F;
     }
 
+    body.simple-mode .prayer-rakats {
+        color: #259358;
+    }
+
     body.ramadan-mode .prayer-time {
         color: #8B6914;
+    }
+
+    body.simple-mode .prayer-time {
+        color: #1d7245;
     }
 
     body.ramadan-mode .prayer-card.active::before,
@@ -2034,17 +2289,36 @@ body.ramadan-mode .date-nav-button.pressing {
         border-color: #D4A54A;
     }
 
+    body.simple-mode .prayer-card.active::before,
+    body.simple-mode .prayer-card.passed::before {
+        background: #259358;
+        border-color: #259358;
+    }
+
     body.ramadan-mode .prayer-card.passed .prayer-name,
     body.ramadan-mode .prayer-card.passed .prayer-time {
         color: #C4A574;
+    }
+
+    body.simple-mode .prayer-card.passed .prayer-name,
+    body.simple-mode .prayer-card.passed .prayer-time {
+        color: #259358;
     }
 
     body.ramadan-mode .prayer-card.passed::after {
         background: #D4A54A;
     }
 
+    body.simple-mode .prayer-card.passed::after {
+        background: #259358;
+    }
+
     body.ramadan-mode .ramadan-text {
         color: #5D4E37;
+    }
+
+    body.simple-mode .ramadan-text {
+        color: #1d7245;
     }
 
     body.ramadan-mode .ramadan-time-box {
@@ -2052,12 +2326,25 @@ body.ramadan-mode .date-nav-button.pressing {
         border-color: rgba(196, 165, 116, 0.4);
     }
 
+    body.simple-mode .ramadan-time-box {
+        background: rgba(37, 147, 88, 0.1);
+        border-color: rgba(37, 147, 88, 0.4);
+    }
+
     body.ramadan-mode .ramadan-time-label {
         color: #5D4E37;
     }
 
+    body.simple-mode .ramadan-time-label {
+        color: #1d7245;
+    }
+
     body.ramadan-mode .ramadan-time-value {
         color: #8B6914;
+    }
+
+    body.simple-mode .ramadan-time-value {
+        color: #1d7245;
     }
 
     body.ramadan-mode .back-to-today-mobile {
@@ -2066,164 +2353,174 @@ body.ramadan-mode .date-nav-button.pressing {
         color: #8B6914;
     }
 
+    body.simple-mode .back-to-today-mobile {
+        background: rgba(37, 147, 88, 0.2);
+        border-color: #259358;
+        color: #1d7245;
+    }
+
     body.ramadan-mode .back-to-today-mobile:hover {
         background: rgba(196, 165, 116, 0.3);
     }
 
+    body.simple-mode .back-to-today-mobile:hover {
+        background: rgba(37, 147, 88, 0.3);
+    }
+
     /* Default Green Theme colors for mobile */
-    body:not(.ramadan-mode):not(.kids-mode) * {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) * {
         text-shadow: none !important;
         background: transparent !important;
         color: #ffffff;
     }
-    body:not(.ramadan-mode):not(.kids-mode) {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) {
         background: url(../assets/images/bg-green-mobile.jpg) bottom center / cover no-repeat fixed;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .mobile-bottom-nav {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .mobile-bottom-nav {
         background: rgba(0, 0, 0, 0.3) !important;
         border-color: rgba(0, 0, 0, 0.3);
         backdrop-filter: blur(10px);
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .header {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .header {
         background: transparent !important;
         /* backdrop-filter: blur(10px); */
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .settings-save-button {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .settings-save-button {
         background: rgba(255, 255, 255, 0.2) !important;
         border-color: rgba(255, 255, 255, 0.4);
         color: #FFFFFF;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-grid {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-grid {
         background: rgba(0, 0, 0, 0.3);
         backdrop-filter: blur(10px);
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .bismillah {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .bismillah {
         color: #FFFFFF;
         font-weight: 700;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .gregorian-date {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .gregorian-date {
         color: #FFFFFF;
         font-weight: 700;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .hijri-date {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .hijri-date {
         color: #FFFFFF;
         font-weight: 600;
         opacity: 0.9;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .settings-button .material-icons {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .settings-button .material-icons {
         color: #FFFFFF;
         font-size: 26px;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .date-nav-button {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .date-nav-button {
         background: rgba(255, 255, 255, 0.1);
         border-color: rgba(255, 255, 255, 0.3);
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .date-nav-button .material-icons {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .date-nav-button .material-icons {
         color: #FFFFFF;
         font-size: 30px;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .next-prayer-section::before {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .next-prayer-section::before {
         border-color: rgba(255, 255, 255, 0.4);
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .sundial-icon .material-icons {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .sundial-icon .material-icons {
         color: #FFFFFF;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .next-prayer-name {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .next-prayer-name {
         color: #FFFFFF;
         font-weight: 700;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .next-prayer-time {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .next-prayer-time {
         color: #FFFFFF;
         font-weight: 600;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .countdown {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .countdown {
         color: #FFFFFF;
         opacity: 0.9;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-card::before {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-card::before {
         border-color: rgba(255, 255, 255, 0.4);
         background: transparent;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-card::after {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-card::after {
         background: rgba(255, 255, 255, 0.3);
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .ramadan-banner-mobile {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .ramadan-banner-mobile {
         border-top: 1px dashed rgba(255, 255, 255, 0.3);
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-card.active::before,
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-card.passed::before {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-card.active::before,
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-card.passed::before {
         background: #FFFFFF;
         border-color: #FFFFFF;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-card.passed::after {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-card.passed::after {
         background: #FFFFFF;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-name {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-name {
         color: #FFFFFF;
         font-weight: 600;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-rakats {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-rakats {
         color: #FFFFFF;
         opacity: 0.8;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-time {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-time {
         color: #FFFFFF;
         font-weight: 600;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-card.passed .prayer-name,
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-card.passed .prayer-time,
-    body:not(.ramadan-mode):not(.kids-mode) .prayer-card.passed .prayer-rakats {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-card.passed .prayer-name,
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-card.passed .prayer-time,
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-card.passed .prayer-rakats {
         opacity: 0.4;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .ramadan-time-box {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .ramadan-time-box {
         background: rgba(255, 255, 255, 0.1);
         border-color: rgba(255, 255, 255, 0.3);
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .ramadan-time-label {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .ramadan-time-label {
         color: #FFFFFF;
         font-weight: 600;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .ramadan-time-value {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .ramadan-time-value {
         color: #FFFFFF;
         font-weight: 700;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .back-to-today-mobile {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .back-to-today-mobile {
         background: rgba(255, 255, 255, 0.2);
         border-color: rgba(255, 255, 255, 0.4);
         color: #FFFFFF;
     }
 
-    body:not(.ramadan-mode):not(.kids-mode) .back-to-today-mobile:hover {
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .back-to-today-mobile:hover {
         background: rgba(255, 255, 255, 0.3);
     }
 
@@ -2514,17 +2811,33 @@ body.ramadan-mode .date-nav-button.pressing {
         background: rgba(255, 248, 235, 0.97);
         border-top-color: rgba(139, 105, 20, 0.12);
     }
+    body.simple-mode .mobile-bottom-nav {
+        background: rgba(243, 247, 244, 0.97);
+        border-top-color: rgba(29, 114, 69, 0.12);
+    }
 
     body.ramadan-mode .bottom-nav-item {
         color: rgba(139, 105, 20, 0.45);
+    }
+
+    body.simple-mode .bottom-nav-item {
+        color: rgba(29, 114, 69, 0.45);
     }
 
     body.ramadan-mode .bottom-nav-item.active {
         color: #8B6914;
     }
 
+    body.simple-mode .bottom-nav-item.active {
+        color: #1d7245;
+    }
+
     body.ramadan-mode .bottom-nav-item.active::before {
         background: #8B6914;
+    }
+
+    body.simple-mode .bottom-nav-item.active::before {
+        background: #1d7245;
     }
 
     /* Kids bottom nav */
@@ -2635,20 +2948,6 @@ body.ramadan-mode .date-nav-button.pressing {
         }
     }
 
-    /* iOS draws white status-bar text in "black-translucent" mode
-       (see the meta tag in each page's <head>). The Ramadan theme is
-       light, so give the status bar a solid band to stay readable. */
-    body.ramadan-mode::after {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: env(safe-area-inset-top, 0px);
-        background: var(--color-ramadan-dark);
-        pointer-events: none;
-        z-index: 1000;
-    }
 }
 
 /* Loading Animation */
@@ -2750,8 +3049,18 @@ body.ramadan-mode .prayer-modal-content {
     border-color: #8b6914;
 }
 
+body.simple-mode .prayer-modal-content {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: #1d7245;
+}
+
 body.ramadan-mode .prayer-modal h2 {
     color: #6b5016;
+    font-weight: 700;
+}
+
+body.simple-mode .prayer-modal h2 {
+    color: #1a673e;
     font-weight: 700;
 }
 
@@ -2760,9 +3069,20 @@ body.ramadan-mode .prayer-modal-time {
     font-weight: 600;
 }
 
+body.simple-mode .prayer-modal-time {
+    color: #1d7245;
+    font-weight: 600;
+}
+
 body.ramadan-mode .prayer-modal-button {
     background: linear-gradient(135deg, #d4a54a 0%, #b8903e 100%);
     color: #2c1f0a;
+    font-weight: 700;
+}
+
+body.simple-mode .prayer-modal-button {
+    background: linear-gradient(135deg, #259358 0%, #1d7245 100%);
+    color: #0b2b1a;
     font-weight: 700;
 }
 
@@ -2833,6 +3153,12 @@ body.ramadan-mode .prayer-modal-info {
     color: #6b5016;
 }
 
+body.simple-mode .prayer-modal-info {
+    background: rgba(29, 114, 69, 0.15);
+    border: 1px solid rgba(26, 103, 62, 0.3);
+    color: #1a673e;
+}
+
 .prayer-modal-button {
     background: linear-gradient(135deg, #f4d571 0%, #e0c45c 100%);
     color: #1a4d2e;
@@ -2891,6 +3217,11 @@ body.ramadan-mode .prayer-details-content {
     border-color: #8b6914;
 }
 
+body.simple-mode .prayer-details-content {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: #1d7245;
+}
+
 .modal-close {
     position: absolute;
     top: 15px;
@@ -2915,6 +3246,12 @@ body.ramadan-mode .modal-close {
     border: 1px solid rgba(107, 80, 22, 0.3);
 }
 
+body.simple-mode .modal-close {
+    background: rgba(29, 114, 69, 0.2);
+    color: #1a673e;
+    border: 1px solid rgba(26, 103, 62, 0.3);
+}
+
 .modal-close:hover {
     background: rgba(255, 255, 255, 0.2);
     transform: rotate(90deg);
@@ -2923,6 +3260,11 @@ body.ramadan-mode .modal-close {
 body.ramadan-mode .modal-close:hover {
     background: rgba(139, 105, 20, 0.3);
     border-color: #8b6914;
+}
+
+body.simple-mode .modal-close:hover {
+    background: rgba(29, 114, 69, 0.3);
+    border-color: #1d7245;
 }
 
 .prayer-details-icon {
@@ -2944,6 +3286,11 @@ body.ramadan-mode .prayer-details-content h2 {
     font-weight: 700;
 }
 
+body.simple-mode .prayer-details-content h2 {
+    color: #1a673e;
+    font-weight: 700;
+}
+
 .prayer-details-time {
     font-size: 20px;
     text-align: center;
@@ -2954,6 +3301,12 @@ body.ramadan-mode .prayer-details-content h2 {
 
 body.ramadan-mode .prayer-details-time {
     color: #8b6914;
+    opacity: 1;
+    font-weight: 600;
+}
+
+body.simple-mode .prayer-details-time {
+    color: #1d7245;
     opacity: 1;
     font-weight: 600;
 }
@@ -2972,6 +3325,12 @@ body.ramadan-mode .rakats-info {
     color: #6b5016;
 }
 
+body.simple-mode .rakats-info {
+    background: rgba(29, 114, 69, 0.15);
+    border: 1px solid rgba(26, 103, 62, 0.3);
+    color: #1a673e;
+}
+
 .rakats-info .rakat-item {
     padding: 8px 0;
     font-size: 14px;
@@ -2980,6 +3339,10 @@ body.ramadan-mode .rakats-info {
 
 body.ramadan-mode .rakats-info .rakat-item {
     border-bottom-color: rgba(107, 80, 22, 0.2);
+}
+
+body.simple-mode .rakats-info .rakat-item {
+    border-bottom-color: rgba(26, 103, 62, 0.2);
 }
 
 .rakats-info .rakat-item:last-child {
@@ -2993,6 +3356,11 @@ body.ramadan-mode .rakats-info .rakat-item {
 
 body.ramadan-mode .rakats-info .rakat-type {
     color: #6b5016;
+    font-weight: 700;
+}
+
+body.simple-mode .rakats-info .rakat-type {
+    color: #1a673e;
     font-weight: 700;
 }
 
@@ -3020,7 +3388,15 @@ body.ramadan-mode .rakat-item.rakat-required .rakat-type {
     color: #2E7D32;
 }
 
+body.simple-mode .rakat-item.rakat-required .rakat-type {
+    color: #2E7D32;
+}
+
 body.ramadan-mode .rakat-item.rakat-optional .rakat-type {
+    color: #1976D2;
+}
+
+body.simple-mode .rakat-item.rakat-optional .rakat-type {
     color: #1976D2;
 }
 
@@ -3042,6 +3418,11 @@ body.kids-mode .rakat-item.rakat-optional .rakat-type {
 
 body.ramadan-mode .prayer-description {
     color: #6b5016;
+    opacity: 1;
+}
+
+body.simple-mode .prayer-description {
+    color: #1a673e;
     opacity: 1;
 }
 
@@ -3068,6 +3449,10 @@ body.ramadan-mode .prayer-description {
 
 body.ramadan-mode .form-group label {
     color: #2c2c2c;
+}
+
+body.simple-mode .form-group label {
+    color: #1d2b23;
 }
 
 .zip-input-group {
@@ -3119,9 +3504,20 @@ body.ramadan-mode .detect-location-button {
     color: #8b6914;
 }
 
+body.simple-mode .detect-location-button {
+    background: #ffffff;
+    border-color: rgba(26, 103, 62, 0.4);
+    color: #1d7245;
+}
+
 body.ramadan-mode .detect-location-button:hover {
     background: rgba(139, 105, 20, 0.1);
     border-color: #8b6914;
+}
+
+body.simple-mode .detect-location-button:hover {
+    background: rgba(29, 114, 69, 0.1);
+    border-color: #1d7245;
 }
 
 body.kids-mode .detect-location-button {
@@ -3195,8 +3591,18 @@ body.ramadan-mode .location-suggestions {
     box-shadow: 0 8px 24px rgba(100, 70, 0, 0.2);
 }
 
+body.simple-mode .location-suggestions {
+    background: rgba(240, 245, 242, 0.98);
+    border-color: rgba(29, 114, 69, 0.3);
+    box-shadow: 0 8px 24px rgba(20, 80, 48, 0.2);
+}
+
 body.ramadan-mode .location-suggestion-item {
     border-bottom-color: rgba(139, 105, 20, 0.1);
+}
+
+body.simple-mode .location-suggestion-item {
+    border-bottom-color: rgba(29, 114, 69, 0.1);
 }
 
 body.ramadan-mode .location-suggestion-item:hover,
@@ -3204,12 +3610,25 @@ body.ramadan-mode .location-suggestion-item.active {
     background: rgba(139, 105, 20, 0.1);
 }
 
+body.simple-mode .location-suggestion-item:hover,
+body.simple-mode .location-suggestion-item.active {
+    background: rgba(29, 114, 69, 0.1);
+}
+
 body.ramadan-mode .suggestion-primary {
     color: #3c2c05;
 }
 
+body.simple-mode .suggestion-primary {
+    color: #0d341f;
+}
+
 body.ramadan-mode .suggestion-secondary {
     color: rgba(60, 44, 5, 0.55);
+}
+
+body.simple-mode .suggestion-secondary {
+    color: rgba(13, 52, 31, 0.55);
 }
 
 body.kids-mode .location-suggestions {
@@ -3265,6 +3684,15 @@ body.ramadan-mode .form-group select {
     font-weight: 500;
 }
 
+body.simple-mode .form-group input,
+body.simple-mode .form-group select {
+    background: #ffffff;
+    border-color: rgba(26, 103, 62, 0.4);
+    border-width: 2px;
+    color: #0b2b1a;
+    font-weight: 500;
+}
+
 .form-group input:focus,
 .form-group select:focus {
     outline: none;
@@ -3276,6 +3704,12 @@ body.ramadan-mode .form-group input:focus,
 body.ramadan-mode .form-group select:focus {
     border-color: #8b6914;
     box-shadow: 0 0 10px rgba(139, 105, 20, 0.3);
+}
+
+body.simple-mode .form-group input:focus,
+body.simple-mode .form-group select:focus {
+    border-color: #1d7245;
+    box-shadow: 0 0 10px rgba(29, 114, 69, 0.3);
 }
 
 .preview-athan-button {
@@ -3298,6 +3732,12 @@ body.ramadan-mode .preview-athan-button {
     color: #8b6914;
 }
 
+body.simple-mode .preview-athan-button {
+    background: linear-gradient(135deg, rgba(37, 147, 88, 0.2) 0%, rgba(29, 114, 69, 0.2) 100%);
+    border-color: rgba(29, 114, 69, 0.5);
+    color: #1d7245;
+}
+
 body.kids-mode .preview-athan-button {
     background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
     border-color: #FF1493;
@@ -3314,6 +3754,11 @@ body.kids-mode .preview-athan-button {
 body.ramadan-mode .preview-athan-button:hover {
     box-shadow: 0 5px 15px rgba(139, 105, 20, 0.3);
     border-color: #8b6914;
+}
+
+body.simple-mode .preview-athan-button:hover {
+    box-shadow: 0 5px 15px rgba(29, 114, 69, 0.3);
+    border-color: #1d7245;
 }
 
 body.kids-mode .preview-athan-button:hover {
@@ -3335,6 +3780,10 @@ body.kids-mode .preview-athan-button:hover {
 
 body.ramadan-mode .settings-help-text {
     color: rgba(60, 44, 5, 0.72);
+}
+
+body.simple-mode .settings-help-text {
+    color: rgba(13, 52, 31, 0.72);
 }
 
 body.kids-mode .settings-help-text {
@@ -3365,6 +3814,12 @@ body.ramadan-mode .settings-save-button {
     font-weight: 700;
 }
 
+body.simple-mode .settings-save-button {
+    background: linear-gradient(135deg, #259358 0%, #1d7245 100%);
+    color: #0b2b1a;
+    font-weight: 700;
+}
+
 .settings-cancel-button {
     background: rgba(255, 255, 255, 0.1);
     color: #fff;
@@ -3375,6 +3830,13 @@ body.ramadan-mode .settings-cancel-button {
     background: rgba(139, 105, 20, 0.1);
     color: #6b5016;
     border-color: rgba(107, 80, 22, 0.4);
+    font-weight: 600;
+}
+
+body.simple-mode .settings-cancel-button {
+    background: rgba(29, 114, 69, 0.1);
+    color: #1a673e;
+    border-color: rgba(26, 103, 62, 0.4);
     font-weight: 600;
 }
 
@@ -3415,8 +3877,18 @@ body.ramadan-mode .settings-copyright {
     opacity: 0.8;
 }
 
+body.simple-mode .settings-copyright {
+    color: #1a673e;
+    opacity: 0.8;
+}
+
 body.ramadan-mode .settings-copyright a {
     color: #8b6914;
+    font-weight: 600;
+}
+
+body.simple-mode .settings-copyright a {
+    color: #1d7245;
     font-weight: 600;
 }
 
@@ -3785,9 +4257,18 @@ body.ramadan-mode .guide-page-header {
     background: rgba(255, 255, 255, 0.9);
     border-color: rgba(139, 105, 20, 0.3);
 }
+body.simple-mode .guide-page-header {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(29, 114, 69, 0.3);
+}
 
 body.ramadan-mode .guide-page-header .bismillah {
     color: #8b6914;
+    text-shadow: none;
+}
+
+body.simple-mode .guide-page-header .bismillah {
+    color: #1d7245;
     text-shadow: none;
 }
 
@@ -3796,29 +4277,59 @@ body.ramadan-mode .guide-page-title {
     text-shadow: none;
 }
 
+body.simple-mode .guide-page-title {
+    color: #1a673e;
+    text-shadow: none;
+}
+
 body.ramadan-mode .guide-section {
     background: rgba(255, 255, 255, 0.88);
     border-color: rgba(139, 105, 20, 0.22);
+}
+
+body.simple-mode .guide-section {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(29, 114, 69, 0.22);
 }
 
 body.ramadan-mode .guide-section.open {
     border-color: rgba(139, 105, 20, 0.5);
 }
 
+body.simple-mode .guide-section.open {
+    border-color: rgba(29, 114, 69, 0.5);
+}
+
 body.ramadan-mode .guide-section-header:hover {
     background: rgba(212, 165, 74, 0.08);
+}
+
+body.simple-mode .guide-section-header:hover {
+    background: rgba(37, 147, 88, 0.08);
 }
 
 body.ramadan-mode .guide-section-title {
     color: #6b5016;
 }
 
+body.simple-mode .guide-section-title {
+    color: #1a673e;
+}
+
 body.ramadan-mode .guide-section-subtitle {
     color: rgba(107, 80, 22, 0.65);
 }
 
+body.simple-mode .guide-section-subtitle {
+    color: rgba(26, 103, 62, 0.65);
+}
+
 body.ramadan-mode .guide-chevron {
     color: rgba(107, 80, 22, 0.5);
+}
+
+body.simple-mode .guide-chevron {
+    color: rgba(26, 103, 62, 0.5);
 }
 
 body.ramadan-mode .guide-intro {
@@ -3827,8 +4338,18 @@ body.ramadan-mode .guide-intro {
     border-left-color: rgba(212, 165, 74, 0.6);
 }
 
+body.simple-mode .guide-intro {
+    color: #1d2b23;
+    background: rgba(37, 147, 88, 0.08);
+    border-left-color: rgba(37, 147, 88, 0.6);
+}
+
 body.ramadan-mode .guide-sub-heading {
     color: #8b6914;
+}
+
+body.simple-mode .guide-sub-heading {
+    color: #1d7245;
 }
 
 body.ramadan-mode .guide-step-num {
@@ -3836,16 +4357,33 @@ body.ramadan-mode .guide-step-num {
     color: #2c1f0a;
 }
 
+body.simple-mode .guide-step-num {
+    background: linear-gradient(135deg, #259358 0%, #1d7245 100%);
+    color: #0b2b1a;
+}
+
 body.ramadan-mode .guide-step-content strong {
     color: #3a3939;
+}
+
+body.simple-mode .guide-step-content strong {
+    color: #1d2b23;
 }
 
 body.ramadan-mode .guide-step-content p {
     color: #555;
 }
 
+body.simple-mode .guide-step-content p {
+    color: #1d2b23;
+}
+
 body.ramadan-mode .guide-step-content em {
     color: #8b6914;
+}
+
+body.simple-mode .guide-step-content em {
+    color: #1d7245;
 }
 
 body.ramadan-mode .guide-note {
@@ -3853,24 +4391,49 @@ body.ramadan-mode .guide-note {
     border-left-color: rgba(212, 165, 74, 0.65);
 }
 
+body.simple-mode .guide-note {
+    background: rgba(37, 147, 88, 0.1);
+    border-left-color: rgba(37, 147, 88, 0.65);
+}
+
 body.ramadan-mode .guide-note p {
     color: #555;
+}
+
+body.simple-mode .guide-note p {
+    color: #1d2b23;
 }
 
 body.ramadan-mode .guide-note-icon {
     color: #8b6914;
 }
 
+body.simple-mode .guide-note-icon {
+    color: #1d7245;
+}
+
 body.ramadan-mode .guide-point p {
     color: #3a3939;
+}
+
+body.simple-mode .guide-point p {
+    color: #1d2b23;
 }
 
 body.ramadan-mode .guide-point-icon {
     color: #8b6914;
 }
 
+body.simple-mode .guide-point-icon {
+    color: #1d7245;
+}
+
 body.ramadan-mode .guide-table-wrapper {
     border-color: rgba(139, 105, 20, 0.2);
+}
+
+body.simple-mode .guide-table-wrapper {
+    border-color: rgba(29, 114, 69, 0.2);
 }
 
 body.ramadan-mode .guide-table th {
@@ -3878,8 +4441,18 @@ body.ramadan-mode .guide-table th {
     color: #6b5016;
 }
 
+body.simple-mode .guide-table th {
+    background: rgba(37, 147, 88, 0.15);
+    color: #1a673e;
+}
+
 body.ramadan-mode .guide-table td {
     color: #3a3939;
+    border-top-color: rgba(0, 0, 0, 0.06);
+}
+
+body.simple-mode .guide-table td {
+    color: #1d2b23;
     border-top-color: rgba(0, 0, 0, 0.06);
 }
 
@@ -3887,8 +4460,16 @@ body.ramadan-mode .fard-cell {
     color: #8b6914 !important;
 }
 
+body.simple-mode .fard-cell {
+    color: #1d7245 !important;
+}
+
 body.ramadan-mode .prayer-name-cell {
     color: #3a3939;
+}
+
+body.simple-mode .prayer-name-cell {
+    color: #1d2b23;
 }
 
 body.ramadan-mode .guide-eid-type {
@@ -3896,13 +4477,27 @@ body.ramadan-mode .guide-eid-type {
     border-color: rgba(139, 105, 20, 0.18);
 }
 
+body.simple-mode .guide-eid-type {
+    background: rgba(37, 147, 88, 0.07);
+    border-color: rgba(29, 114, 69, 0.18);
+}
+
 body.ramadan-mode .guide-eid-type p {
     color: #555;
+}
+
+body.simple-mode .guide-eid-type p {
+    color: #1d2b23;
 }
 
 body.ramadan-mode .guide-eid-badge {
     background: linear-gradient(135deg, #d4a54a 0%, #b8903e 100%);
     color: #2c1f0a;
+}
+
+body.simple-mode .guide-eid-badge {
+    background: linear-gradient(135deg, #259358 0%, #1d7245 100%);
+    color: #0b2b1a;
 }
 
 /* ── Kids theme overrides ── */
@@ -4070,37 +4665,6 @@ body.toolsPage .bismillah {
     font-size: 22px;
 }
 
-.tools-hero {
-    text-align: center;
-    padding: 24px 0 36px;
-}
-
-.tools-hero-eyebrow {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    opacity: 0.55;
-    margin-bottom: 10px;
-}
-
-.tools-hero-title {
-    font-family: 'Amiri', serif;
-    font-size: 42px;
-    font-weight: 700;
-    color: var(--color-accent);
-    line-height: 1.1;
-    margin-bottom: 10px;
-}
-
-.tools-hero-subtitle {
-    font-size: 15px;
-    opacity: 0.7;
-    max-width: 340px;
-    margin: 0 auto;
-    line-height: 1.5;
-}
-
 .tools-cards {
     display: flex;
     flex-direction: column;
@@ -4259,17 +4823,23 @@ body.toolsPage .bismillah {
 }
 
 /* Ramadan overrides */
-body.ramadan-mode .tools-hero-title {
-    color: #8B6914;
-}
 
 body.ramadan-mode .tool-card {
     background: rgba(255, 248, 235, 0.18);
     border-color: rgba(139, 105, 20, 0.2);
 }
 
+body.simple-mode .tool-card {
+    background: rgba(243, 247, 244, 0.18);
+    border-color: rgba(29, 114, 69, 0.2);
+}
+
 body.ramadan-mode .tool-card:hover {
     background: rgba(255, 248, 235, 0.26);
+}
+
+body.simple-mode .tool-card:hover {
+    background: rgba(243, 247, 244, 0.26);
 }
 
 body.ramadan-mode .tool-card-icon,
@@ -4278,12 +4848,26 @@ body.ramadan-mode .tool-card-cta {
     color: #8B6914;
 }
 
+body.simple-mode .tool-card-icon,
+body.simple-mode .tool-card-badge,
+body.simple-mode .tool-card-cta {
+    color: #1d7245;
+}
+
 body.ramadan-mode .tool-card-badge {
     border-color: rgba(139, 105, 20, 0.35);
 }
 
+body.simple-mode .tool-card-badge {
+    border-color: rgba(29, 114, 69, 0.35);
+}
+
 body.ramadan-mode .tool-card-zakat {
     border-color: rgba(139, 105, 20, 0.25);
+}
+
+body.simple-mode .tool-card-zakat {
+    border-color: rgba(29, 114, 69, 0.25);
 }
 
 body.ramadan-mode .tool-card-mirath .tool-card-icon,
@@ -4292,7 +4876,17 @@ body.ramadan-mode .tool-card-mirath .tool-card-cta {
     color: #2d7d60;
 }
 
+body.simple-mode .tool-card-mirath .tool-card-icon,
+body.simple-mode .tool-card-mirath .tool-card-badge,
+body.simple-mode .tool-card-mirath .tool-card-cta {
+    color: #2d7d60;
+}
+
 body.ramadan-mode .tool-card-mirath {
+    border-color: rgba(45, 125, 96, 0.2);
+}
+
+body.simple-mode .tool-card-mirath {
     border-color: rgba(45, 125, 96, 0.2);
 }
 
@@ -4309,10 +4903,6 @@ body.ramadan-mode .tool-card-mirath {
 
     .tool-card-watermark {
         font-size: 160px;
-    }
-
-    .tools-hero-title {
-        font-size: 52px;
     }
 }
 
@@ -4497,18 +5087,34 @@ body.aboutPage .bismillah {
 body.ramadan-mode .about-card-tools {
     border-color: rgba(139, 105, 20, 0.2);
 }
+body.simple-mode .about-card-tools {
+    border-color: rgba(29, 114, 69, 0.2);
+}
 
 body.ramadan-mode .about-tool-link {
     background: rgba(139, 105, 20, 0.1);
     border-color: rgba(139, 105, 20, 0.2);
 }
 
+body.simple-mode .about-tool-link {
+    background: rgba(29, 114, 69, 0.1);
+    border-color: rgba(29, 114, 69, 0.2);
+}
+
 body.ramadan-mode .about-tool-link:hover {
     background: rgba(139, 105, 20, 0.18);
 }
 
+body.simple-mode .about-tool-link:hover {
+    background: rgba(29, 114, 69, 0.18);
+}
+
 body.ramadan-mode .about-tool-name {
     color: #8B6914;
+}
+
+body.simple-mode .about-tool-name {
+    color: #1d7245;
 }
 
 /* GitHub card */
@@ -4608,29 +5214,57 @@ body.ramadan-mode .about-card {
     background: rgba(255, 248, 235, 0.18);
     border-color: rgba(139, 105, 20, 0.2);
 }
+body.simple-mode .about-card {
+    background: rgba(243, 247, 244, 0.18);
+    border-color: rgba(29, 114, 69, 0.2);
+}
 
 body.ramadan-mode .about-card-title {
     color: #8B6914;
+}
+
+body.simple-mode .about-card-title {
+    color: #1d7245;
 }
 
 body.ramadan-mode .about-card-icon {
     color: #8B6914;
 }
 
+body.simple-mode .about-card-icon {
+    color: #1d7245;
+}
+
 body.ramadan-mode .about-body {
     color: rgba(60, 40, 5, 0.82);
+}
+
+body.simple-mode .about-body {
+    color: rgba(13, 52, 31, 0.82);
 }
 
 body.ramadan-mode .about-feature-list li strong {
     color: rgba(60, 40, 5, 0.9);
 }
 
+body.simple-mode .about-feature-list li strong {
+    color: rgba(13, 52, 31, 0.9);
+}
+
 body.ramadan-mode .about-feature-list li p {
     color: rgba(60, 40, 5, 0.65);
 }
 
+body.simple-mode .about-feature-list li p {
+    color: rgba(13, 52, 31, 0.65);
+}
+
 body.ramadan-mode .about-feature-icon {
     color: #8B6914;
+}
+
+body.simple-mode .about-feature-icon {
+    color: #1d7245;
 }
 
 body.ramadan-mode .about-github-link {
@@ -4638,24 +5272,49 @@ body.ramadan-mode .about-github-link {
     color: #fff8e7;
 }
 
+body.simple-mode .about-github-link {
+    background: linear-gradient(135deg, #1d7245 0%, #1d7245 100%);
+    color: #f1f5f2;
+}
+
 body.ramadan-mode .about-credit-label {
     color: rgba(60, 40, 5, 0.5);
+}
+
+body.simple-mode .about-credit-label {
+    color: rgba(13, 52, 31, 0.5);
 }
 
 body.ramadan-mode .about-credit-link {
     color: #8B6914;
 }
 
+body.simple-mode .about-credit-link {
+    color: #1d7245;
+}
+
 body.ramadan-mode .about-card-github {
     border-color: rgba(139, 105, 20, 0.35);
+}
+
+body.simple-mode .about-card-github {
+    border-color: rgba(29, 114, 69, 0.35);
 }
 
 body.ramadan-mode .about-card-support {
     border-color: rgba(139, 105, 20, 0.35);
 }
 
+body.simple-mode .about-card-support {
+    border-color: rgba(29, 114, 69, 0.35);
+}
+
 body.ramadan-mode .about-inline-link {
     color: #8B6914;
+}
+
+body.simple-mode .about-inline-link {
+    color: #1d7245;
 }
 
 /* ── Kids overrides ── */
@@ -4687,34 +5346,6 @@ body.settingsPage .bismillah {
     font-size: 22px;
 }
 
-.settings-page-header {
-    margin-bottom: 20px;
-    padding: 16px 20px;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    flex-shrink: 0;
-}
-
-.settings-page-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.settings-page-title-icon {
-    color: #f4d571;
-    font-size: 24px !important;
-}
-
 .settings-page-body {
     display: flex;
     flex-direction: column;
@@ -4743,29 +5374,18 @@ body.settingsPage .bismillah {
 }
 
 /* Ramadan theme overrides */
-body.ramadan-mode .settings-page-header {
-    background: rgba(255, 248, 235, 0.2);
-    border-color: rgba(139, 105, 20, 0.25);
-}
-
-body.ramadan-mode .settings-page-title {
-    color: #6b5016;
-    text-shadow: none;
-}
-
-body.ramadan-mode .settings-page-title-icon {
-    color: #8b6914;
-}
 
 body.ramadan-mode .settings-page-card {
     background: rgba(255, 248, 235, 0.18);
     border-color: rgba(139, 105, 20, 0.2);
 }
 
-/* Kids theme overrides */
-body.kids-mode .settings-page-title {
-    color: #ffffff;
+body.simple-mode .settings-page-card {
+    background: rgba(243, 247, 244, 0.18);
+    border-color: rgba(29, 114, 69, 0.2);
 }
+
+/* Kids theme overrides */
 
 /* ══════════════════════════════════════════
    Desktop / tablet side navigation
@@ -4888,9 +5508,17 @@ body.kids-mode .settings-page-title {
         background: rgba(255, 248, 235, 0.18);
         border-right-color: rgba(139, 105, 20, 0.15);
     }
+    body.simple-mode .desktop-side-nav {
+        background: rgba(243, 247, 244, 0.18);
+        border-right-color: rgba(29, 114, 69, 0.15);
+    }
 
     body.ramadan-mode .side-nav-item {
         color: rgba(139, 105, 20, 0.5);
+    }
+
+    body.simple-mode .side-nav-item {
+        color: rgba(29, 114, 69, 0.5);
     }
 
     body.ramadan-mode .side-nav-item:hover,
@@ -4899,9 +5527,20 @@ body.kids-mode .settings-page-title {
         background: rgba(139, 105, 20, 0.1);
     }
 
+    body.simple-mode .side-nav-item:hover,
+    body.simple-mode .side-nav-item:focus {
+        color: #1d7245;
+        background: rgba(29, 114, 69, 0.1);
+    }
+
     body.ramadan-mode .side-nav-item.active {
         color: #8B6914;
         background: rgba(139, 105, 20, 0.12);
+    }
+
+    body.simple-mode .side-nav-item.active {
+        color: #1d7245;
+        background: rgba(29, 114, 69, 0.12);
     }
 
     /* Kids theme sidebar */
@@ -5104,6 +5743,16 @@ body.ramadan-mode {
     --ui-accent-ink: #ffffff;
 }
 
+body.simple-mode {
+    --ui-surface:    rgba(255, 255, 255, 0.88);
+    --ui-surface-2:  rgba(37, 147, 88, 0.08);
+    --ui-border:     rgba(29, 114, 69, 0.22);
+    --ui-text:       #1d2b23;
+    --ui-muted:      rgba(26, 103, 62, 0.75);
+    --ui-accent:     #1d7245;
+    --ui-accent-ink: #ffffff;
+}
+
 body.kids-mode {
     --ui-surface:    #ffffff;
     --ui-surface-2:  rgba(0, 206, 209, 0.06);
@@ -5144,6 +5793,8 @@ body .guide-group-title {
 }
 
 body.ramadan-mode .guide-group-title { color: var(--ui-accent); text-shadow: none; }
+
+body.simple-mode .guide-group-title { color: var(--ui-accent); text-shadow: none; }
 body.kids-mode .guide-group-title    { color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important; }
 
 /* Material icon in place of an emoji (tool rows) */
@@ -5260,7 +5911,7 @@ body .guide-footnote .material-icons {
 }
 
 /* Footnote sits on the page background, not a card */
-body:not(.ramadan-mode):not(.kids-mode) .guide-footnote { color: rgba(255, 255, 255, 0.75); }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .guide-footnote { color: rgba(255, 255, 255, 0.75); }
 body.kids-mode .guide-footnote {
     background: rgba(255, 255, 255, 0.9);
     padding: 12px 14px;
@@ -5468,3 +6119,394 @@ body .qibla-link-button:disabled { opacity: 0.5; cursor: progress; }
 body .qibla-tips .guide-sub-heading { margin-top: 0; color: var(--ui-accent); }
 body .qibla-tips .guide-point p { color: var(--ui-text); }
 body .qibla-tips .guide-point-icon { color: var(--ui-accent); }
+
+/* ============================================================
+   SIMPLE THEME — calm, high-contrast, larger text.
+   Designed for readers who find the photo backgrounds and
+   glass effects tiring (often older users).
+   The colour rules above tagged body.simple-mode are copies of
+   the Ramadan theme with a green palette; this layer strips
+   decoration and enlarges text. Keep it last in the file.
+   ============================================================ */
+body.simple-mode {
+    --s-bg:     #f3f6f4;   /* soft off-white: less glare than pure white */
+    --s-card:   #ffffff;
+    --s-text:   #14241b;   /* near-black green */
+    --s-muted:  #3e5247;   /* secondary text, still ≥ 7:1 on white */
+    --s-accent: #1b6b43;   /* deep green, ≥ 6:1 on white */
+    --s-tint:   #e3f1e8;   /* highlight background */
+    --s-line:   #d3ded7;
+
+    --ui-surface:   var(--s-card);
+    --ui-surface-2: #f6f9f7;
+    --ui-border:    var(--s-line);
+    --ui-text:      var(--s-text);
+    --ui-muted:     var(--s-muted);
+    --ui-accent:    var(--s-accent);
+    --ui-blur:      none;
+
+    background: var(--s-bg);
+    color: var(--s-text);
+}
+
+/* No photos, patterns, overlays, glass blur, or text glow */
+body.simple-mode::before,
+body.simple-mode .pattern-overlay,
+body.simple-mode .geometric-pattern { display: none; }
+
+body.simple-mode *,
+body.simple-mode *::before,
+body.simple-mode *::after {
+    text-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+body.simple-mode .bismillah { color: var(--s-accent); }
+
+/* Cards: solid white, clear outline, gentle shadow */
+body.simple-mode .next-prayer-section,
+body.simple-mode .prayer-card,
+body.simple-mode .guide-section,
+body.simple-mode .guide-page-header,
+body.simple-mode .settings-page-card,
+body.simple-mode .about-card,
+body.simple-mode .tool-card,
+body.simple-mode .qibla-card {
+    background: var(--s-card);
+    border: 1.5px solid var(--s-line);
+    box-shadow: 0 1px 3px rgba(20, 36, 27, 0.06);
+}
+
+/* ── Home: next prayer card ── */
+body.simple-mode .next-prayer-info-label,
+body.simple-mode .next-prayer-time-label,
+body.simple-mode .countdown-label {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: none;
+    color: var(--s-muted);
+}
+
+body.simple-mode .next-prayer-name { font-size: 40px; font-weight: 700; color: var(--s-text); }
+body.simple-mode .next-prayer-time { font-size: 32px; font-weight: 700; color: var(--s-accent); }
+body.simple-mode .countdown        { font-size: 22px; font-weight: 600; color: var(--s-text); }
+
+/* ── Home: prayer list ── */
+body.simple-mode .prayer-name  { font-size: 22px; font-weight: 700; color: var(--s-text); }
+body.simple-mode .prayer-time  { font-size: 22px; font-weight: 700; color: var(--s-text); }
+body.simple-mode .prayer-rakats,
+body.simple-mode .prayer-card .prayer-label { font-size: 15px; color: var(--s-muted); }
+
+/* Next prayer stands out with a tint and a thick accent edge */
+body.simple-mode .prayer-card.active {
+    background: var(--s-tint);
+    border: 2px solid var(--s-accent);
+    box-shadow: inset 6px 0 0 var(--s-accent);
+    transform: none;
+}
+
+body.simple-mode .prayer-card.active .prayer-name,
+body.simple-mode .prayer-card.active .prayer-time { color: var(--s-accent); }
+
+/* Passed prayers are calmer, but still readable (no faint text) */
+body.simple-mode .prayer-card.passed { background: #f7f9f8; opacity: 1; }
+body.simple-mode .prayer-card.passed .prayer-name,
+body.simple-mode .prayer-card.passed .prayer-time,
+body.simple-mode .prayer-card.passed .prayer-rakats {
+    color: var(--s-muted);
+    opacity: 1;
+}
+
+/* No decorative stripes, glows, or animations on cards */
+body.simple-mode .prayer-card::before,
+body.simple-mode .prayer-card::after,
+body.simple-mode .next-prayer-section::before,
+body.simple-mode .countdown-info::before { display: none !important; }
+body.simple-mode .prayer-card,
+body.simple-mode .prayer-card * { animation: none !important; }
+
+/* Date + header */
+body.simple-mode .gregorian-date,
+body.simple-mode .hijri-date {
+    background: var(--s-card);
+    border-color: var(--s-line);
+    color: var(--s-text);
+}
+body.simple-mode .gregorian-date { font-size: 17px; font-weight: 700; }
+body.simple-mode .hijri-date     { font-size: 15px; color: var(--s-muted); }
+body.simple-mode .current-time   { color: var(--s-text); }
+
+/* ── Guide, settings, about: bigger body text, darker secondary text ── */
+body.simple-mode .guide-section-title    { font-size: 20px; color: var(--s-text); }
+body.simple-mode .guide-section-subtitle { font-size: 15px; color: var(--s-muted); }
+body.simple-mode .guide-chevron          { color: var(--s-accent); }
+body.simple-mode .guide-intro,
+body.simple-mode .guide-step-content p,
+body.simple-mode .guide-point p          { font-size: 17px; line-height: 1.7; color: var(--s-text); }
+body.simple-mode .guide-step-content strong { font-size: 18px; color: var(--s-text); }
+body.simple-mode .guide-note p           { font-size: 15px; color: var(--s-text); }
+body.simple-mode .guide-sub-heading      { font-size: 14px; color: var(--s-accent); }
+body.simple-mode .guide-arabic           { font-size: 26px; }
+body.simple-mode .guide-translit         { font-size: 16px; }
+body.simple-mode .guide-meaning          { font-size: 16px; color: var(--s-text); }
+body.simple-mode .guide-table            { font-size: 15px; }
+body.simple-mode .guide-group-title      { color: var(--s-accent); font-size: 14px; }
+body.simple-mode .guide-footnote         { color: var(--s-muted); font-size: 14px; }
+
+body.simple-mode .form-group label       { font-size: 15px; color: var(--s-text); }
+body.simple-mode .form-group input,
+body.simple-mode .form-group select      { font-size: 18px; color: var(--s-text); border-color: #9fb3a7; background: var(--s-card); }
+body.simple-mode .settings-help-text     { font-size: 15px; color: var(--s-muted); }
+
+body.simple-mode .about-body,
+body.simple-mode .about-feature-list li p { font-size: 16px; color: var(--s-text); }
+
+/* ── Navigation: larger labels, inactive items clearly visible ── */
+body.simple-mode .mobile-bottom-nav {
+    background: var(--s-card);
+    border-top: 1.5px solid var(--s-line);
+}
+body.simple-mode .bottom-nav-item           { color: var(--s-muted); }
+body.simple-mode .bottom-nav-item .nav-symbol-img { opacity: 0.85; }
+body.simple-mode .bottom-nav-item.active    { color: var(--s-accent); }
+body.simple-mode .bottom-nav-item.active::before { background: var(--s-accent); height: 3px; }
+body.simple-mode .bottom-nav-label          { font-size: 13px; font-weight: 600; }
+body.simple-mode .bottom-nav-item .material-icons { font-size: 26px; }
+body.simple-mode .bottom-nav-item .nav-symbol-img { width: 26px; height: 26px; }
+
+body.simple-mode .desktop-side-nav  { background: var(--s-card); border-right: 1.5px solid var(--s-line); }
+body.simple-mode .side-nav-item     { color: var(--s-muted); }
+body.simple-mode .side-nav-item.active { color: var(--s-accent); background: var(--s-tint); }
+
+/* ── Phones: the plain label/value layout replaces the sundial ── */
+@media (max-width: 768px) {
+    body.simple-mode .next-prayer-section {
+        display: grid !important;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "name time" "count count";
+        align-items: end;
+        gap: 14px 12px;
+        min-height: 0;
+        margin: 4px 0 14px !important;
+        padding: 20px !important;
+        background: var(--s-card) !important;
+        border: 1.5px solid var(--s-line) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 1px 3px rgba(20, 36, 27, 0.06) !important;
+    }
+
+    body.simple-mode .next-prayer-section .next-prayer-info      { grid-area: name;  margin: 0; align-items: flex-start; text-align: left; }
+    body.simple-mode .next-prayer-section .next-prayer-time-info { grid-area: time;  margin: 0; align-items: flex-end;   text-align: right; }
+    body.simple-mode .next-prayer-section .countdown-info {
+        grid-area: count;
+        margin: 0;
+        padding-top: 12px;
+        border-top: 1.5px solid var(--s-line);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+    }
+
+    body.simple-mode .next-prayer-info-label,
+    body.simple-mode .next-prayer-time-label,
+    body.simple-mode .next-prayer-section .countdown-info .countdown-label { display: block !important; }
+
+    body.simple-mode .next-prayer-name { font-size: 34px; line-height: 1.1; }
+    body.simple-mode .next-prayer-time { font-size: 28px; line-height: 1.1; }
+    body.simple-mode .countdown        { font-size: 20px; }
+
+    /* "Viewing another day" badge + Back to Today, hidden in the compact layout */
+    body.simple-mode .next-prayer-section .date-navigation-badge[style*="flex"],
+    body.simple-mode .next-prayer-section .date-navigation-badge[style*="block"] {
+        display: flex !important;
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Separate rows instead of one timeline card */
+    body.simple-mode .prayer-grid {
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        gap: 10px;
+    }
+
+    /* The compact layout forces transparent, borderless cards with !important */
+    body.simple-mode .prayer-card {
+        padding: 16px 18px !important;
+        min-height: 0;
+        align-items: center;
+        background: var(--s-card) !important;
+        border: 1.5px solid var(--s-line) !important;
+        border-radius: 14px !important;
+        box-shadow: 0 1px 3px rgba(20, 36, 27, 0.06) !important;
+    }
+
+    body.simple-mode .prayer-card.passed { background: #f7f9f8 !important; }
+
+    body.simple-mode .prayer-card.active {
+        background: var(--s-tint) !important;
+        border: 2px solid var(--s-accent) !important;
+        box-shadow: inset 6px 0 0 var(--s-accent) !important;
+    }
+
+    body.simple-mode .prayer-card > div:first-of-type { padding-left: 0; }
+    body.simple-mode .prayer-card > div:last-of-type  { align-items: center; }
+    body.simple-mode .prayer-name { margin-bottom: 2px; }
+
+    body.simple-mode .mobile-bottom-nav { height: calc(68px + env(safe-area-inset-bottom, 0px)); }
+    body.simple-mode .container         { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+
+body.simple-mode .next-prayer-section .next-prayer-time-info .next-prayer-time { font-weight: 700; }
+
+/* ============================================================
+   BISMILLAH — same size and spacing on every page.
+   (Overrides the per-page rules above.) Keep near the end.
+   ============================================================ */
+body .container > .bismillah {
+    display: block;
+    font-size: 22px;
+    line-height: 1.5;
+    text-align: center;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+@media (max-width: 768px) {
+    /* Home screen: the bismillah lives inside the header row */
+    body .header {
+        padding-top: 0;
+        margin-top: 0;
+    }
+    body .header .bismillah {
+        font-size: 22px;
+        line-height: 1.5;
+        padding: 0;
+        margin: 0;
+    }
+    /* header gap (12px) + this margin = the same 20px as other pages */
+    body .header .date-info { margin-top: 8px; }
+    /* Kids lays the header out as a block (no gap) with its own padding */
+    body.kids-mode .header { padding-top: 0; margin-top: 0; }
+    body.kids-mode .header .date-info { margin-top: 20px; }
+}
+
+/* ============================================================
+   PAGE HEADER — one centred header card on every page
+   (Settings, Guide, Qibla, About, Tools). Colours per theme
+   come from the .guide-page-header rules above.
+   ============================================================ */
+body .guide-page-header {
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+body .guide-page-title-area { flex: none; }
+
+body .page-intro {
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ui-muted);
+    margin: -4px 8px 16px;
+}
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .page-intro { color: rgba(255, 255, 255, 0.8); }
+body.kids-mode .page-intro { color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important; }
+
+/* ============================================================
+   BOTTOM BAR — floating glass pill (iOS style).
+   The active tab gets a tinted capsule so it is easy to spot.
+   Colours are per-theme variables; layout is shared.
+   ============================================================ */
+@media (max-width: 768px) {
+    /* Doubled class: the default theme's mobile rule
+       "body:not(…) * { background: transparent !important }" would
+       otherwise win (0,2,1). */
+    body .mobile-bottom-nav.mobile-bottom-nav {
+        --nav-bg:            rgba(16, 36, 24, 0.55);
+        --nav-border:        rgba(255, 255, 255, 0.18);
+        --nav-text:          rgba(255, 255, 255, 0.78);
+        --nav-active-bg:     rgba(244, 213, 113, 0.26);
+        --nav-active-border: rgba(244, 213, 113, 0.6);
+        --nav-active-text:   #f4d571;
+        --nav-shadow:        0 10px 30px rgba(0, 0, 0, 0.28);
+
+        left: 12px;
+        right: 12px;
+        bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) - 4px));
+        height: 64px !important;
+        padding: 5px !important;
+        gap: 2px;
+        border-radius: 999px;
+        border: 1px solid var(--nav-border) !important;
+        background: var(--nav-bg) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        backdrop-filter: blur(22px) saturate(180%);
+        box-shadow: var(--nav-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    body.ramadan-mode .mobile-bottom-nav.mobile-bottom-nav {
+        --nav-bg:            rgba(255, 252, 244, 0.72);
+        --nav-border:        rgba(139, 105, 20, 0.18);
+        --nav-text:          rgba(107, 80, 22, 0.8);
+        --nav-active-bg:     rgba(139, 105, 20, 0.14);
+        --nav-active-border: rgba(139, 105, 20, 0.4);
+        --nav-active-text:   #6b5016;
+        --nav-shadow:        0 10px 30px rgba(107, 80, 22, 0.18);
+    }
+
+    body.kids-mode .mobile-bottom-nav.mobile-bottom-nav {
+        --nav-bg:            rgba(0, 0, 0, 0.4);
+        --nav-border:        rgba(255, 255, 255, 0.25);
+        --nav-text:          rgba(255, 255, 255, 0.85);
+        --nav-active-bg:     rgba(255, 255, 255, 0.3);
+        --nav-active-border: rgba(255, 255, 255, 0.7);
+        --nav-active-text:   #ffffff;
+    }
+
+    /* Simple: same shape, but solid (the Simple theme removes blur) */
+    body.simple-mode .mobile-bottom-nav.mobile-bottom-nav {
+        --nav-bg:            #ffffff;
+        --nav-border:        var(--s-line);
+        --nav-text:          var(--s-muted);
+        --nav-active-bg:     var(--s-tint);
+        --nav-active-border: var(--s-accent);
+        --nav-active-text:   var(--s-accent);
+        --nav-shadow:        0 4px 14px rgba(20, 36, 27, 0.12);
+    }
+
+    body .bottom-nav-item.bottom-nav-item {
+        border-radius: 999px;
+        border: 1px solid transparent;
+        padding: 4px 2px;
+        gap: 2px;
+        color: var(--nav-text) !important;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    body .bottom-nav-item .nav-symbol-img { opacity: 0.85; }
+
+    body .bottom-nav-item.bottom-nav-item.active {
+        background: var(--nav-active-bg) !important;
+        border-color: var(--nav-active-border);
+        color: var(--nav-active-text) !important;
+    }
+
+    body .bottom-nav-item.active .nav-symbol-img { opacity: 1; }
+    body .bottom-nav-item.active .bottom-nav-label { font-weight: 700; }
+    body .bottom-nav-item.active::before { display: none !important; }
+
+    /* Room for the floating bar */
+    body .container {
+        padding-bottom: calc(64px + 28px + max(12px, env(safe-area-inset-bottom, 0px))) !important;
+    }
+
+    body .install-nudge {
+        bottom: calc(64px + 10px + max(12px, calc(env(safe-area-inset-bottom, 0px) - 4px)));
+    }
+}
