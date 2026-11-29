@@ -10,7 +10,7 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v14';
+const CACHE_VERSION = 'nimazi-v17';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [
@@ -21,8 +21,10 @@ const APP_SHELL = [
     'settings.html',
     'about.html',
     'tools.html',
+    'tasbih.html',
     'css/styles.css',
     'js/theme.js',
+    'js/i18n.js',
     'js/utils.js',
     'js/app.js',
     'js/guide.js',
@@ -30,6 +32,8 @@ const APP_SHELL = [
     'js/qibla.js',
     'js/geomag.js',
     'js/push.js',
+    'js/tasbih.js',
+    'js/prayerlog.js',
     'assets/images/bg-green-mobile.jpg',
     'assets/images/bg-ramadan.jpg',
     'assets/images/bg-kids.jpg',

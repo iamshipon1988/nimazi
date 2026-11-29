@@ -64,3 +64,34 @@ export function formatLocalTime(iso) {
     const [h, m] = iso.slice(11, 16).split(':').map(Number);
     return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 }
+
+// ---------- Alert text in the device's language (mirrors js/i18n.js) ----------
+
+export const ALERT_LANGS = {
+    en: { locale: 'en-US', names: { Fajr: 'Fajr', Dhuhr: 'Dhuhr', Asr: 'Asr', Maghrib: 'Maghrib', Isha: 'Isha' }, body: 'It’s time for {prayer}. Tap to hear the Athan.' },
+    bn: { locale: 'bn-BD', names: { Fajr: 'ফজর', Dhuhr: 'যোহর', Asr: 'আসর', Maghrib: 'মাগরিব', Isha: 'এশা' }, body: '{prayer}-এর সময় হয়েছে। আজান শুনতে চাপুন।' },
+    ur: { locale: 'ur-PK', names: { Fajr: 'فجر', Dhuhr: 'ظہر', Asr: 'عصر', Maghrib: 'مغرب', Isha: 'عشاء' }, body: '{prayer} کا وقت ہو گیا ہے۔ اذان سننے کے لیے ٹیپ کریں۔' },
+    ar: { locale: 'ar', names: { Fajr: 'الفجر', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' }, body: 'حان وقت صلاة {prayer}. اضغط لسماع الأذان.' },
+    id: { locale: 'id-ID', names: { Fajr: 'Subuh', Dhuhr: 'Zuhur', Asr: 'Asar', Maghrib: 'Magrib', Isha: 'Isya' }, body: 'Waktunya salat {prayer}. Ketuk untuk mendengarkan azan.' },
+};
+
+export function normaliseLang(lang) {
+    return ALERT_LANGS[lang] ? lang : 'en';
+}
+
+/** Prayer time label in the device's language, time zone and 12/24-hour preference. */
+export function formatAlertTime(iso, { lang = 'en', hour24 = false, timeZone } = {}) {
+    try {
+        return new Intl.DateTimeFormat(ALERT_LANGS[normaliseLang(lang)].locale, {
+            hour: 'numeric', minute: '2-digit', hourCycle: hour24 ? 'h23' : 'h12', timeZone: timeZone || 'UTC',
+        }).format(new Date(Date.parse(iso)));
+    } catch (e) {
+        return formatLocalTime(iso);   // e.g. unknown time zone
+    }
+}
+
+export function alertText(prayer, label, lang) {
+    const L = ALERT_LANGS[normaliseLang(lang)];
+    const name = L.names[prayer] || prayer;
+    return { title: `${name} · ${label}`, body: L.body.replace('{prayer}', name) };
+}

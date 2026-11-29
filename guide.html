@@ -11,11 +11,11 @@
      (set per theme in js/theme.js). -->
 <meta name="theme-color" content="#545d3c">
 
-<title>Guide - Nimazi</title>
+<title data-i18n="title.guide">Explore - Nimazi</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=14" rel="stylesheet">
+<link href="css/styles.css?v=17" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
@@ -26,7 +26,8 @@
 </head>
 
 <body class="guidePage">
-<script src="js/theme.js?v=14"></script>
+<script src="js/theme.js?v=17"></script>
+<script src="js/i18n.js?v=17"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -36,11 +37,28 @@
     <div id="guideHub">
         <div class="guide-page-header">
             <div class="guide-page-title-area">
-                <h1 class="guide-page-title">Guide</h1>
+                <h1 class="guide-page-title" data-i18n="guide.title">Explore</h1>
             </div>
         </div>
+        <p class="page-intro guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
 
-        <h2 class="guide-group-title">Prayer Basics</h2>
+        <h2 class="guide-group-title" data-i18n="guide.yours">Your Prayers</h2>
+        <nav class="guide-sections" aria-label="Your Prayers">
+            <a class="guide-section guide-link" href="#log">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="material-icons guide-section-icon guide-tool-icon">fact_check</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title" data-i18n="log.title">Prayer log</span>
+                            <span class="guide-section-subtitle" data-i18n="log.screenSub">Track the prayers you’ve prayed</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+        </nav>
+
+        <h2 class="guide-group-title" data-i18n="guide.basics">Prayer Basics</h2>
         <nav class="guide-sections" aria-label="Prayer Basics">
             <a class="guide-section guide-link" href="#wudu">
                 <span class="guide-section-header">
@@ -92,7 +110,7 @@
             </a>
         </nav>
 
-        <h2 class="guide-group-title">Special Prayers</h2>
+        <h2 class="guide-group-title" data-i18n="guide.special">Special Prayers</h2>
         <nav class="guide-sections" aria-label="Special Prayers">
             <a class="guide-section guide-link" href="#jumuah">
                 <span class="guide-section-header">
@@ -132,7 +150,7 @@
             </a>
         </nav>
 
-        <h2 class="guide-group-title">Situations</h2>
+        <h2 class="guide-group-title" data-i18n="guide.situations">Situations</h2>
         <nav class="guide-sections" aria-label="Situations">
             <a class="guide-section guide-link" href="#travel">
                 <span class="guide-section-header">
@@ -172,15 +190,27 @@
             </a>
         </nav>
 
-        <h2 class="guide-group-title">Tools</h2>
+        <h2 class="guide-group-title" data-i18n="guide.tools">Tools</h2>
         <nav class="guide-sections" aria-label="Tools">
+            <a class="guide-section guide-link" href="tasbih.html">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="material-icons guide-section-icon guide-tool-icon">radio_button_checked</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title" data-i18n="tasbih.title">Tasbih</span>
+                            <span class="guide-section-subtitle" data-i18n="tasbih.guideSub">Count your dhikr</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
             <a class="guide-section guide-link" href="qibla.html">
                 <span class="guide-section-header">
                     <span class="guide-section-title-row">
                         <span class="material-icons guide-section-icon guide-tool-icon">explore</span>
                         <span class="guide-section-title-group">
-                            <span class="guide-section-title">Qibla</span>
-                            <span class="guide-section-subtitle">Find the direction of the Kaaba</span>
+                            <span class="guide-section-title" data-i18n="nav.qibla">Qibla</span>
+                            <span class="guide-section-subtitle" data-i18n="guide.qiblaSub">Find the direction of the Kaaba</span>
                         </span>
                     </span>
                     <span class="material-icons guide-chevron">chevron_right</span>
@@ -191,8 +221,8 @@
                     <span class="guide-section-title-row">
                         <span class="material-icons guide-section-icon guide-tool-icon">volunteer_activism</span>
                         <span class="guide-section-title-group">
-                            <span class="guide-section-title">Zakat</span>
-                            <span class="guide-section-subtitle">Calculate what you owe</span>
+                            <span class="guide-section-title" data-i18n="tools.zakat">Zakat</span>
+                            <span class="guide-section-subtitle" data-i18n="guide.zakatSub">Calculate what you owe</span>
                         </span>
                     </span>
                     <span class="material-icons guide-chevron">open_in_new</span>
@@ -203,8 +233,8 @@
                     <span class="guide-section-title-row">
                         <span class="material-icons guide-section-icon guide-tool-icon">account_tree</span>
                         <span class="guide-section-title-group">
-                            <span class="guide-section-title">Mirath</span>
-                            <span class="guide-section-subtitle">Split an inheritance by Islamic law</span>
+                            <span class="guide-section-title" data-i18n="tools.mirath">Mirath</span>
+                            <span class="guide-section-subtitle" data-i18n="guide.mirathSub">Split an inheritance by Islamic law</span>
                         </span>
                     </span>
                     <span class="material-icons guide-chevron">open_in_new</span>
@@ -218,11 +248,49 @@
         </p>
     </div>
 
+    <article class="guide-topic" id="topic-log" data-title="Prayer log" data-i18n-title-key="log.title" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            <span data-i18n="guide.back">Explore</span>
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
+                <div class="guide-section-title-row">
+                    <span class="material-icons guide-section-icon guide-tool-icon">fact_check</span>
+                    <div class="guide-section-title-group">
+                        <h1 class="guide-section-title" data-i18n="log.title">Prayer log</h1>
+                        <span class="guide-section-subtitle" data-i18n="log.screenSub">Track the prayers you’ve prayed</span>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-section-body-inner prayer-log-screen">
+                <p class="prayer-log-big" data-log="today"></p>
+                <div class="prayer-log-week" data-log="week"></div>
+                <p class="prayer-log-foot" data-log="weekText"></p>
+
+                <h3 class="guide-sub-heading" data-i18n="log.month">Last 4 weeks</h3>
+                <div class="prayer-log-month" data-log="month"></div>
+                <div class="prayer-log-legend" aria-hidden="true">
+                    <span data-i18n="log.less">Fewer</span>
+                    <span class="prayer-log-cell level-0"></span><span class="prayer-log-cell level-2"></span><span class="prayer-log-cell level-4"></span><span class="prayer-log-cell level-5"></span>
+                    <span data-i18n="log.more">All five</span>
+                </div>
+                <p class="prayer-log-foot" data-log="monthText"></p>
+
+                <div class="guide-note">
+                    <span class="material-icons guide-note-icon">info</span>
+                    <p><span data-i18n="log.howTo">Tick a prayer on the Prayer screen once you’ve prayed it.</span> <span data-i18n="log.private">Saved only on this phone.</span></p>
+                </div>
+            </div>
+        </div>
+    </article>
+
     <article class="guide-topic" id="topic-wudu" data-title="Wudu" hidden>
         <a class="guide-back" href="guide.html">
             <span class="material-icons">arrow_back</span>
-            Guide
+            <span data-i18n="guide.back">Explore</span>
         </a>
+        <p class="guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
         <div class="guide-section guide-topic-card">
             <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
@@ -233,7 +301,7 @@
                     </div>
                 </div>
             </div>
-            <div class="guide-section-body-inner">
+            <div class="guide-section-body-inner" lang="en" dir="ltr">
                     <p class="guide-intro">Wudu (ablution) is required before every Salah. It purifies the body and prepares the heart for prayer. Use clean water and perform each step in order.</p>
 
                     <div class="guide-steps">
@@ -313,8 +381,9 @@
     <article class="guide-topic" id="topic-prayer" data-title="How to Pray" hidden>
         <a class="guide-back" href="guide.html">
             <span class="material-icons">arrow_back</span>
-            Guide
+            <span data-i18n="guide.back">Explore</span>
         </a>
+        <p class="guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
         <div class="guide-section guide-topic-card">
             <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
@@ -325,7 +394,7 @@
                     </div>
                 </div>
             </div>
-            <div class="guide-section-body-inner">
+            <div class="guide-section-body-inner" lang="en" dir="ltr">
                     <p class="guide-intro">Salah is performed five times daily. Each prayer is made up of units called <strong>Rakats</strong>. Ensure you have performed Wudu and are facing the Qibla (direction of Mecca) before you begin.</p>
 
                     <h3 class="guide-sub-heading">Daily Prayer Rakats</h3>
@@ -446,8 +515,9 @@
     <article class="guide-topic" id="topic-recitations" data-title="Essential Recitations" hidden>
         <a class="guide-back" href="guide.html">
             <span class="material-icons">arrow_back</span>
-            Guide
+            <span data-i18n="guide.back">Explore</span>
         </a>
+        <p class="guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
         <div class="guide-section guide-topic-card">
             <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
@@ -458,7 +528,7 @@
                     </div>
                 </div>
             </div>
-            <div class="guide-section-body-inner">
+            <div class="guide-section-body-inner" lang="en" dir="ltr">
                     <p class="guide-intro">These are the core recitations used in every prayer. Each one shows the Arabic, how to pronounce it, and what it means. Take them one at a time. Even learning Al-Fatiha first lets you pray.</p>
                     <div class="guide-recitation">
                         <div class="guide-recitation-head">
@@ -513,8 +583,9 @@
     <article class="guide-topic" id="topic-after-prayer" data-title="After Prayer" hidden>
         <a class="guide-back" href="guide.html">
             <span class="material-icons">arrow_back</span>
-            Guide
+            <span data-i18n="guide.back">Explore</span>
         </a>
+        <p class="guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
         <div class="guide-section guide-topic-card">
             <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
@@ -525,7 +596,7 @@
                     </div>
                 </div>
             </div>
-            <div class="guide-section-body-inner">
+            <div class="guide-section-body-inner" lang="en" dir="ltr">
                     <p class="guide-intro">The Prophet ﷺ would stay seated after the Fard prayer to remember Allah. These short phrases take only a few minutes and are a beautiful habit to build.</p>
                     <div class="guide-recitation">
                         <div class="guide-recitation-head">
@@ -572,6 +643,11 @@
                         <p>Reciting <strong>Ayatul Kursi</strong> (Surah Al-Baqarah, verse 255) after each Fard prayer is also strongly recommended. This is a good time for your own personal du'a, in any language.</p>
                     </div>
 
+                <a class="guide-tasbih-link" href="tasbih.html" dir="auto">
+                    <span class="material-icons">radio_button_checked</span>
+                    <span data-i18n="tasbih.open">Open the Tasbih counter</span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </a>
             </div>
         </div>
     </article>
@@ -579,8 +655,9 @@
     <article class="guide-topic" id="topic-jumuah" data-title="Jumu'ah" hidden>
         <a class="guide-back" href="guide.html">
             <span class="material-icons">arrow_back</span>
-            Guide
+            <span data-i18n="guide.back">Explore</span>
         </a>
+        <p class="guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
         <div class="guide-section guide-topic-card">
             <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
@@ -591,7 +668,7 @@
                     </div>
                 </div>
             </div>
-            <div class="guide-section-body-inner">
+            <div class="guide-section-body-inner" lang="en" dir="ltr">
                     <p class="guide-intro">Jumu'ah is the weekly congregational prayer held every Friday at the time of Dhuhr. It replaces Dhuhr for those who attend, and it is obligatory for adult men who are not travelling or ill. Women are welcome to attend; if they don't, they pray Dhuhr as normal.</p>
                     <h3 class="guide-sub-heading">Sunnah of Friday</h3>
                     <div class="guide-points">
@@ -659,8 +736,9 @@
     <article class="guide-topic" id="topic-travel" data-title="Travel, Illness & Missed Prayers" hidden>
         <a class="guide-back" href="guide.html">
             <span class="material-icons">arrow_back</span>
-            Guide
+            <span data-i18n="guide.back">Explore</span>
         </a>
+        <p class="guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
         <div class="guide-section guide-topic-card">
             <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
@@ -671,7 +749,7 @@
                     </div>
                 </div>
             </div>
-            <div class="guide-section-body-inner">
+            <div class="guide-section-body-inner" lang="en" dir="ltr">
                     <p class="guide-intro">Islam makes prayer easier when life gets difficult. Prayer is never dropped, but it can be shortened, combined, or adjusted to your situation.</p>
                     <h3 class="guide-sub-heading">When Travelling</h3>
                     <div class="guide-points">
@@ -718,8 +796,9 @@
     <article class="guide-topic" id="topic-sahw" data-title="Made a Mistake?" hidden>
         <a class="guide-back" href="guide.html">
             <span class="material-icons">arrow_back</span>
-            Guide
+            <span data-i18n="guide.back">Explore</span>
         </a>
+        <p class="guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
         <div class="guide-section guide-topic-card">
             <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
@@ -730,7 +809,7 @@
                     </div>
                 </div>
             </div>
-            <div class="guide-section-body-inner">
+            <div class="guide-section-body-inner" lang="en" dir="ltr">
                     <p class="guide-intro">Everyone gets distracted in prayer sometimes. Sujood as-Sahw (the prostration of forgetfulness) is two extra prostrations that make up for small mistakes, so you don't have to start over.</p>
                     <h3 class="guide-sub-heading">When to Do It</h3>
                     <div class="guide-points">
@@ -776,8 +855,9 @@
     <article class="guide-topic" id="topic-forbidden-times" data-title="When Not to Pray" hidden>
         <a class="guide-back" href="guide.html">
             <span class="material-icons">arrow_back</span>
-            Guide
+            <span data-i18n="guide.back">Explore</span>
         </a>
+        <p class="guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
         <div class="guide-section guide-topic-card">
             <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
@@ -788,7 +868,7 @@
                     </div>
                 </div>
             </div>
-            <div class="guide-section-body-inner">
+            <div class="guide-section-body-inner" lang="en" dir="ltr">
                     <p class="guide-intro">There are three short windows when voluntary (nafl) prayer should be avoided. The prayer times on the home screen help you spot them.</p>
                     <div class="guide-points">
                         <div class="guide-point">
@@ -816,8 +896,9 @@
     <article class="guide-topic" id="topic-tarawih" data-title="Tarawih" hidden>
         <a class="guide-back" href="guide.html">
             <span class="material-icons">arrow_back</span>
-            Guide
+            <span data-i18n="guide.back">Explore</span>
         </a>
+        <p class="guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
         <div class="guide-section guide-topic-card">
             <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
@@ -828,7 +909,7 @@
                     </div>
                 </div>
             </div>
-            <div class="guide-section-body-inner">
+            <div class="guide-section-body-inner" lang="en" dir="ltr">
                     <p class="guide-intro">Tarawih (تراويح) is a special Sunnah prayer performed every night during Ramadan, after Isha. Its name means "rest" — a short break is taken after every four Rakats.</p>
 
                     <h3 class="guide-sub-heading">Overview</h3>
@@ -901,8 +982,9 @@
     <article class="guide-topic" id="topic-eid" data-title="Eid Prayer" hidden>
         <a class="guide-back" href="guide.html">
             <span class="material-icons">arrow_back</span>
-            Guide
+            <span data-i18n="guide.back">Explore</span>
         </a>
+        <p class="guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
         <div class="guide-section guide-topic-card">
             <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
@@ -913,7 +995,7 @@
                     </div>
                 </div>
             </div>
-            <div class="guide-section-body-inner">
+            <div class="guide-section-body-inner" lang="en" dir="ltr">
 
                     <div class="guide-eid-types">
                         <div class="guide-eid-type">
@@ -1003,57 +1085,58 @@
 
 <!-- Desktop Side Navigation -->
 <nav class="desktop-side-nav">
-    <a href="index.html" class="side-nav-item" aria-label="Prayer Times">
+    <a href="index.html" class="side-nav-item" aria-label="Prayer Times" data-i18n-aria="nav.prayerTimes">
         <span class="material-icons">accessibility_new</span>
-        <span class="side-nav-tooltip">Prayer</span>
+        <span class="side-nav-tooltip" data-i18n="nav.prayer">Prayer</span>
     </a>
-    <a href="guide.html" class="side-nav-item active" aria-label="Guide">
-        <span class="material-icons">clean_hands</span>
-        <span class="side-nav-tooltip">Guide</span>
+    <a href="guide.html" class="side-nav-item active" aria-label="Explore" data-i18n-aria="nav.guide">
+        <span class="material-icons">grid_view</span>
+        <span class="side-nav-tooltip" data-i18n="nav.guide">Explore</span>
     </a>
-    <a href="qibla.html" class="side-nav-item" aria-label="Qibla Compass">
+    <a href="qibla.html" class="side-nav-item" aria-label="Qibla Compass" data-i18n-aria="nav.qiblaCompass">
         <span class="material-icons">explore</span>
-        <span class="side-nav-tooltip">Qibla</span>
+        <span class="side-nav-tooltip" data-i18n="nav.qibla">Qibla</span>
     </a>
-    <a href="settings.html" class="side-nav-item" aria-label="Settings">
+    <a href="settings.html" class="side-nav-item" aria-label="Settings" data-i18n-aria="nav.settings">
         <span class="material-icons">settings</span>
-        <span class="side-nav-tooltip">Settings</span>
+        <span class="side-nav-tooltip" data-i18n="nav.settings">Settings</span>
     </a>
-    <a href="tools.html" class="side-nav-item" aria-label="More Tools">
+    <a href="tools.html" class="side-nav-item" aria-label="More Tools" data-i18n-aria="nav.moreTools">
         <span class="material-icons">apps</span>
-        <span class="side-nav-tooltip">Tools</span>
+        <span class="side-nav-tooltip" data-i18n="nav.tools">Tools</span>
     </a>
-    <a href="about.html" class="side-nav-item" aria-label="About">
+    <a href="about.html" class="side-nav-item" aria-label="About" data-i18n-aria="nav.about">
         <svg class="nav-symbol-img" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M531.21 266.467L531.5 266.5C532.06 267.165 528.29 273.068 527.505 274.559C511.655 304.697 534.85 337.921 569.81 338.561C578.92 338.728 588.835 335.022 595.61 328.365C587.48 346.514 574.745 354.565 555.86 358.577C558.265 368.894 559.135 371.158 557.03 381.871C577.205 423.683 603.365 436.085 640.08 459.252C670.715 480.492 706.63 507.12 723.03 541.5C749.795 597.625 738.515 646.98 681.54 674.615C686.91 652.685 689.19 631.635 684.81 609.44C678.155 575.7 658.335 547.125 631.005 526.81C622.495 520.485 611.52 513.445 602.535 507.42C582.88 494.362 566.055 482.361 550.355 464.647C521.245 499.377 484.267 512.91 453.109 543.86C426.913 569.88 415.474 596.22 415.451 632.815C386.454 603.98 362.011 576.615 385.617 534.78C404.787 500.805 436.61 477.931 468.299 456.509C482.026 447.228 496.644 439.053 509.095 428.087C525.105 414.054 534.28 399.421 544.79 381.376C541.905 372.601 543.555 367.442 546.045 358.799C544.66 358.467 543.285 358.114 541.915 357.741C497.101 345.405 490.624 289.397 531.21 266.467Z"/><path d="M721.495 252.77C722.835 254.143 737.395 294.47 739.645 299.963C754.995 301.066 772.365 300.899 788.065 301.539C776.145 312.319 762.8 323.345 750.495 333.863C754.145 346.25 760.96 369.33 763.405 381.727C750.035 373.044 736.91 363.714 723.35 354.951C720.805 356.202 713.33 361.784 710.735 363.654C701.865 370.145 692.915 376.529 683.885 382.802C687.205 367.314 691.73 350.344 695.655 334.882C691.78 331.07 686.455 327.156 682.135 323.694C673.7 317.028 665.38 310.222 657.175 303.28L706.095 300.449C711.07 284.505 716.2 268.611 721.495 252.77Z"/><path d="M525.5 171C535.921 171 546.232 171.471 556.414 172.39C414.686 186.48 304 306.063 304 451.5C304 606.416 429.584 732 584.5 732C729.937 732 849.52 621.314 863.609 479.585C864.528 489.767 865 510.5 865 510.5C865 698.001 713.001 850 525.5 850C337.999 850 186 698.001 186 510.5C186 322.999 337.999 171 525.5 171Z"/></svg>
-        <span class="side-nav-tooltip">About</span>
+        <span class="side-nav-tooltip" data-i18n="nav.about">About</span>
     </a>
 </nav>
 
 <!-- Mobile Bottom Navigation -->
 <div class="mobile-bottom-nav">
-    <a href="index.html" class="bottom-nav-item" aria-label="Prayer Times">
+    <a href="index.html" class="bottom-nav-item" aria-label="Prayer Times" data-i18n-aria="nav.prayerTimes">
         <span class="material-icons">accessibility_new</span>
-        <span class="bottom-nav-label">Prayer</span>
+        <span class="bottom-nav-label" data-i18n="nav.prayer">Prayer</span>
     </a>
-    <a href="guide.html" class="bottom-nav-item active" aria-label="Guide">
-        <span class="material-icons">clean_hands</span>
-        <span class="bottom-nav-label">Guide</span>
+    <a href="guide.html" class="bottom-nav-item active" aria-label="Explore" data-i18n-aria="nav.guide">
+        <span class="material-icons">grid_view</span>
+        <span class="bottom-nav-label" data-i18n="nav.guide">Explore</span>
     </a>
-    <a href="qibla.html" class="bottom-nav-item" aria-label="Qibla Compass">
+    <a href="qibla.html" class="bottom-nav-item" aria-label="Qibla Compass" data-i18n-aria="nav.qiblaCompass">
         <span class="material-icons">explore</span>
-        <span class="bottom-nav-label">Qibla</span>
+        <span class="bottom-nav-label" data-i18n="nav.qibla">Qibla</span>
     </a>
-    <a href="settings.html" class="bottom-nav-item" aria-label="Settings">
+    <a href="settings.html" class="bottom-nav-item" aria-label="Settings" data-i18n-aria="nav.settings">
         <span class="material-icons">settings</span>
-        <span class="bottom-nav-label">Settings</span>
+        <span class="bottom-nav-label" data-i18n="nav.settings">Settings</span>
     </a>
-    <a href="about.html" class="bottom-nav-item" aria-label="About">
+    <a href="about.html" class="bottom-nav-item" aria-label="About" data-i18n-aria="nav.about">
         <svg class="nav-symbol-img" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M531.21 266.467L531.5 266.5C532.06 267.165 528.29 273.068 527.505 274.559C511.655 304.697 534.85 337.921 569.81 338.561C578.92 338.728 588.835 335.022 595.61 328.365C587.48 346.514 574.745 354.565 555.86 358.577C558.265 368.894 559.135 371.158 557.03 381.871C577.205 423.683 603.365 436.085 640.08 459.252C670.715 480.492 706.63 507.12 723.03 541.5C749.795 597.625 738.515 646.98 681.54 674.615C686.91 652.685 689.19 631.635 684.81 609.44C678.155 575.7 658.335 547.125 631.005 526.81C622.495 520.485 611.52 513.445 602.535 507.42C582.88 494.362 566.055 482.361 550.355 464.647C521.245 499.377 484.267 512.91 453.109 543.86C426.913 569.88 415.474 596.22 415.451 632.815C386.454 603.98 362.011 576.615 385.617 534.78C404.787 500.805 436.61 477.931 468.299 456.509C482.026 447.228 496.644 439.053 509.095 428.087C525.105 414.054 534.28 399.421 544.79 381.376C541.905 372.601 543.555 367.442 546.045 358.799C544.66 358.467 543.285 358.114 541.915 357.741C497.101 345.405 490.624 289.397 531.21 266.467Z"/><path d="M721.495 252.77C722.835 254.143 737.395 294.47 739.645 299.963C754.995 301.066 772.365 300.899 788.065 301.539C776.145 312.319 762.8 323.345 750.495 333.863C754.145 346.25 760.96 369.33 763.405 381.727C750.035 373.044 736.91 363.714 723.35 354.951C720.805 356.202 713.33 361.784 710.735 363.654C701.865 370.145 692.915 376.529 683.885 382.802C687.205 367.314 691.73 350.344 695.655 334.882C691.78 331.07 686.455 327.156 682.135 323.694C673.7 317.028 665.38 310.222 657.175 303.28L706.095 300.449C711.07 284.505 716.2 268.611 721.495 252.77Z"/><path d="M525.5 171C535.921 171 546.232 171.471 556.414 172.39C414.686 186.48 304 306.063 304 451.5C304 606.416 429.584 732 584.5 732C729.937 732 849.52 621.314 863.609 479.585C864.528 489.767 865 510.5 865 510.5C865 698.001 713.001 850 525.5 850C337.999 850 186 698.001 186 510.5C186 322.999 337.999 171 525.5 171Z"/></svg>
-        <span class="bottom-nav-label">About</span>
+        <span class="bottom-nav-label" data-i18n="nav.about">About</span>
     </a>
 </div>
 
-<script src="js/utils.js?v=14"></script>
-<script src="js/guide.js?v=14"></script>
+<script src="js/utils.js?v=17"></script>
+<script src="js/prayerlog.js?v=17"></script>
+<script src="js/guide.js?v=17"></script>
 </body>
 </html>

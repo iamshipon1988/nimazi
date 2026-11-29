@@ -49,8 +49,7 @@ function distanceToKaabaKm(lat, lng) {
 }
 
 function compassPoint(deg) {
-    const points = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-    return points[Math.round(deg / 45) % 8];
+    return t('compass.' + (Math.round(deg / 45) % 8));   // N, NE, E… in the app language
 }
 
 // What to face on a hand-held (magnetic) compass, which also points to magnetic north
@@ -60,8 +59,9 @@ function magneticBearing() {
 
 function declinationNote() {
     const d = qibla.declination;
-    if (Math.abs(d) < 0.5) return 'Magnetic and true north line up here, so no correction is needed.';
-    return `Corrected for magnetic north, which is ${Math.abs(d).toFixed(1)}° ${d > 0 ? 'east' : 'west'} of true north here.`;
+    if (Math.abs(d) < 0.5) return t('qibla.declNone');
+    const deg = `${formatNumber(Math.abs(d), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}°`;
+    return t(d > 0 ? 'qibla.declEast' : 'qibla.declWest', { deg });
 }
 
 // Smallest signed difference a → b, in the range (-180, 180]
@@ -97,10 +97,10 @@ function setLocation({ lat, lng }, label) {
     qibla.declination = magneticDeclination(lat, lng);
     const km = distanceToKaabaKm(lat, lng);
 
-    el('qiblaBearing').textContent = `${Math.round(qibla.bearing)}°`;
+    el('qiblaBearing').textContent = formatDegrees(qibla.bearing);
     el('qiblaBearingPoint').textContent = compassPoint(qibla.bearing);
     el('qiblaDistance').textContent =
-        `${Math.round(km).toLocaleString()} km · ${Math.round(km * 0.621371).toLocaleString()} mi`;
+        `${formatNumber(Math.round(km))} ${t('qibla.km')} · ${formatNumber(Math.round(km * 0.621371))} ${t('qibla.mi')}`;
     el('qiblaLocationLabel').textContent = label;
     el('qiblaDeclination').textContent = declinationNote();
     el('qiblaMarker').setAttribute('transform', `rotate(${qibla.bearing} 100 100)`);
@@ -112,30 +112,28 @@ function setLocation({ lat, lng }, label) {
 async function useSavedLocation() {
     const s = loadSettingsFromStorage();
     if (Number.isFinite(s.lat) && Number.isFinite(s.lng)) {
-        setLocation({ lat: s.lat, lng: s.lng }, s.location || 'Saved location');
+        setLocation({ lat: s.lat, lng: s.lng }, s.location || t('qibla.savedLocation'));
         return;
     }
     if (s.location) {
         try {
-            setStatus('Finding your saved location…');
+            setStatus(t('qibla.findingSaved'));
             setLocation(await geocodeAddress(s.location), s.location);
             return;
         } catch (e) { /* fall through to GPS prompt */ }
     }
-    el('qiblaLocationLabel').textContent = 'No location yet';
-    setStatus('Tap “Use my current location” to find the Qibla.');
+    el('qiblaLocationLabel').textContent = t('qibla.noLocation');
+    setStatus(t('qibla.tapUseLocation'));
 }
 
 async function useCurrentLocation() {
     const btn = el('qiblaGpsButton');
     btn.disabled = true;
-    setStatus('Getting your current location…');
+    setStatus(t('qibla.gettingLocation'));
     try {
-        setLocation(await getGpsPosition(), 'Your current location');
+        setLocation(await getGpsPosition(), t('qibla.currentLocation'));
     } catch (e) {
-        setStatus(e.code === 1
-            ? 'Location permission was denied. You can allow it in your browser settings.'
-            : 'Couldn’t get your location. Try again outside or near a window.');
+        setStatus(t(e.code === 1 ? 'qibla.locationDenied' : 'qibla.locationFailed'));
     } finally {
         btn.disabled = false;
     }
@@ -190,16 +188,16 @@ async function startCompass() {
         try {
             const result = await DeviceOrientationEvent.requestPermission();
             if (result !== 'granted') {
-                setStatus('Compass permission was denied. Close and reopen the app to try again.');
+                setStatus(t('qibla.compassDenied'));
                 return;
             }
         } catch (e) {
-            setStatus('Couldn’t start the compass.');
+            setStatus(t('qibla.compassFailed'));
             return;
         }
     }
     el('qiblaStartButton').hidden = true;
-    setStatus('Starting compass…');
+    setStatus(t('qibla.starting'));
     listen();
 }
 
@@ -225,9 +223,9 @@ function render() {
         el('qiblaDial').style.transform = 'rotate(0deg)';
         compass.classList.remove('is-aligned');
         if (document.body.classList.contains('qibla-static')) {
-            setStatus(`No compass on this device. Face ${Math.round(qibla.bearing)}° (${compassPoint(qibla.bearing)}) from true north, or ${Math.round(magneticBearing())}° on a hand-held compass.`);
+            setStatus(t('qibla.noCompass', { deg: formatDegrees(qibla.bearing), point: compassPoint(qibla.bearing), mag: formatDegrees(magneticBearing()) }));
         } else if (el('qiblaStartButton').hidden === false) {
-            setStatus('Tap “Start compass”, then hold your phone flat.');
+            setStatus(t('qibla.tapStart'));
         }
         return;
     }
@@ -242,10 +240,10 @@ function render() {
     compass.classList.toggle('is-aligned', aligned);
 
     if (aligned) {
-        setStatus('You’re facing the Qibla');
+        setStatus(t('qibla.facing'));
         if (!qibla.aligned && navigator.vibrate) navigator.vibrate(40);
     } else {
-        setStatus(`Turn ${off > 0 ? 'right' : 'left'} ${Math.round(Math.abs(off))}°`);
+        setStatus(t(off > 0 ? 'qibla.turnRight' : 'qibla.turnLeft', { deg: formatDegrees(Math.abs(off)) }));
     }
     qibla.aligned = aligned;
 }

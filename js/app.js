@@ -71,7 +71,7 @@ const MISSED_PRAYER_GRACE_MS = 2 * 60 * 1000;
 let currentViewedDate = null;  // Date being viewed (user navigates this)
 let todayDate = null;           // Actual today (never changes except midnight)
 let prayerCache = null;         // Cache object from localStorage
-const CACHE_VERSION = "1.0";
+const CACHE_VERSION = "1.1";   // 1.1: stores the Hijri month number (localised month names)
 const CACHE_KEY = "athanClockPrayerCache";
 const CACHE_DAYS_RANGE = 3;     // ±3 days from today
 const CACHE_EXPIRY_DAYS = 7;    // Entries older than 7 days are stale
@@ -220,6 +220,7 @@ function cachePrayerTimes(date, timings, hijriData) {
         hijriDate: `${hijriData.day} ${hijriData.month.en} ${hijriData.year} AH`,
         hijriDay: hijriData.day,
         hijriMonth: hijriData.month.en,
+        hijriMonthNumber: hijriData.month.number,
         hijriYear: hijriData.year,
         fetchedAt: Date.now()
     };
@@ -293,17 +294,11 @@ function updateSundialIcon() {
 function updateClock() {
     const now = new Date();
     const tzOpts = locationTimezone ? { timeZone: locationTimezone } : {};
-    const timeString = now.toLocaleTimeString('en-US', {
-        ...tzOpts, hour: '2-digit', minute: '2-digit', hour12: true
-    });
-    document.getElementById('clock').textContent = timeString;
+    document.getElementById('clock').textContent = formatClock(now, { timeZone: locationTimezone || undefined, pad: true });
 
     // On mobile, also update the sundial time
     if (isMobileViewport() && nextPrayerInfo) {
-        const currentTimeString = now.toLocaleTimeString('en-US', {
-            ...tzOpts, hour: 'numeric', minute: '2-digit', hour12: true
-        });
-        document.getElementById('nextPrayerName').textContent = currentTimeString;
+        document.getElementById('nextPrayerName').textContent = formatClock(now, { timeZone: locationTimezone || undefined });
     }
 
     // Update sundial icon position
@@ -317,10 +312,7 @@ updateClock();
 function updateGregorianDate() {
     const now = new Date();
     const tzOpts = locationTimezone ? { timeZone: locationTimezone } : {};
-    const dateString = now.toLocaleDateString('en-US', {
-        ...tzOpts, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-    });
-    document.getElementById('gregorianDate').textContent = dateString;
+    document.getElementById('gregorianDate').textContent = formatLongDate(now, tzOpts);
 }
 
 updateGregorianDate();
@@ -328,16 +320,12 @@ updateGregorianDate();
 // Update Gregorian date to show currently viewed date
 function updateGregorianDateForViewed() {
     const tzOpts = locationTimezone ? { timeZone: locationTimezone } : {};
-    const dateString = currentViewedDate.toLocaleDateString('en-US', {
-        ...tzOpts, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-    });
-    document.getElementById('gregorianDate').textContent = dateString;
+    document.getElementById('gregorianDate').textContent = formatLongDate(currentViewedDate, tzOpts);
 }
 
 // Update Hijri date from API data or cache
 function updateHijriDate(hijriData) {
-    const hijriDateString = `${hijriData.day} ${hijriData.month.en} ${hijriData.year} AH`;
-    document.getElementById('hijriDate').textContent = hijriDateString;
+    document.getElementById('hijriDate').textContent = formatHijri(hijriData);
 }
 
 // Fetch Hijri date
@@ -355,12 +343,11 @@ async function fetchHijriDate() {
 
         if (data.code === 200) {
             const hijri = data.data.hijri;
-            const hijriDateString = `${hijri.day} ${hijri.month.en} ${hijri.year} AH`;
-            document.getElementById('hijriDate').textContent = hijriDateString;
+            document.getElementById('hijriDate').textContent = formatHijri(hijri);
         }
     } catch (error) {
         console.error('Error fetching Hijri date:', error);
-        document.getElementById('hijriDate').textContent = 'Hijri Date Unavailable';
+        document.getElementById('hijriDate').textContent = t('home.hijriUnavailable');
     }
 }
 
@@ -387,7 +374,7 @@ async function fetchPrayerTimesForDate(date) {
             timings: cached.timings,
             hijriData: {
                 day: cached.hijriDay,
-                month: { en: cached.hijriMonth },
+                month: { en: cached.hijriMonth, number: cached.hijriMonthNumber },
                 year: cached.hijriYear
             }
         };
@@ -439,7 +426,7 @@ async function fetchPrayerTimesForDate(date) {
                 timings: cached.timings,
                 hijriData: {
                     day: cached.hijriDay,
-                    month: { en: cached.hijriMonth },
+                    month: { en: cached.hijriMonth, number: cached.hijriMonthNumber },
                     year: cached.hijriYear
                 }
             };
@@ -456,8 +443,8 @@ function showErrorState(icon, title, msg) {
             <div class="error-icon">${icon}</div>
             <div class="error-title">${title}</div>
             <div class="error-message">${msg}</div>
-            <button class="action-btn-primary" onclick="location.reload()">Retry</button>
-            <button class="action-btn-secondary" onclick="openSettings()">Settings</button>
+            <button class="action-btn-primary" onclick="location.reload()">${t('common.retry')}</button>
+            <button class="action-btn-secondary" onclick="openSettings()">${t('nav.settings')}</button>
         </div>`;
 }
 
@@ -522,11 +509,9 @@ async function initializePrayerTimes() {
         console.error('Error initializing prayer times:', error);
         clearTimeout(loadingTimeout);
 
-        const title = error.message === 'Request timeout'
-            ? 'Connection timeout — network may be slow'
-            : 'Failed to load prayer times';
+        const title = error.message === 'Request timeout' ? t('error.timeout') : t('error.failed');
 
-        showErrorState('⚠️', title, 'Please check your internet connection and try again.');
+        showErrorState('⚠️', title, t('error.checkConnection'));
     }
 }
 
@@ -556,7 +541,7 @@ async function loadPrayerTimesForCurrentView() {
     } catch (error) {
         console.error('Error loading prayer times:', error);
         document.getElementById('prayerGrid').innerHTML =
-            '<div class="loading">Failed to load prayer times. Please check your connection.</div>';
+            `<div class="loading">${t('error.failedShort')}</div>`;
     }
 }
 
@@ -596,6 +581,10 @@ function displayPrayerTimes() {
         const card = document.createElement('div');
         card.className = 'prayer-card';
 
+        // Prayer log tick: past days, or today once the prayer's time has started
+        const canTick = prayerTickable(prayer.key, timeString);
+        if (canTick) card.classList.add('has-check');
+
         // Check if this is the next prayer (only when viewing today)
         if (isViewingToday && nextPrayerInfo && nextPrayerInfo.name === prayer.key) {
             card.classList.add('active');
@@ -614,7 +603,7 @@ function displayPrayerTimes() {
         let ramadanLabel = '';
         if (isRamadan && prayer.isRamadanSpecial) {
             if (prayer.key === 'Imsak') {
-                ramadanLabel = '<div class="prayer-label">Seheri / Suhoor</div>';
+                ramadanLabel = `<div class="prayer-label">${t('ramadan.seheriLabel')}</div>`;
             } else if (prayer.key === 'Maghrib') {
                 ramadanLabel = '';
             }
@@ -625,12 +614,13 @@ function displayPrayerTimes() {
         // Get rakats info (show only required rakats)
         const prayerInfo = PRAYER_INFO[prayer.key];
         const requiredRakats = prayerInfo ? prayerInfo.rakats.filter(r => r.required).reduce((sum, r) => sum + r.count, 0) : 0;
-        const rakatsText = requiredRakats > 0 ? `${requiredRakats} Rakats (Required)` : '';
+        const rakatsText = requiredRakats > 0 ? t('rakat.requiredCount', { n: formatNumber(requiredRakats) }) : '';
 
         card.innerHTML = `
+            ${canTick ? checkMarkup(prayer.key) : ''}
             <div>
                 ${ramadanLabel}
-                <div class="prayer-name">${prayer.name}</div>
+                <div class="prayer-name">${prayerLabel(prayer.key)}</div>
                 ${rakatsText ? `<div class="prayer-rakats">${rakatsText}</div>` : ''}
             </div>
             <div class="prayer-time">${formatTime(timeString)}</div>
@@ -657,15 +647,15 @@ function displayPrayerTimes() {
         ramadanBanner.innerHTML = `
             <div class="ramadan-banner-title">
                 <span class="moon-icon">🌙</span>
-                <span class="ramadan-text">Ramadan Mubarak</span>
+                <span class="ramadan-text">${t('ramadan.mubarak')}</span>
             </div>
             <div class="ramadan-times-row">
                 <div class="ramadan-time-box">
-                    <div class="ramadan-time-label">Suhoor Ends</div>
+                    <div class="ramadan-time-label">${t('ramadan.suhoorEnds')}</div>
                     <div class="ramadan-time-value">${formatTime(imsakTime)}</div>
                 </div>
                 <div class="ramadan-time-box">
-                    <div class="ramadan-time-label">Iftar</div>
+                    <div class="ramadan-time-label">${t('ramadan.iftar')}</div>
                     <div class="ramadan-time-value">${formatTime(maghribTime)}</div>
                 </div>
             </div>
@@ -715,11 +705,9 @@ function parseTimeString(timeString, forDate = null) {
 }
 
 // Format time to 12-hour format
+// "HH:MM" from the API → "5:43 PM" / "17:43" in the app language (see i18n.js)
 function formatTime(timeString) {
-    const [hours, minutes] = timeString.split(':').map(Number);
-    const period = hours >= 12 ? 'PM' : 'AM';
-    const hour12 = hours % 12 || 12;
-    return `${hour12}:${String(minutes).padStart(2, '0')} ${period}`;
+    return formatTimeOfDay(timeString);
 }
 
 // Update next prayer (only relevant when viewing today)
@@ -739,13 +727,7 @@ function updateNextPrayer() {
         // Not viewing today
         if (isMobileViewport()) {
             // Mobile: Show current time in sundial position
-            const now = new Date();
-            const currentTimeString = now.toLocaleTimeString('en-US', {
-                hour: 'numeric',
-                minute: '2-digit',
-                hour12: true
-            });
-            document.getElementById('nextPrayerName').textContent = currentTimeString;
+            document.getElementById('nextPrayerName').textContent = formatClock(new Date());
 
             // Hide next prayer time section
             document.querySelector('.next-prayer-time-info').style.display = 'none';
@@ -755,7 +737,7 @@ function updateNextPrayer() {
             document.getElementById('countdown').innerHTML = `
                 <button class="back-to-today-mobile" onclick="navigateToToday()">
                     <span class="material-icons">today</span>
-                    Back to Today
+                    ${t('home.backToToday')}
                 </button>
             `;
             document.getElementById('countdown').style.display = 'block';
@@ -765,10 +747,10 @@ function updateNextPrayer() {
             const sunsetTime = prayerTimesData['Sunset'] ? prayerTimesData['Sunset'].split(' ')[0] : '--:--';
 
             // Update labels and values for sunrise/sunset
-            document.querySelector('.next-prayer-info-label').textContent = 'Sunrise';
+            document.querySelector('.next-prayer-info-label').textContent = prayerLabel('Sunrise');
             document.getElementById('nextPrayerName').textContent = formatTime(sunriseTime);
 
-            document.querySelector('.next-prayer-time-label').textContent = 'Sunset';
+            document.querySelector('.next-prayer-time-label').textContent = prayerLabel('Sunset');
             document.getElementById('nextPrayerTime').textContent = formatTime(sunsetTime);
 
             // Calculate and show daylight duration and Islamic date
@@ -780,20 +762,20 @@ function updateNextPrayer() {
                 const minutes = Math.floor((daylightMs % (1000 * 60 * 60)) / (1000 * 60));
 
                 // Show daylight duration
-                document.querySelector('.countdown-label').textContent = 'Moon Phase';
+                document.querySelector('.countdown-label').textContent = t('home.moonPhase');
                 document.querySelector('.countdown-label').style.display = 'block';
 
                 // Create summary with daylight duration and Islamic date (moon phase indicator)
-                let summaryText = `☀️ ${hours}h ${minutes}m daylight`;
+                let summaryText = `☀️ ${formatDuration(daylightMs, { seconds: false })}`;
                 if (currentHijriData) {
                     const hijriDay = parseInt(currentHijriData.day);
                     let moonPhase = '';
-                    if (hijriDay === 1) moonPhase = '🌑 New Moon';
-                    else if (hijriDay < 7) moonPhase = '🌒 Waxing Crescent';
-                    else if (hijriDay < 14) moonPhase = '🌓 First Quarter';
-                    else if (hijriDay === 14 || hijriDay === 15) moonPhase = '🌕 Full Moon';
-                    else if (hijriDay < 22) moonPhase = '🌗 Last Quarter';
-                    else moonPhase = '🌘 Waning Crescent';
+                    if (hijriDay === 1) moonPhase = '🌑 ' + t('moon.new');
+                    else if (hijriDay < 7) moonPhase = '🌒 ' + t('moon.waxingCrescent');
+                    else if (hijriDay < 14) moonPhase = '🌓 ' + t('moon.firstQuarter');
+                    else if (hijriDay === 14 || hijriDay === 15) moonPhase = '🌕 ' + t('moon.full');
+                    else if (hijriDay < 22) moonPhase = '🌗 ' + t('moon.lastQuarter');
+                    else moonPhase = '🌘 ' + t('moon.waningCrescent');
 
                     summaryText = `${moonPhase}`;
                 }
@@ -812,9 +794,9 @@ function updateNextPrayer() {
     }
 
     // Restore original labels when viewing today
-    document.querySelector('.next-prayer-info-label').textContent = 'Next Prayer';
-    document.querySelector('.next-prayer-time-label').textContent = 'Prayer Time';
-    document.querySelector('.countdown-label').textContent = 'Time Remaining';
+    document.querySelector('.next-prayer-info-label').textContent = t('home.nextPrayer');
+    document.querySelector('.next-prayer-time-label').textContent = t('home.prayerTime');
+    document.querySelector('.countdown-label').textContent = t('home.timeRemaining');
 
     // Restore visibility of all sections
     document.querySelector('.next-prayer-info').style.display = 'flex';
@@ -862,8 +844,8 @@ function updateNextPrayer() {
 
         // Set the completion message with two lines
         document.getElementById('countdown').innerHTML = `
-            <div class="complete-main">🌙 All prayers complete today</div>
-            <div class="complete-sub">May your prayers be accepted</div>
+            <div class="complete-main">🌙 ${t('home.allComplete')}</div>
+            <div class="complete-sub">${t('home.accepted')}</div>
         `;
 
         nextPrayerInfo = null;
@@ -880,15 +862,10 @@ function updateNextPrayer() {
 
         // Check if mobile - show current time in nextPrayerName, prayer name in nextPrayerTime
         if (isMobileViewport()) {
-            const now = new Date();
-            const tzOpts = locationTimezone ? { timeZone: locationTimezone } : {};
-            const currentTimeString = now.toLocaleTimeString('en-US', {
-                ...tzOpts, hour: 'numeric', minute: '2-digit', hour12: true
-            });
-            document.getElementById('nextPrayerName').textContent = currentTimeString;
-            document.getElementById('nextPrayerTime').textContent = nextPrayer.name;
+            document.getElementById('nextPrayerName').textContent = formatClock(new Date(), { timeZone: locationTimezone || undefined });
+            document.getElementById('nextPrayerTime').textContent = prayerLabel(nextPrayer.name);
         } else {
-            document.getElementById('nextPrayerName').textContent = nextPrayer.name;
+            document.getElementById('nextPrayerName').textContent = prayerLabel(nextPrayer.name);
             document.getElementById('nextPrayerTime').textContent = formatTime(nextPrayer.timeString);
         }
 
@@ -918,8 +895,7 @@ function updateCountdown() {
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-    const countdownText = `${hours}h ${minutes}m ${seconds}s remaining`;
-    document.getElementById('countdown').textContent = countdownText;
+    document.getElementById('countdown').textContent = t('home.remaining', { time: formatDuration(diff) });
 }
 
 setInterval(updateCountdown, 1000);
@@ -1016,23 +992,18 @@ function updateDateNavigationUI() {
     const prayerSection = document.querySelector('.next-prayer-section');
 
     if (isToday) {
-        label.textContent = 'Today';
+        label.textContent = t('home.today');
         badge.style.display = 'none'; // Hide badge when viewing today
         prayerSection.classList.remove('viewing-different-date'); // Back to 3 columns
     } else {
         const dayDiff = Math.floor((currentViewedDate - todayDate) / (1000 * 60 * 60 * 24));
 
         if (dayDiff === 1) {
-            label.textContent = 'Tomorrow';
+            label.textContent = t('home.tomorrow');
         } else if (dayDiff === -1) {
-            label.textContent = 'Yesterday';
+            label.textContent = t('home.yesterday');
         } else {
-            label.textContent = currentViewedDate.toLocaleDateString('en-US', {
-                weekday: 'short',
-                month: 'short',
-                day: 'numeric',
-                year: currentViewedDate.getFullYear() !== todayDate.getFullYear() ? 'numeric' : undefined
-            });
+            label.textContent = formatShortDate(currentViewedDate, currentViewedDate.getFullYear() !== todayDate.getFullYear());
         }
 
         badge.style.display = 'flex'; // Show badge as flex column
@@ -1230,20 +1201,17 @@ function playAthan(prayerName, prayerTime) {
     const audio = document.getElementById('athanAudio');
 
     // Update modal content
-    document.getElementById('modalPrayerName').textContent = `${prayerName} Prayer Time`;
+    document.getElementById('modalPrayerName').textContent = t('athan.prayerTime', { prayer: prayerLabel(prayerName) });
     document.getElementById('modalPrayerTime').textContent = formatTime(prayerTime);
 
     // Add prayer info if available
     const infoDiv = document.getElementById('modalPrayerInfo');
     if (PRAYER_INFO[prayerName]) {
         const info = PRAYER_INFO[prayerName];
-        const rakatsText = info.rakats.map(r => {
-            const label = r.required ? `${r.count} ${r.type} (Required)` : `${r.count} ${r.type}`;
-            return label;
-        }).join(' + ');
+        const rakatsText = info.rakats.map(r => `${formatNumber(r.count)} ${t('rakat.' + r.type)}`).join(' + ');
         infoDiv.innerHTML = `
             <div style="font-weight: 600; margin-bottom: 5px;">${info.icon} ${rakatsText}</div>
-            <div style="font-size: 13px; opacity: 0.9;">${info.description}</div>
+            <div style="font-size: 13px; opacity: 0.9;">${t('prayer.desc.' + prayerName)}</div>
         `;
         infoDiv.style.display = 'block';
     } else {
@@ -1253,8 +1221,8 @@ function playAthan(prayerName, prayerTime) {
     // Show modal
     modal.classList.add('show');
 
-    showPrayerNotification(`${prayerName} Prayer Time`, {
-        body: `${formatTime(prayerTime)} • Time for ${prayerName}`,
+    showPrayerNotification(t('athan.prayerTime', { prayer: prayerLabel(prayerName) }), {
+        body: t('athan.notifBody', { time: formatTime(prayerTime), prayer: prayerLabel(prayerName) }),
         tag: `nimazi-${formatDateKey(todayDate || new Date())}-${prayerName.toLowerCase()}`,
         icon: 'assets/favicon/web-app-manifest-192x192.png',
         badge: 'assets/favicon/favicon-96x96.png',
@@ -1284,7 +1252,7 @@ function setPrayerModalButton(mode) {
     const btn = document.getElementById('prayerModalButton');
     if (!btn) return;
     if (mode === 'play') {
-        btn.textContent = 'Play Athan';
+        btn.textContent = t('athan.play');
         btn.onclick = () => {
             const audio = document.getElementById('athanAudio');
             audio.muted = false;
@@ -1294,7 +1262,7 @@ function setPrayerModalButton(mode) {
             }).catch(err => console.warn('Athan playback failed:', err));
         };
     } else {
-        btn.textContent = 'Stop Athan';
+        btn.textContent = t('athan.stop');
         btn.onclick = stopAthan;
     }
 }
@@ -1355,7 +1323,7 @@ function previewAthan() {
         window.clearTimeout(audio._previewStopTimer);
         audio.pause();
         audio.currentTime = 0;
-        previewButton.textContent = '🔊 Play';
+        previewButton.textContent = t('athan.previewPlay');
         return;
     }
 
@@ -1365,15 +1333,15 @@ function previewAthan() {
     audio.load();
 
     // Change button to stop state
-    previewButton.textContent = '⏹ Stop';
+    previewButton.textContent = t('athan.previewStop');
 
     // Play the full athan
     window.clearTimeout(audio._previewStopTimer);
     audio.currentTime = 0;
     audio.play().catch(error => {
         console.error('Error playing athan:', error);
-        alert('Unable to play athan. Please check your audio settings.');
-        previewButton.textContent = '🔊 Play';
+        alert(t('athan.previewError'));
+        previewButton.textContent = t('athan.previewPlay');
     });
 
     if (athanLengthSelect && athanLengthSelect.value === 'short') {
@@ -1381,31 +1349,27 @@ function previewAthan() {
         audio._previewStopTimer = window.setTimeout(() => {
             audio.pause();
             audio.currentTime = 0;
-            previewButton.textContent = '🔊 Play';
+            previewButton.textContent = t('athan.previewPlay');
         }, 15000);
     }
 
     // Reset button when audio ends
     audio.onended = function() {
         window.clearTimeout(audio._previewStopTimer);
-        previewButton.textContent = '🔊 Play';
+        previewButton.textContent = t('athan.previewPlay');
     };
 }
 
 // Play athan manually (called from button)
 function playAthanManually() {
     const now = new Date();
-    const currentTimeFormatted = now.toLocaleTimeString('en-US', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-    });
+    const currentTimeFormatted = formatClock(now, { pad: true });
 
     // Show modal with current time
     const modal = document.getElementById('prayerModal');
     const audio = document.getElementById('athanAudio');
 
-    document.getElementById('modalPrayerName').textContent = 'Athan';
+    document.getElementById('modalPrayerName').textContent = t('athan.name');
     document.getElementById('modalPrayerTime').textContent = currentTimeFormatted;
 
     // Show modal
@@ -1472,22 +1436,31 @@ function showPrayerDetails(prayerName, prayerTime) {
     if (!info) return;
 
     // Update modal content
-    document.getElementById('detailsPrayerName').textContent = `${info.icon} ${prayerName}`;
+    document.getElementById('detailsPrayerName').textContent = `${info.icon} ${prayerLabel(prayerName)}`;
     document.getElementById('detailsPrayerTime').textContent = formatTime(prayerTime);
 
     // Build rakats info with required/optional distinction
     const rakatsHtml = info.rakats.map(r => {
         const requiredClass = r.required ? 'rakat-required' : 'rakat-optional';
-        const requiredLabel = r.required ? ' (Required)' : ' (Optional)';
+        const requiredLabel = ` (${t(r.required ? 'rakat.required' : 'rakat.optional')})`;
         return `<div class="rakat-item ${requiredClass}">
-            <span class="rakat-type">${r.type}${requiredLabel}:</span>
-            ${r.count} Rakat${r.count > 1 ? 's' : ''}
+            <span class="rakat-type">${t('rakat.' + r.type)}${requiredLabel}:</span>
+            ${t('rakat.count', { n: formatNumber(r.count) })}
         </div>`;
     }).join('');
     document.getElementById('rakatsInfo').innerHTML = rakatsHtml;
 
     // Set description
-    document.getElementById('prayerDescription').textContent = info.description;
+    document.getElementById('prayerDescription').textContent = t('prayer.desc.' + prayerName);
+
+    // "Mark as prayed" (same as the tick on the list) once the prayer's time has started
+    const checkBtn = document.getElementById('detailsCheck');
+    const tickable = prayerTickable(prayerName, prayerTime);
+    checkBtn.hidden = !tickable;
+    if (tickable) {
+        checkBtn.dataset.prayer = prayerName;
+        renderDetailsCheck(prayerName, isPrayed(loadPrayerLog(), formatDateKey(currentViewedDate), prayerName));
+    }
 
     // Show modal
     modal.classList.add('show');
@@ -1621,7 +1594,7 @@ requestWakeLock();
 function bellMarkup(prayer) {
     const on = athanEnabled(settings, prayer);
     return `<button type="button" class="prayer-bell${on ? ' is-on' : ''}" data-prayer="${prayer}" aria-pressed="${on}"
-                aria-label="${prayer} Athan and alert: ${on ? 'on' : 'off'}">
+                aria-label="${t('bell.label', { prayer: prayerLabel(prayer), state: t(on ? 'bell.on' : 'bell.off') })}">
                 <span class="material-icons">${on ? 'notifications_active' : 'notifications_off'}</span>
             </button>`;
 }
@@ -1632,7 +1605,7 @@ function renderPrayerBells() {
         const on = athanEnabled(settings, prayer);
         btn.classList.toggle('is-on', on);
         btn.setAttribute('aria-pressed', String(on));
-        btn.setAttribute('aria-label', `${prayer} Athan and alert: ${on ? 'on' : 'off'}`);
+        btn.setAttribute('aria-label', t('bell.label', { prayer: prayerLabel(prayer), state: t(on ? 'bell.on' : 'bell.off') }));
         btn.querySelector('.material-icons').textContent = on ? 'notifications_active' : 'notifications_off';
     });
 }
@@ -1649,13 +1622,13 @@ async function togglePrayerBell(prayer) {
 
     const alertsOn = settings.pushAlerts && alertsUsable() && Notification.permission === 'granted';
     if (alertsOn) {
-        showToast(on ? `${prayer}: Athan and alert on` : `${prayer}: no Athan or alert`);
+        showToast(t(on ? 'toast.alertOn' : 'toast.alertOff', { prayer: prayerLabel(prayer) }));
         syncPushAlerts(settings, { force: true }).catch(err => {
             console.warn('Prayer alert sync failed:', err);
-            showToast('Couldn’t update alerts. Check your connection and try again.');
+            showToast(t('toast.syncFailed'));
         });
     } else {
-        showToast(on ? `${prayer}: Athan on while Nimazi is open` : `${prayer}: Athan off`);
+        showToast(t(on ? 'toast.athanOnOpen' : 'toast.athanOff', { prayer: prayerLabel(prayer) }));
     }
 }
 
@@ -1690,18 +1663,18 @@ function dismissAlertsHint() {
 async function enableAlertsFromHome() {
     const btn = document.getElementById('alertsHintAction');
     btn.disabled = true;
-    btn.textContent = 'Turning on…';
+    btn.textContent = t('common.turningOn');
     try {
         const result = await enablePushAlerts(settings);
         settings.pushAlerts = true;
         saveSettingsToStorage({ ...loadSettingsFromStorage(), pushAlerts: true });
-        const next = result && result.next ? ` Next: ${result.next.prayer} at ${result.next.label}.` : '';
-        showToast(`Prayer alerts on.${next} Tap a bell to turn a prayer off.`, 6000);
+        const next = result && result.next ? t('toast.next', { prayer: prayerLabel(result.next.prayer), time: result.next.label }) : '';
+        showToast(t('toast.alertsOn', { next }), 6000);
     } catch (err) {
-        showToast(err.message || 'Couldn’t turn on prayer alerts.', 6000);
+        showToast(err.message || t('toast.enableFailed'), 6000);
     } finally {
         btn.disabled = false;
-        btn.textContent = 'Turn on';
+        btn.textContent = t('hint.turnOn');
         renderAlertsHint();
     }
 }
@@ -1754,3 +1727,63 @@ renderAlertsHint();
 if (typeof syncPushAlerts === 'function') {
     syncPushAlerts(settings).catch(err => console.warn('Prayer alert sync failed:', err));
 }
+
+
+// ==================== PRAYER LOG ====================
+//
+// Tick a prayer once you've prayed it (storage + log screen: js/prayerlog.js).
+
+// Past days, or today once the prayer's time has started
+function prayerTickable(prayer, timeString) {
+    if (!BELL_PRAYERS.includes(prayer) || !currentViewedDate || !todayDate) return false;
+    if (isSameDay(currentViewedDate, todayDate)) return parseTimeString(timeString, currentViewedDate) <= new Date();
+    return currentViewedDate < todayDate;
+}
+
+function tickLabel(prayer, done) {
+    return t(done ? 'log.marked' : 'log.mark', { prayer: prayerLabel(prayer) });
+}
+
+function checkMarkup(prayer) {
+    const done = isPrayed(loadPrayerLog(), formatDateKey(currentViewedDate), prayer);
+    return `<button type="button" class="prayer-check${done ? ' is-done' : ''}" data-prayer="${prayer}" aria-pressed="${done}" aria-label="${tickLabel(prayer, done)}">
+                <span class="material-icons">check</span>
+            </button>`;
+}
+
+function renderDetailsCheck(prayer, done) {
+    const btn = document.getElementById('detailsCheck');
+    if (!btn) return;
+    btn.classList.toggle('is-done', done);
+    btn.setAttribute('aria-pressed', String(done));
+    document.getElementById('detailsCheckLabel').textContent = t(done ? 'log.prayedButton' : 'log.markButton');
+}
+
+function togglePrayed(prayer) {
+    const day = formatDateKey(currentViewedDate);
+    const done = setPrayed(day, prayer, !isPrayed(loadPrayerLog(), day, prayer));
+
+    // Keep the list tick and the pop-up button in step
+    document.querySelectorAll(`.prayer-check[data-prayer="${prayer}"]`).forEach(btn => {
+        btn.classList.toggle('is-done', done);
+        btn.setAttribute('aria-pressed', String(done));
+        btn.setAttribute('aria-label', tickLabel(prayer, done));
+    });
+    const details = document.getElementById('detailsCheck');
+    if (details && details.dataset.prayer === prayer) renderDetailsCheck(prayer, done);
+
+    if (done && navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+    showToast(t(done ? 'log.toastOn' : 'log.toastOff', { prayer: prayerLabel(prayer) }));
+}
+
+// Tick taps (delegated, like the bells). Don't open the details pop-up.
+document.getElementById('prayerGrid').addEventListener('click', (e) => {
+    const tick = e.target.closest('.prayer-check');
+    if (!tick) return;
+    e.stopPropagation();
+    togglePrayed(tick.dataset.prayer);
+}, true);
+
+document.getElementById('detailsCheck').addEventListener('click', (e) => {
+    togglePrayed(e.currentTarget.dataset.prayer);
+});

@@ -18,8 +18,12 @@ A lightweight, open-source Islamic prayer time web app. Enter any city, postal c
 - **Live Countdown** — real-time countdown to the next prayer with a timezone-aware clock
 - **Date Navigation** — browse prayer times up to 30 days forward or back with chevron buttons or left/right swipe
 - **Prayer Detail Cards** — tap any prayer to see its Rakats, description, and significance
-- **Guide** — a menu of topics, each on its own screen: step-by-step Wudu and Salah, essential recitations (Arabic, transliteration, meaning), dhikr after prayer, Jumu'ah, travel and missed prayers, Sujood as-Sahw, Tarawih, and Eid — plus quick links to the Zakat and Mirath calculators
+- **Explore** — the prayer guide, Tasbih, Qibla, Zakat, Mirath and your prayer log in one tab. The guide is a menu of topics, each on its own screen: step-by-step Wudu and Salah, essential recitations (Arabic, transliteration, meaning), dhikr after prayer, Jumu'ah, travel and missed prayers, Sujood as-Sahw, Tarawih, and Eid — plus quick links to the Zakat and Mirath calculators
 - **Qibla Compass** — points to the Kaaba using your phone's compass, corrected from magnetic to true north with the World Magnetic Model (WMM2025); shows the bearing and distance to Makkah, and works as a north-up dial on devices without a compass
+- **Five Languages** — English, বাংলা, اردو, العربية and Bahasa Indonesia, with right-to-left layout for Urdu and Arabic, native digits, and localised dates and Hijri months (the Guide's topic pages are English for now)
+- **12- or 24-hour clock** — follows the phone, or choose in Settings
+- **Tasbih Counter** — large tap target with gentle vibration; *After Prayer* mode runs SubhanAllah ×33, Alhamdulillah ×33, Allahu Akbar ×33 and completes 100
+- **Prayer Log** — tick each prayer once prayed (on the list or in the prayer's pop-up); see the last 7 days and 4 weeks under Explore → Prayer log. Stored only on the phone
 - **Your Calculation Method** — automatic local authority (or choose from 20+ methods), Standard or Hanafi Asr, and ±minute adjustments to match your mosque
 - **Works Offline** — the app opens without a connection, with ±3 days of prayer times cached on the device
 - **Four Themes** — Default (green), Ramadan (golden), Kids (colorful), and Simple (large text, easy on the eyes); Auto mode switches to Ramadan theme during Ramadan
@@ -63,12 +67,16 @@ The `auto` theme switches to Ramadan golden automatically during the Ramadan mon
 nimazi/
 ├── index.html          # Prayer times (main page)
 ├── settings.html       # Location, theme, and athan settings
-├── guide.html          # Guide menu + topic screens (guide.html#wudu, …) + tool links
+├── guide.html          # Explore tab: prayer log, guide topics (guide.html#wudu, …), tools
 ├── qibla.html          # Qibla compass
+├── tasbih.html         # Tasbih counter
 ├── about.html          # About, credits, and GitHub link
 │
 ├── js/
 │   ├── theme.js        # Settings, calculation params, Ramadan detection, theme bootstrap
+│   ├── i18n.js         # Translations, right-to-left, locale time/date formatting
+│   ├── tasbih.js       # Tasbih counter
+│   ├── prayerlog.js    # Prayer log storage + log screen
 │   ├── utils.js        # Shared utilities: location detect, autocomplete, notifications
 │   ├── app.js          # Core logic: fetch, cache, display, athan, countdown
 │   ├── settings.js     # Settings page: save/load preferences

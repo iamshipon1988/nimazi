@@ -73,16 +73,16 @@ function pushSettingsBody(subscription, s) {
         school: s.school,
         adjustments: s.adjustments,
         prayers: ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].filter(p => athanEnabled(s, p)),   // bells that are on
+        lang: typeof APP_LANG === 'string' ? APP_LANG : 'en',                                       // alert text language
+        hour24: typeof CLOCK_24 === 'boolean' ? CLOCK_24 : false,                                   // alert time format
     };
 }
 
 /** Ask permission, subscribe this device and register it with the server. */
 async function enablePushAlerts(s) {
-    if (!pushConfigured() || !pushSupported()) throw new Error('Prayer alerts aren’t available in this browser.');
+    if (!pushConfigured() || !pushSupported()) throw new Error(t('push.unavailable'));
     const permission = await Notification.requestPermission();
-    if (permission !== 'granted') throw new Error(permission === 'denied'
-        ? 'Notifications are blocked. You can allow them in your browser or iPhone settings.'
-        : 'Notifications weren’t allowed.');
+    if (permission !== 'granted') throw new Error(t(permission === 'denied' ? 'push.blocked' : 'push.notAllowed'));
 
     const reg = await pushRegistration();
     let sub = await reg.pushManager.getSubscription();

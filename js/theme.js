@@ -14,6 +14,8 @@ const DEFAULT_SETTINGS = Object.freeze({
     theme: 'auto',            // auto, default, ramadan, kids, simple
     athan: 'default',         // Athan voice file name (athan/<name>.mp3)
     athanLength: 'full',      // full or short (15 seconds)
+    language: 'auto',         // 'auto' = phone language if supported, or en | bn | ur | ar | id (see i18n.js)
+    clock: 'auto',            // 'auto' = phone setting, '12' or '24'
     athanPrayers: Object.freeze({ Fajr: true, Dhuhr: true, Asr: true, Maghrib: true, Isha: true }), // bell per prayer: Athan + alert
     keepScreenOn: false,      // keep the screen awake while Nimazi is open (Wake Lock)
     pushAlerts: false,        // prayer alerts when Nimazi is closed (push server)

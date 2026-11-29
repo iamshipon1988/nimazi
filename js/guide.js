@@ -14,7 +14,9 @@
 
         topics.forEach(t => { t.hidden = t !== topic; });
         hub.hidden = Boolean(topic);
-        document.title = topic ? `${topic.dataset.title} - Nimazi` : 'Guide - Nimazi';
+        const topicTitle = topic && (topic.dataset.i18nTitleKey ? t(topic.dataset.i18nTitleKey) : topic.dataset.title);
+        document.title = topic ? `${topicTitle} - Nimazi` : t('title.guide');
+        if (topic && topic.id === 'topic-log' && typeof renderPrayerLogScreen === 'function') renderPrayerLogScreen(topic);
         window.scrollTo(0, topic ? 0 : hubScroll);
         if (!topic) openedFromHub = false;
     }

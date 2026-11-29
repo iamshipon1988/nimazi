@@ -10,7 +10,7 @@ Thank you for your interest in contributing! Nimazi is a lightweight, vanilla Ja
 nimazi/
 ├── index.html        # Main prayer times page
 ├── settings.html     # Settings page
-├── guide.html        # Guide menu + one screen per topic (guide.html#wudu, …)
+├── guide.html        # Explore tab: prayer log, guide topics (guide.html#wudu, …), tools
 ├── qibla.html        # Qibla compass
 ├── about.html        # About page
 │
@@ -21,6 +21,9 @@ nimazi/
 │   ├── qibla.js      # Qibla compass (bearing math + device orientation)
 │   ├── geomag.js     # Magnetic declination from the World Magnetic Model
 │   ├── push.js       # Prayer alerts (Web Push client)
+│   ├── i18n.js       # Translations + locale formatting (loaded second on every page)
+│   ├── tasbih.js     # Tasbih counter
+│   ├── prayerlog.js  # Prayer log storage + log screen
 │   ├── theme.js      # Settings, prayer calculation params, Ramadan detection, theme bootstrap (loaded first on every page)
 │   └── utils.js      # Shared utilities (location detection, autocomplete, notifications)
 │
@@ -82,6 +85,24 @@ The prayer cache in `app.js` stores the parameters it was built with (`calc`) an
 ## Offline Support
 
 `sw.js` caches the app shell (pages, CSS, JS, theme images, icons) on install, and fonts as they load. Pages are network-first; static files are served from cache and refreshed in the background. Prayer times are cached separately in localStorage (±3 days). **Bump `CACHE_VERSION` in `sw.js` when you add or rename a file in `APP_SHELL`.** Athan audio isn't cached.
+
+---
+
+## Languages
+
+`js/i18n.js` holds every translation (English, Bangla, Urdu, Arabic, Indonesian) and loads right after `theme.js`, so `<html lang dir>` is set before the page paints.
+
+- **Static text:** add `data-i18n="key"` (or `data-i18n-aria`, `-placeholder`, `-title`) and the English text as the fallback. `applyI18n()` runs at the top of `utils.js`.
+- **In code:** `t('key', { vars })`, `prayerLabel('Fajr')`, plus formatters for times and dates. Use `formatTimeOfDay`, `formatClock`, `formatLongDate`, `formatHijri`, `formatDuration` and `formatNumber`, not `toLocaleString('en-US')`; they handle native digits and the 12/24-hour setting.
+- **Adding a string:** add the key to **every** language block. A missing key falls back to English and logs `[i18n] missing key` in the console.
+- **Adding a language:** add it to `LANGUAGES` (set `dir: 'rtl'` for right-to-left scripts) and `HIJRI_MONTHS`, add an `<option>` in `settings.html`, and add its alert text to `ALERT_LANGS` in `push-server/src/prayer.js`.
+- **Right-to-left:** CSS uses `[dir="rtl"]` overrides near the end of `styles.css`. English-only content, like the Guide's topic pages and About, is marked `lang="en" dir="ltr"`.
+- **Review:** the translations should be reviewed by native speakers. The Guide's topic pages stay in English until they've had a religious review.
+
+## Tasbih and Prayer Log
+
+- **Tasbih** (`tasbih.html`, `js/tasbih.js`): *After Prayer* follows the sequence taught in the Guide (Sahih Muslim): 33/33/33, then the tahlil to complete 100. The count is saved in `localStorage` under `nimazi_tasbih`.
+- **Prayer log:** storage and the log screen are in `js/prayerlog.js`, which loads on the Prayer screen and in Explore. Ticks happen in `app.js`, on the list or with "Mark as prayed" in the prayer pop-up, and both use `prayerTickable()`. A prayer can be ticked once its time has started, or on any earlier day. The log screen is `guide.html#log`. Data stays on the device, in `localStorage` `nimazi_prayer_log` as `{ "YYYY-MM-DD": { Fajr: 1, … } }`, pruned after about 400 days.
 
 ---
 

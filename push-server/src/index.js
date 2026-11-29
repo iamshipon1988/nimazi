@@ -13,7 +13,7 @@
 // ============================================================
 
 import { sendPush } from './webpush.js';
-import { PRAYERS, aladhanDate, fetchDay, formatLocalTime, normaliseCalc } from './prayer.js';
+import { PRAYERS, aladhanDate, alertText, fetchDay, formatAlertTime, normaliseCalc, normaliseLang } from './prayer.js';
 
 const PUSH_HOSTS = ['fcm.googleapis.com', 'push.services.mozilla.com', 'web.push.apple.com', 'notify.windows.com'];
 const STALE_AFTER_SEC = 15 * 60;    // don't announce a prayer more than 15 min late
@@ -104,15 +104,17 @@ async function subscribe(body, env) {
         lng: hasCoords ? Math.round(lng * 100) / 100 : null,
         calc: JSON.stringify(calc),
         prayers: prayers.join(','),
+        lang: normaliseLang(body.lang),        // alert text language
+        hour24: body.hour24 === true ? 1 : 0,  // alert time format
     };
 
     // Upsert, and rebuild the queue so changed settings take effect now
     await env.DB.batch([
-        env.DB.prepare(`INSERT INTO subscriptions (id, endpoint, p256dh, auth, location, lat, lng, calc, prayers, timezone, scheduled_until, created_at, updated_at)
-                        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?10, NULL, 0, ?9, ?9)
+        env.DB.prepare(`INSERT INTO subscriptions (id, endpoint, p256dh, auth, location, lat, lng, calc, prayers, lang, hour24, timezone, scheduled_until, created_at, updated_at)
+                        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?10, ?11, ?12, NULL, 0, ?9, ?9)
                         ON CONFLICT(id) DO UPDATE SET endpoint = ?2, p256dh = ?3, auth = ?4, location = ?5, lat = ?6, lng = ?7, calc = ?8,
-                                                      prayers = ?10, scheduled_until = 0, updated_at = ?9`)
-            .bind(row.id, row.endpoint, row.p256dh, row.auth, row.location, row.lat, row.lng, row.calc, now, row.prayers),
+                                                      prayers = ?10, lang = ?11, hour24 = ?12, scheduled_until = 0, updated_at = ?9`)
+            .bind(row.id, row.endpoint, row.p256dh, row.auth, row.location, row.lat, row.lng, row.calc, now, row.prayers, row.lang, row.hour24),
         env.DB.prepare('DELETE FROM alerts WHERE sub_id = ?').bind(id),
     ]);
 
@@ -154,7 +156,7 @@ async function scheduleSubscription(env, sub, now) {
             for (const t of day.times) {
                 if (t.dueAt <= now || !wanted.has(t.prayer)) continue;
                 until = Math.max(until, t.dueAt);
-                const label = formatLocalTime(t.iso);
+                const label = formatAlertTime(t.iso, { lang: sub.lang, hour24: sub.hour24 === 1, timeZone: day.timezone || timezone });
                 const dateKey = t.iso.slice(0, 10);
                 inserts.push(env.DB.prepare('INSERT OR IGNORE INTO alerts (sub_id, prayer, due_at, label, date_key) VALUES (?, ?, ?, ?, ?)')
                     .bind(sub.id, t.prayer, t.dueAt, label, dateKey));
@@ -185,7 +187,7 @@ async function runCron(env) {
 
     // 1. Send alerts that are due
     const { results: due } = await env.DB.prepare(
-        `SELECT a.sub_id, a.prayer, a.due_at, a.label, a.date_key, s.endpoint, s.p256dh, s.auth
+        `SELECT a.sub_id, a.prayer, a.due_at, a.label, a.date_key, s.endpoint, s.p256dh, s.auth, s.lang
          FROM alerts a JOIN subscriptions s ON s.id = a.sub_id
          WHERE a.due_at <= ? ORDER BY a.due_at LIMIT ?`).bind(now, maxSends).all();
 
@@ -195,8 +197,7 @@ async function runCron(env) {
         done.push(env.DB.prepare('DELETE FROM alerts WHERE sub_id = ? AND due_at = ?').bind(a.sub_id, a.due_at));
         if (a.due_at < now - STALE_AFTER_SEC) return;   // too late to be useful
         const payload = {
-            title: `${a.prayer} · ${a.label}`,
-            body: `It’s time for ${a.prayer}. Tap to hear the Athan.`,
+            ...alertText(a.prayer, a.label, a.lang),   // localised title + body
             prayer: a.prayer,
             tag: `nimazi-${a.date_key}-${a.prayer.toLowerCase()}`,   // same tag as the app's own alert → no duplicates
             url: `index.html?athan=${a.prayer}`,

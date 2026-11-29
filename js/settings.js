@@ -19,6 +19,17 @@ let pendingAdjustments = {};   // edited copy of settings.adjustments, saved on 
     document.getElementById('athanSelect').value = s.athan;
     document.getElementById('athanLengthSelect').value = s.athanLength;
     document.getElementById('keepScreenOnSelect').value = s.keepScreenOn ? '1' : '0';
+    document.getElementById('languageSelect').value = LANGUAGES[s.language] ? s.language : 'auto';
+    document.getElementById('clockSelect').value = ['12', '24'].includes(s.clock) ? s.clock : 'auto';
+
+    // Prayer names + button labels on the adjustment rows
+    document.querySelectorAll('.adjust-row').forEach(row => {
+        const prayer = row.querySelector('.adjust-value').id.replace('adjust-', '');
+        row.querySelector('.adjust-name').textContent = prayerLabel(prayer);
+        const [minus, plus] = row.querySelectorAll('.adjust-btn');
+        minus.setAttribute('aria-label', t('settings.earlier', { prayer: prayerLabel(prayer) }));
+        plus.setAttribute('aria-label', t('settings.later', { prayer: prayerLabel(prayer) }));
+    });
 
     // Prayer time calculation
     document.getElementById('methodSelect').value = String(s.method);
@@ -44,7 +55,8 @@ setupLocationAutocomplete(
 function renderAdjustment(prayer) {
     const v = Number(pendingAdjustments[prayer]) || 0;
     const out = document.getElementById('adjust-' + prayer);
-    out.textContent = v === 0 ? '0 min' : `${v > 0 ? '+' : '−'}${Math.abs(v)} min`;
+    const n = formatNumber(Math.abs(v));
+    out.textContent = t('settings.minutes', { n: v === 0 ? n : `${v > 0 ? '+' : '−'}${n}` });
     out.classList.toggle('is-changed', v !== 0);
 }
 
@@ -65,9 +77,8 @@ function showDetectedMethod() {
     } catch (e) { /* no cache yet */ }
 
     help.textContent = isAuto
-        ? (detected ? `Currently using: ${detected}.` : 'Picks the authority used in your region.') +
-          ' Choose one if your local mosque uses a different method.'
-        : 'Times will follow this method wherever you are.';
+        ? (detected ? t('settings.methodHelpUsing', { method: detected }) : t('settings.methodHelpAuto')) + ' ' + t('settings.methodHelpChoose')
+        : t('settings.methodHelpFixed');
 }
 
 function cancelSettings() {
@@ -88,6 +99,8 @@ function readSettingsForm() {
         athan:        document.getElementById('athanSelect').value,
         athanLength:  document.getElementById('athanLengthSelect').value,
         keepScreenOn: document.getElementById('keepScreenOnSelect').value === '1',
+        language:     document.getElementById('languageSelect').value,
+        clock:        document.getElementById('clockSelect').value,
         method:       methodValue === 'auto' ? 'auto' : Number(methodValue),
         school:       Number(document.getElementById('schoolSelect').value),
         adjustments:  { ...pendingAdjustments },
@@ -98,7 +111,7 @@ async function saveSettings() {
     const next = readSettingsForm();
 
     if (!next.location) {
-        alert('Please enter a location to see prayer times');
+        alert(t('settings.needLocation'));
         return;
     }
 
@@ -107,7 +120,7 @@ async function saveSettings() {
     // Prayer alerts follow the new location / calculation settings
     if (next.pushAlerts && typeof syncPushAlerts === 'function') {
         const btn = document.querySelector('.settings-save-button');
-        if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+        if (btn) { btn.disabled = true; btn.textContent = t('common.saving'); }
         await Promise.race([
             syncPushAlerts(next, { force: true }).catch(err => console.warn('Alert sync failed:', err)),
             new Promise(resolve => setTimeout(resolve, 5000)),
@@ -131,18 +144,18 @@ function previewAthan() {
         window.clearTimeout(audio._previewStopTimer);
         audio.pause();
         audio.currentTime = 0;
-        previewButton.textContent = '🔊 Play';
+        previewButton.textContent = t('athan.previewPlay');
         return;
     }
 
     source.src = `athan/${athanSelect.value}.mp3`;
     audio.load();
-    previewButton.textContent = '⏹ Stop';
+    previewButton.textContent = t('athan.previewStop');
     window.clearTimeout(audio._previewStopTimer);
     audio.currentTime = 0;
     audio.play().catch(() => {
-        alert('Unable to play athan. Please check your audio settings.');
-        previewButton.textContent = '🔊 Play';
+        alert(t('athan.previewError'));
+        previewButton.textContent = t('athan.previewPlay');
     });
 
     if (isShortAthan) {
@@ -150,13 +163,13 @@ function previewAthan() {
         audio._previewStopTimer = window.setTimeout(() => {
             audio.pause();
             audio.currentTime = 0;
-            previewButton.textContent = '🔊 Play';
+            previewButton.textContent = t('athan.previewPlay');
         }, 15000);
     }
 
     audio.onended = () => {
         window.clearTimeout(audio._previewStopTimer);
-        previewButton.textContent = '🔊 Play';
+        previewButton.textContent = t('athan.previewPlay');
     };
 }
 
@@ -180,23 +193,21 @@ async function updateAlertsUI(message) {
 
     if (pushNeedsHomeScreen()) {
         button.disabled = true;
-        button.textContent = 'Add to Home Screen First';
-        status.textContent = 'On iPhone and iPad, prayer alerts work once Nimazi is on your Home Screen: tap Share, then “Add to Home Screen”, and open Nimazi from there.';
+        button.textContent = t('settings.alertsHomeScreen');
+        status.textContent = t('settings.alertsHomeScreenHelp');
         return;
     }
     if (Notification.permission === 'denied') {
         button.disabled = true;
-        button.textContent = 'Notifications Blocked';
-        status.textContent = 'Notifications are blocked for Nimazi. Allow them in your browser or iPhone settings, then come back here.';
+        button.textContent = t('settings.alertsBlocked');
+        status.textContent = t('settings.alertsBlockedHelp');
         return;
     }
 
     const sub = await currentPushSubscription().catch(() => null);
     const on = s.pushAlerts && sub && Notification.permission === 'granted';
-    button.textContent = on ? 'Turn Off Prayer Alerts' : 'Turn On Prayer Alerts';
-    status.textContent = message || (on
-        ? 'On. You’ll get a notification at each prayer, even when Nimazi is closed. Tap it to hear the Athan.'
-        : 'Get a notification at each prayer time, even when Nimazi is closed. Tap it to hear the Athan.');
+    button.textContent = t(on ? 'settings.alertsTurnOff' : 'settings.alertsTurnOn');
+    status.textContent = message || t(on ? 'settings.alertsOnStatus' : 'settings.alertsIntro');
 }
 
 async function togglePushAlerts() {
@@ -208,23 +219,23 @@ async function togglePushAlerts() {
 
     try {
         if (saved.pushAlerts && sub) {
-            button.textContent = 'Turning off…';
+            button.textContent = t('common.turningOff');
             await disablePushAlerts();
             saveSettingsToStorage({ ...saved, pushAlerts: false });
-            await updateAlertsUI('Prayer alerts are off for this device.');
+            await updateAlertsUI(t('settings.alertsOff'));
         } else {
             const form = readSettingsForm();
-            if (!form.location) throw new Error('Enter your city first.');
-            button.textContent = 'Turning on…';
+            if (!form.location) throw new Error(t('settings.enterCity'));
+            button.textContent = t('common.turningOn');
             const result = await enablePushAlerts(form);
             saveSettingsToStorage({ ...saved, pushAlerts: true });
-            const next = result && result.next ? ` Next: ${result.next.prayer} at ${result.next.label}.` : '';
-            await updateAlertsUI(`On. You’ll get a notification at each prayer, even when Nimazi is closed.${next}`);
+            const next = result && result.next ? t('toast.next', { prayer: prayerLabel(result.next.prayer), time: result.next.label }) : '';
+            await updateAlertsUI(t('settings.alertsOnNext', { next }));
         }
     } catch (err) {
         console.warn('Prayer alerts:', err);
         await updateAlertsUI();
-        status.textContent = err.message || 'Couldn’t change prayer alerts. Please try again.';
+        status.textContent = err.message || t('settings.alertsError');
     } finally {
         button.disabled = false;
     }
@@ -238,32 +249,32 @@ function updateNotificationPermissionUI() {
 
     if (!('Notification' in window)) {
         button.disabled = true;
-        button.textContent = 'Not Supported';
-        status.textContent = 'This browser does not support web notifications.';
+        button.textContent = t('settings.notifUnsupported');
+        status.textContent = t('settings.notifUnsupportedHelp');
         return;
     }
 
     if (Notification.permission === 'granted') {
         button.disabled = true;
-        button.textContent = 'Notifications Enabled';
-        status.textContent = 'Prayer notifications are enabled for this device.';
+        button.textContent = t('settings.notifEnabled');
+        status.textContent = t('settings.notifEnabledHelp');
         return;
     }
 
     button.disabled = false;
-    button.textContent = 'Enable Notifications';
+    button.textContent = t('settings.notifEnable');
 
     if (Notification.permission === 'denied') {
-        status.textContent = 'Notifications are blocked. Re-enable them in your browser or iPhone settings.';
+        status.textContent = t('settings.notifBlockedHelp');
         return;
     }
 
     if (!isStandaloneDisplayMode()) {
-        status.textContent = 'On iPhone, web notifications require adding Nimazi to the home screen first.';
+        status.textContent = t('settings.notifHomeScreen');
         return;
     }
 
-    status.textContent = 'Enable notifications so Nimazi can show a prayer alert when the app is active.';
+    status.textContent = t('settings.notifIntro');
 }
 
 async function requestPrayerNotifications() {
@@ -271,9 +282,9 @@ async function requestPrayerNotifications() {
     updateNotificationPermissionUI();
 
     if (permission === 'granted') {
-        alert('Prayer notifications are now enabled on this device.');
+        alert(t('settings.notifNowOn'));
     } else if (permission === 'denied') {
-        alert('Notifications were blocked. You can change this later in browser or iPhone settings.');
+        alert(t('settings.notifWasBlocked'));
     }
 }
 

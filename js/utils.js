@@ -1,3 +1,7 @@
+// Translate static text marked with data-i18n (see i18n.js). utils.js loads
+// at the end of <body> on every page, so the markup is ready.
+if (typeof applyI18n === 'function') applyI18n();
+
 // ============================================================
 //  utils.js — Shared utilities for Nimazi
 //  Loaded after theme.js and before app.js / settings.js.
@@ -13,7 +17,7 @@
 //
 async function detectUserLocation(inputEl, buttonEl) {
     if (!navigator.geolocation) {
-        alert('Geolocation is not supported by your browser');
+        alert(t('location.unsupported'));
         return;
     }
 
@@ -56,11 +60,11 @@ async function detectUserLocation(inputEl, buttonEl) {
     } catch (error) {
         buttonEl.innerHTML = '<span class="material-icons">error</span>';
 
-        let msg = 'Could not detect location. ';
-        if (error.code === 1)      msg += 'Please enable location permissions.';
-        else if (error.code === 2) msg += 'Location unavailable.';
-        else if (error.code === 3) msg += 'Request timeout.';
-        else                       msg += error.message || 'Please try again.';
+        let msg = t('location.failed');
+        if (error.code === 1)      msg += t('location.denied');
+        else if (error.code === 2) msg += t('location.unavailable');
+        else if (error.code === 3) msg += t('location.timeout');
+        else                       msg += t('location.tryAgain');
 
         alert(msg);
         setTimeout(() => {
