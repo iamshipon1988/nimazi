@@ -6,6 +6,10 @@
 //  2. Calculate the great-circle bearing from there to the Kaaba.
 //  3. Read the phone's compass and rotate the dial so the Kaaba
 //     marker points the right way in the real world.
+//
+//  Phone compasses report MAGNETIC north; the Qibla bearing is from
+//  TRUE north. The difference (magnetic declination) comes from the
+//  World Magnetic Model in geomag.js and is added to every reading.
 // ============================================================
 
 const KAABA = { lat: 21.422487, lng: 39.826206 };
@@ -14,7 +18,8 @@ const NO_SENSOR_TIMEOUT_MS  = 2000; // no compass reading by then → static mod
 
 const qibla = {
     bearing: null,        // degrees clockwise from true north
-    heading: null,        // latest compass heading, degrees clockwise from north
+    declination: 0,       // magnetic declination here, degrees (east +, west −)
+    heading: null,        // latest compass heading, degrees clockwise from TRUE north
     dialRotation: 0,      // accumulated rotation so the dial never spins the long way
     aligned: false,
     listening: false,
@@ -48,6 +53,17 @@ function compassPoint(deg) {
     return points[Math.round(deg / 45) % 8];
 }
 
+// What to face on a hand-held (magnetic) compass, which also points to magnetic north
+function magneticBearing() {
+    return (qibla.bearing - qibla.declination + 360) % 360;
+}
+
+function declinationNote() {
+    const d = qibla.declination;
+    if (Math.abs(d) < 0.5) return 'Magnetic and true north line up here, so no correction is needed.';
+    return `Corrected for magnetic north, which is ${Math.abs(d).toFixed(1)}° ${d > 0 ? 'east' : 'west'} of true north here.`;
+}
+
 // Smallest signed difference a → b, in the range (-180, 180]
 function angleDiff(a, b) {
     return ((b - a + 540) % 360) - 180;
@@ -78,6 +94,7 @@ function getGpsPosition() {
 
 function setLocation({ lat, lng }, label) {
     qibla.bearing = qiblaBearing(lat, lng);
+    qibla.declination = magneticDeclination(lat, lng);
     const km = distanceToKaabaKm(lat, lng);
 
     el('qiblaBearing').textContent = `${Math.round(qibla.bearing)}°`;
@@ -85,6 +102,7 @@ function setLocation({ lat, lng }, label) {
     el('qiblaDistance').textContent =
         `${Math.round(km).toLocaleString()} km · ${Math.round(km * 0.621371).toLocaleString()} mi`;
     el('qiblaLocationLabel').textContent = label;
+    el('qiblaDeclination').textContent = declinationNote();
     el('qiblaMarker').setAttribute('transform', `rotate(${qibla.bearing} 100 100)`);
     el('qiblaCompass').classList.remove('is-empty');
 
@@ -142,7 +160,8 @@ function onOrientation(e) {
     }
     if (heading === null) return;
 
-    heading = (heading + screenAngle() + 360) % 360;
+    // Device heading is relative to magnetic north → convert to true north
+    heading = (heading + qibla.declination + screenAngle() + 360) % 360;
 
     if (qibla.heading === null) {
         clearTimeout(qibla.sensorTimer);
@@ -206,7 +225,7 @@ function render() {
         el('qiblaDial').style.transform = 'rotate(0deg)';
         compass.classList.remove('is-aligned');
         if (document.body.classList.contains('qibla-static')) {
-            setStatus(`No compass on this device. Face ${Math.round(qibla.bearing)}° (${compassPoint(qibla.bearing)}) from north.`);
+            setStatus(`No compass on this device. Face ${Math.round(qibla.bearing)}° (${compassPoint(qibla.bearing)}) from true north, or ${Math.round(magneticBearing())}° on a hand-held compass.`);
         } else if (el('qiblaStartButton').hidden === false) {
             setStatus('Tap “Start compass”, then hold your phone flat.');
         }

@@ -18,7 +18,7 @@ A lightweight, open-source Islamic prayer time web app. Enter any city, postal c
 - **Date Navigation** — browse prayer times up to 30 days forward or back with chevron buttons or left/right swipe
 - **Prayer Detail Cards** — tap any prayer to see its Rakats, description, and significance
 - **Guide** — a menu of topics, each on its own screen: step-by-step Wudu and Salah, essential recitations (Arabic, transliteration, meaning), dhikr after prayer, Jumu'ah, travel and missed prayers, Sujood as-Sahw, Tarawih, and Eid — plus quick links to the Zakat and Mirath calculators
-- **Qibla Compass** — points to the Kaaba using your phone's compass, with the bearing and distance to Makkah; works as a north-up dial on devices without a compass
+- **Qibla Compass** — points to the Kaaba using your phone's compass, corrected from magnetic to true north with the World Magnetic Model (WMM2025); shows the bearing and distance to Makkah, and works as a north-up dial on devices without a compass
 - **Offline Cache** — stores ±3 days of prayer times in localStorage so the app works without a connection
 - **Four Themes** — Default (green), Ramadan (golden), Kids (colorful), and Simple (large text, easy on the eyes); Auto mode switches to Ramadan theme during Ramadan
 - **PWA / Add to Home Screen** — installable on iOS and Android with proper safe-area support for the iPhone home indicator
@@ -71,6 +71,7 @@ nimazi/
 │   ├── app.js          # Core logic: fetch, cache, display, athan, countdown
 │   ├── settings.js     # Settings page: save/load preferences
 │   ├── qibla.js        # Qibla page: bearing math + device compass
+│   ├── geomag.js       # Magnetic declination (World Magnetic Model)
 │   └── guide.js        # Guide page: menu ↔ topic routing
 │
 ├── css/

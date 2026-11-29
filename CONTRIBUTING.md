@@ -19,6 +19,7 @@ nimazi/
 │   ├── settings.js   # Settings page logic (save/load preferences)
 │   ├── guide.js      # Guide page: menu ↔ topic routing (by URL hash)
 │   ├── qibla.js      # Qibla compass (bearing math + device orientation)
+│   ├── geomag.js     # Magnetic declination from the World Magnetic Model
 │   ├── theme.js      # Settings storage, Ramadan dates, theme bootstrap (loaded first on every page)
 │   └── utils.js      # Shared utilities (location detection, autocomplete, notifications)
 │
@@ -74,6 +75,16 @@ const RAMADAN_DATES = {
 
 Months are **0-indexed** (January = 0, February = 1, …).
 A new entry should be added before the current year ends so the app is ready when Ramadan begins.
+
+---
+
+## Updating the World Magnetic Model
+
+The Qibla compass corrects phone compass readings (magnetic north) to true north using the World Magnetic Model in `js/geomag.js`. The current model, **WMM2025**, is valid until the end of **2029**. When NOAA releases the next model (around December 2029):
+
+1. Download the new `WMM.COF` from <https://www.ncei.noaa.gov/products/world-magnetic-model>.
+2. Replace `WMM_EPOCH` and the `WMM_COEFFICIENTS` rows in `js/geomag.js`. Each row is `[n, m, g, h, g_dot, h_dot]`, copied from the file. The maths doesn't change.
+3. Check the result against the test values file NOAA ships with the model.
 
 ---
 

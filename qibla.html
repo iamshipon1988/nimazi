@@ -15,7 +15,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=7" rel="stylesheet">
+<link href="css/styles.css?v=8" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
@@ -26,7 +26,7 @@
 </head>
 
 <body class="qiblaPage">
-<script src="js/theme.js?v=7"></script>
+<script src="js/theme.js?v=8"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -85,6 +85,8 @@
                 </div>
             </dl>
 
+            <p class="qibla-declination" id="qiblaDeclination"></p>
+
             <div class="qibla-location">
                 <span class="material-icons">place</span>
                 <span id="qiblaLocationLabel">Loading…</span>
@@ -109,7 +111,7 @@
                 </div>
                 <div class="guide-point">
                     <span class="material-icons guide-point-icon">wb_sunny</span>
-                    <p>Phone compasses are a close guide, not exact. Facing the general direction of the Kaaba is enough when you can’t be certain.</p>
+                    <p>Nimazi adjusts for the difference between magnetic and true north where you are. Phone compasses can still be off by a few degrees, and facing the general direction of the Kaaba is enough when you can’t be certain.</p>
                 </div>
             </div>
         </section>
@@ -169,8 +171,9 @@
 </div>
 
 
-<script src="js/utils.js?v=7"></script>
-<script src="js/qibla.js?v=7"></script>
+<script src="js/utils.js?v=8"></script>
+<script src="js/geomag.js?v=8"></script>
+<script src="js/qibla.js?v=8"></script>
 <script>
 // Draw dial ticks every 5°, longer every 30°
 (function () {

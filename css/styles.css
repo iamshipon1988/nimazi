@@ -6510,3 +6510,12 @@ body.kids-mode .page-intro { color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0
         bottom: calc(64px + 10px + max(12px, calc(env(safe-area-inset-bottom, 0px) - 4px)));
     }
 }
+
+body .qibla-declination {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ui-muted);
+    margin: -4px 8px 12px;
+}
+body .qibla-declination:empty { display: none; }
