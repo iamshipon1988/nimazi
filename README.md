@@ -19,7 +19,8 @@ A lightweight, open-source Islamic prayer time web app. Enter any city, postal c
 - **Prayer Detail Cards** — tap any prayer to see its Rakats, description, and significance
 - **Guide** — a menu of topics, each on its own screen: step-by-step Wudu and Salah, essential recitations (Arabic, transliteration, meaning), dhikr after prayer, Jumu'ah, travel and missed prayers, Sujood as-Sahw, Tarawih, and Eid — plus quick links to the Zakat and Mirath calculators
 - **Qibla Compass** — points to the Kaaba using your phone's compass, corrected from magnetic to true north with the World Magnetic Model (WMM2025); shows the bearing and distance to Makkah, and works as a north-up dial on devices without a compass
-- **Offline Cache** — stores ±3 days of prayer times in localStorage so the app works without a connection
+- **Your Calculation Method** — automatic local authority (or choose from 20+ methods), Standard or Hanafi Asr, and ±minute adjustments to match your mosque
+- **Works Offline** — the app opens without a connection, with ±3 days of prayer times cached on the device
 - **Four Themes** — Default (green), Ramadan (golden), Kids (colorful), and Simple (large text, easy on the eyes); Auto mode switches to Ramadan theme during Ramadan
 - **PWA / Add to Home Screen** — installable on iOS and Android with proper safe-area support for the iPhone home indicator
 - **Onboarding** — friendly first-run modal so new users never have to hunt for the Settings page
@@ -66,7 +67,7 @@ nimazi/
 ├── about.html          # About, credits, and GitHub link
 │
 ├── js/
-│   ├── theme.js        # Settings storage, Ramadan dates, theme bootstrap
+│   ├── theme.js        # Settings, calculation params, Ramadan detection, theme bootstrap
 │   ├── utils.js        # Shared utilities: location detect, autocomplete, notifications
 │   ├── app.js          # Core logic: fetch, cache, display, athan, countdown
 │   ├── settings.js     # Settings page: save/load preferences
@@ -89,7 +90,7 @@ nimazi/
 - **Vanilla JS** — no frameworks, no build step, no dependencies to install
 - **APIs**: [Aladhan](https://aladhan.com) for prayer times · [Komoot Photon](https://photon.komoot.io) for location autocomplete · [BigDataCloud](https://www.bigdatacloud.com) for reverse geocoding
 - **Fonts**: Amiri (Arabic) · Source Sans 3 (UI) · Material Icons
-- **Caching**: localStorage, ±3 days, invalidated on location change
+- **Caching**: service worker for the app shell (offline); prayer times in localStorage, ±3 days, cleared when location or calculation settings change
 - **Browser support**: Chrome/Edge 90+ · Firefox 88+ · Safari 14+ · iOS Safari · Chrome Android
 
 ---
@@ -116,7 +117,7 @@ nimazi/
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for project conventions, how to run locally, how to add a theme, and how to update the annual Ramadan dates.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for project conventions, how to run locally, how to add a theme, how prayer times are calculated, and how offline support works.
 
 ---
 

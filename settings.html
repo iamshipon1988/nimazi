@@ -15,7 +15,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=8" rel="stylesheet">
+<link href="css/styles.css?v=10" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
@@ -26,7 +26,7 @@
 </head>
 
 <body class="settingsPage">
-<script src="js/theme.js?v=8"></script>
+<script src="js/theme.js?v=10"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -42,8 +42,10 @@
     <div class="settings-page-body">
         <div class="settings-page-card">
 
+            <h2 class="settings-section-title settings-section-title-first">Location</h2>
+
             <div class="form-group">
-                <label for="locationInput">Location</label>
+                <label for="locationInput">Your City</label>
                 <div class="zip-input-group">
                     <input type="text" id="locationInput" placeholder="City, postal code, or address">
                     <button type="button" class="detect-location-button" id="detectLocationButton" onclick="detectLocation()" title="Detect my location">
@@ -51,6 +53,105 @@
                     </button>
                 </div>
             </div>
+
+            <h2 class="settings-section-title">Prayer Times</h2>
+
+            <div class="form-group">
+                <label for="methodSelect">Calculation Method</label>
+                <select id="methodSelect">
+                    <option value="auto">Automatic (by location)</option>
+                    <optgroup label="Americas &amp; Europe">
+                        <option value="2">ISNA (North America)</option>
+                        <option value="3">Muslim World League</option>
+                        <option value="15">Moonsighting Committee Worldwide</option>
+                        <option value="12">UOIF (France)</option>
+                        <option value="22">Comunidade Islâmica de Lisboa (Portugal)</option>
+                        <option value="14">Spiritual Administration of Muslims of Russia</option>
+                    </optgroup>
+                    <optgroup label="Middle East &amp; Africa">
+                        <option value="4">Umm al-Qura, Makkah (Saudi Arabia)</option>
+                        <option value="5">Egyptian General Authority of Survey</option>
+                        <option value="8">Gulf Region</option>
+                        <option value="16">Dubai (UAE)</option>
+                        <option value="9">Kuwait</option>
+                        <option value="10">Qatar</option>
+                        <option value="23">Jordan (Ministry of Awqaf)</option>
+                        <option value="13">Diyanet (Turkey)</option>
+                        <option value="18">Tunisia</option>
+                        <option value="19">Algeria</option>
+                        <option value="21">Morocco</option>
+                    </optgroup>
+                    <optgroup label="Asia">
+                        <option value="1">University of Islamic Sciences, Karachi (South Asia)</option>
+                        <option value="11">MUIS (Singapore)</option>
+                        <option value="17">JAKIM (Malaysia)</option>
+                        <option value="20">Kemenag (Indonesia)</option>
+                    </optgroup>
+                    <optgroup label="Shia">
+                        <option value="0">Shia Ithna-Ashari (Leva Institute, Qum)</option>
+                        <option value="7">Institute of Geophysics, University of Tehran</option>
+                    </optgroup>
+                </select>
+                <div class="settings-help-text" id="methodHelp">Picks the authority used in your region. Choose one if your local mosque uses a different method.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="schoolSelect">Asr Time</label>
+                <select id="schoolSelect">
+                    <option value="0">Standard</option>
+                    <option value="1">Hanafi (later Asr)</option>
+                </select>
+                <div class="settings-help-text">Standard follows the Shafi'i, Maliki and Hanbali schools. Hanafi is common in South Asia, Turkey and Central Asia.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Adjust Times</label>
+                <div class="settings-help-text adjust-help">Move a prayer a few minutes earlier or later to match your local mosque.</div>
+                <div class="adjust-list">
+                    <div class="adjust-row">
+                        <span class="adjust-name">Fajr</span>
+                        <div class="adjust-stepper">
+                            <button type="button" class="adjust-btn" onclick="stepAdjustment('Fajr', -1)" aria-label="Fajr one minute earlier">−</button>
+                            <output class="adjust-value" id="adjust-Fajr" aria-live="polite">0 min</output>
+                            <button type="button" class="adjust-btn" onclick="stepAdjustment('Fajr', 1)" aria-label="Fajr one minute later">+</button>
+                        </div>
+                    </div>
+                    <div class="adjust-row">
+                        <span class="adjust-name">Dhuhr</span>
+                        <div class="adjust-stepper">
+                            <button type="button" class="adjust-btn" onclick="stepAdjustment('Dhuhr', -1)" aria-label="Dhuhr one minute earlier">−</button>
+                            <output class="adjust-value" id="adjust-Dhuhr" aria-live="polite">0 min</output>
+                            <button type="button" class="adjust-btn" onclick="stepAdjustment('Dhuhr', 1)" aria-label="Dhuhr one minute later">+</button>
+                        </div>
+                    </div>
+                    <div class="adjust-row">
+                        <span class="adjust-name">Asr</span>
+                        <div class="adjust-stepper">
+                            <button type="button" class="adjust-btn" onclick="stepAdjustment('Asr', -1)" aria-label="Asr one minute earlier">−</button>
+                            <output class="adjust-value" id="adjust-Asr" aria-live="polite">0 min</output>
+                            <button type="button" class="adjust-btn" onclick="stepAdjustment('Asr', 1)" aria-label="Asr one minute later">+</button>
+                        </div>
+                    </div>
+                    <div class="adjust-row">
+                        <span class="adjust-name">Maghrib</span>
+                        <div class="adjust-stepper">
+                            <button type="button" class="adjust-btn" onclick="stepAdjustment('Maghrib', -1)" aria-label="Maghrib one minute earlier">−</button>
+                            <output class="adjust-value" id="adjust-Maghrib" aria-live="polite">0 min</output>
+                            <button type="button" class="adjust-btn" onclick="stepAdjustment('Maghrib', 1)" aria-label="Maghrib one minute later">+</button>
+                        </div>
+                    </div>
+                    <div class="adjust-row">
+                        <span class="adjust-name">Isha</span>
+                        <div class="adjust-stepper">
+                            <button type="button" class="adjust-btn" onclick="stepAdjustment('Isha', -1)" aria-label="Isha one minute earlier">−</button>
+                            <output class="adjust-value" id="adjust-Isha" aria-live="polite">0 min</output>
+                            <button type="button" class="adjust-btn" onclick="stepAdjustment('Isha', 1)" aria-label="Isha one minute later">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="settings-section-title">App</h2>
 
             <div class="form-group">
                 <label for="themeSelect">Theme</label>
@@ -164,7 +265,7 @@
     <source src="athan/default.mp3" type="audio/mpeg">
 </audio>
 
-<script src="js/utils.js?v=8"></script>
-<script src="js/settings.js?v=8"></script>
+<script src="js/utils.js?v=10"></script>
+<script src="js/settings.js?v=10"></script>
 </body>
 </html>

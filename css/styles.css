@@ -6519,3 +6519,137 @@ body .qibla-declination {
     margin: -4px 8px 12px;
 }
 body .qibla-declination:empty { display: none; }
+
+/* ============================================================
+   SETTINGS — section titles + prayer time adjustment steppers
+   ============================================================ */
+body .settings-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--ui-accent);
+    margin: 28px 0 14px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ui-border);
+}
+body .settings-section-title-first { margin-top: 0; padding-top: 0; border-top: none; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .settings-section-title { color: #f4d571; }
+
+body .adjust-help { margin: 0 0 10px; }
+
+body .adjust-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+body .adjust-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 6px 6px 14px;
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+}
+
+body .adjust-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ui-text);
+}
+
+body .adjust-stepper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body .adjust-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ui-border);
+    background: var(--ui-surface-2);
+    color: var(--ui-text);
+    font: 600 22px/1 'Source Sans 3', sans-serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+body .adjust-btn:active { transform: scale(0.94); border-color: var(--ui-accent); }
+
+body .adjust-value {
+    min-width: 64px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ui-muted);
+}
+body .adjust-value.is-changed { color: var(--ui-accent); }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .adjust-value.is-changed { color: #f4d571; }
+
+body.simple-mode .adjust-name  { font-size: 18px; }
+body.simple-mode .adjust-btn   { width: 46px; height: 46px; font-size: 24px; }
+body.simple-mode .adjust-value { font-size: 18px; }
+
+/* Kids on phones: the settings card is see-through with white text */
+@media (max-width: 768px) {
+    body.kids-mode .adjust-row,
+    body.kids-mode .adjust-btn            { border-color: rgba(255, 255, 255, 0.6); }
+    body.kids-mode .adjust-name,
+    body.kids-mode .adjust-btn,
+    body.kids-mode .adjust-value          { color: #ffffff; }
+    body.kids-mode .adjust-value.is-changed { color: #fff59d; }
+    body.kids-mode .settings-section-title { color: #ffffff; border-top-color: rgba(255, 255, 255, 0.4); }
+}
+
+/* ============================================================
+   GREEN THEME BUTTONS — contrast fixes.
+   On phones the default theme makes every element transparent
+   ("body:not(…) * { background: transparent !important }"),
+   which wiped the gold fill off primary buttons and left them
+   looking like plain text. :is() keeps specificity at 0,3,1 so
+   these beat that rule.
+   Primary   = solid gold, dark green text (6.6:1)
+   Secondary = gold outline, white text
+   ============================================================ */
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(
+    .qibla-button,
+    .prayer-modal-button,
+    .onboarding-save-btn,
+    .settings-save-button,
+    .back-to-today-button
+) {
+    background: #f4d571 !important;
+    border: 1.5px solid #f4d571 !important;
+    color: #1a4d2e !important;
+    font-weight: 700;
+    text-shadow: none !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(
+    .qibla-button,
+    .prayer-modal-button,
+    .onboarding-save-btn,
+    .settings-save-button,
+    .back-to-today-button
+) * { color: #1a4d2e !important; }
+
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(
+    .qibla-button,
+    .prayer-modal-button,
+    .onboarding-save-btn,
+    .settings-save-button,
+    .back-to-today-button
+):active { background: #e0c45c !important; }
+
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.preview-athan-button, .settings-cancel-button) {
+    color: #ffffff !important;
+    border: 1.5px solid #f4d571 !important;
+}
+
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .adjust-btn {
+    border-color: rgba(255, 255, 255, 0.6);
+}

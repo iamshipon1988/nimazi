@@ -14,24 +14,36 @@ const DEFAULT_SETTINGS = Object.freeze({
     theme: 'auto',            // auto, default, ramadan, kids, simple
     athan: 'default',         // Athan voice file name (athan/<name>.mp3)
     athanLength: 'full',      // full or short (15 seconds)
+
+    // Prayer time calculation (sent to the Aladhan API)
+    method: 'auto',           // 'auto' = local authority picked by Aladhan, or a method id (see settings.html)
+    school: 0,                // Asr: 0 = Standard (Shafi'i, Maliki, Hanbali), 1 = Hanafi
+    adjustments: Object.freeze({ Fajr: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 }), // minutes, to match a local mosque
 });
 
-// ==================== RAMADAN DATES ====================
-//
-// Update this table each year before the current year ends.
-// Dates are approximate Gregorian equivalents of the Islamic calendar.
-//
-const RAMADAN_DATES = {
-    2025: { start: new Date(2025, 2,  1), end: new Date(2025, 2, 30) }, // Mar  1 – Mar 30
-    2026: { start: new Date(2026, 1, 17), end: new Date(2026, 2, 18) }, // Feb 17 – Mar 18
-    2027: { start: new Date(2027, 1,  6), end: new Date(2027, 2,  7) }, // Feb  6 – Mar  7
-};
+const ADJUSTABLE_PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
-function isCurrentlyRamadan() {
-    const now   = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const dates = RAMADAN_DATES[now.getFullYear()];
-    return Boolean(dates) && today >= dates.start && today <= dates.end;
+// ==================== RAMADAN ====================
+//
+// Ramadan is month 9 of the Islamic calendar. Browsers ship the Umm al-Qura
+// calendar, so there is no date table to update each year. Local moon
+// sighting can differ by a day; that only shifts when the Ramadan theme and
+// Sehri/Iftar times appear.
+//
+function hijriMonth(date = new Date()) {
+    for (const calendar of ['islamic-umalqura', 'islamic']) {
+        try {
+            const fmt = new Intl.DateTimeFormat('en-u-ca-' + calendar, { month: 'numeric' });
+            if (fmt.resolvedOptions().calendar !== calendar) continue; // not supported here
+            const month = fmt.formatToParts(date).find(p => p.type === 'month');
+            if (month) return parseInt(month.value, 10);
+        } catch (e) { /* try the next calendar */ }
+    }
+    return null;
+}
+
+function isCurrentlyRamadan(date = new Date()) {
+    return hijriMonth(date) === 9;
 }
 
 // ==================== SETTINGS ====================
@@ -47,7 +59,16 @@ function loadSettingsFromStorage() {
         saved.location     = saved.zipCode;
         saved.locationType = 'address';
     }
-    return { ...DEFAULT_SETTINGS, ...saved };
+
+    // People who set Nimazi up before calculation settings existed were
+    // getting ISNA. Keep their times unchanged until they pick a method.
+    if (saved.location && saved.method === undefined) saved.method = 2;
+
+    return {
+        ...DEFAULT_SETTINGS,
+        ...saved,
+        adjustments: { ...DEFAULT_SETTINGS.adjustments, ...(saved.adjustments || {}) },
+    };
 }
 
 function saveSettingsToStorage(newSettings) {
@@ -56,6 +77,23 @@ function saveSettingsToStorage(newSettings) {
     } catch (e) {
         console.warn('Unable to save settings:', e);
     }
+}
+
+// ==================== PRAYER CALCULATION ====================
+
+// Query string for the Aladhan timings API, e.g. "&method=3&school=1&tune=…"
+function prayerCalcQuery(s) {
+    let q = '';
+    if (s.method !== 'auto' && s.method !== '' && s.method != null) q += `&method=${encodeURIComponent(s.method)}`;
+    if (Number(s.school) === 1) q += '&school=1';
+
+    const adj = s.adjustments || {};
+    if (ADJUSTABLE_PRAYERS.some(p => Number(adj[p]))) {
+        // Aladhan order: Imsak, Fajr, Sunrise, Dhuhr, Asr, Maghrib, Sunset, Isha, Midnight
+        const n = (p) => Number(adj[p]) || 0;
+        q += `&tune=0,${n('Fajr')},0,${n('Dhuhr')},${n('Asr')},${n('Maghrib')},0,${n('Isha')},0`;
+    }
+    return q;
 }
 
 // ==================== THEME ====================

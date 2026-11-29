@@ -20,7 +20,7 @@ nimazi/
 │   ├── guide.js      # Guide page: menu ↔ topic routing (by URL hash)
 │   ├── qibla.js      # Qibla compass (bearing math + device orientation)
 │   ├── geomag.js     # Magnetic declination from the World Magnetic Model
-│   ├── theme.js      # Settings storage, Ramadan dates, theme bootstrap (loaded first on every page)
+│   ├── theme.js      # Settings, prayer calculation params, Ramadan detection, theme bootstrap (loaded first on every page)
 │   └── utils.js      # Shared utilities (location detection, autocomplete, notifications)
 │
 ├── css/
@@ -60,21 +60,27 @@ python -m http.server 8080
 
 ---
 
-## Updating Ramadan Dates
+## Ramadan Detection
 
-Ramadan dates are stored in one place: **`theme.js`** at the top of the file in the `RAMADAN_DATES` object.
+There's nothing to update each year. `isCurrentlyRamadan()` in `theme.js` reads the Islamic month (Ramadan is month 9) from the browser's built-in Umm al-Qura calendar (`Intl.DateTimeFormat` with `islamic-umalqura`). Local moon sighting can differ by a day; that only shifts when the Ramadan theme and Sehri/Iftar times appear. Set `RAMADAN_TEST_MODE = true` in `app.js` to preview Ramadan mode on any date.
 
-```js
-const RAMADAN_DATES = {
-    2025: { start: new Date(2025, 2,  1), end: new Date(2025, 2, 30) },
-    2026: { start: new Date(2026, 1, 17), end: new Date(2026, 2, 18) },
-    2027: { start: new Date(2027, 1,  6), end: new Date(2027, 2,  7) },
-    // Add next year before the current year ends
-};
-```
+---
 
-Months are **0-indexed** (January = 0, February = 1, …).
-A new entry should be added before the current year ends so the app is ready when Ramadan begins.
+## Prayer Time Calculation
+
+Times come from the [Aladhan API](https://aladhan.com/prayer-times-api). `prayerCalcQuery()` in `theme.js` turns the user's settings into API parameters:
+
+- **`method`**: left out when set to *Automatic*, so Aladhan picks the local authority (e.g. Karachi for Bangladesh, Muslim World League for the UK). Users who set the app up before this setting existed are kept on ISNA (`2`) until they choose.
+- **`school=1`**: Hanafi Asr.
+- **`tune`**: per-prayer minute adjustments.
+
+The prayer cache in `app.js` stores the parameters it was built with (`calc`) and is cleared when they change.
+
+---
+
+## Offline Support
+
+`sw.js` caches the app shell (pages, CSS, JS, theme images, icons) on install, and fonts as they load. Pages are network-first; static files are served from cache and refreshed in the background. Prayer times are cached separately in localStorage (±3 days). **Bump `CACHE_VERSION` in `sw.js` when you add or rename a file in `APP_SHELL`.** Athan audio isn't cached.
 
 ---
 

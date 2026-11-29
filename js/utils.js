@@ -250,3 +250,7 @@ async function showPrayerNotification(title, options = {}) {
         return false;
     }
 }
+
+// Register on every page so the app shell gets cached for offline use,
+// whichever page the user opens first.
+registerNimaziServiceWorker();

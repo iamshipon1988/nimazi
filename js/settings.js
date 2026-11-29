@@ -1,3 +1,6 @@
+const MAX_ADJUSTMENT_MIN = 30;
+let pendingAdjustments = {};   // edited copy of settings.adjustments, saved on Save
+
 // Pre-fill form from saved settings
 (function initSettingsPage() {
     const s = loadSettingsFromStorage();
@@ -16,6 +19,14 @@
     document.getElementById('athanSelect').value = s.athan;
     document.getElementById('athanLengthSelect').value = s.athanLength;
 
+    // Prayer time calculation
+    document.getElementById('methodSelect').value = String(s.method);
+    document.getElementById('schoolSelect').value = String(Number(s.school) === 1 ? 1 : 0);
+    pendingAdjustments = { ...s.adjustments };
+    ADJUSTABLE_PRAYERS.forEach(renderAdjustment);
+    showDetectedMethod();
+    document.getElementById('methodSelect').addEventListener('change', showDetectedMethod);
+
     registerNimaziServiceWorker();
     updateNotificationPermissionUI();
 })();
@@ -26,6 +37,37 @@ setupLocationAutocomplete(
     document.getElementById('locationInput').parentElement,
     null // no submit-on-Enter; the form has its own Save button
 );
+
+// ==================== PRAYER TIME ADJUSTMENTS ====================
+
+function renderAdjustment(prayer) {
+    const v = Number(pendingAdjustments[prayer]) || 0;
+    const out = document.getElementById('adjust-' + prayer);
+    out.textContent = v === 0 ? '0 min' : `${v > 0 ? '+' : '−'}${Math.abs(v)} min`;
+    out.classList.toggle('is-changed', v !== 0);
+}
+
+function stepAdjustment(prayer, delta) {
+    const v = (Number(pendingAdjustments[prayer]) || 0) + delta;
+    pendingAdjustments[prayer] = Math.max(-MAX_ADJUSTMENT_MIN, Math.min(MAX_ADJUSTMENT_MIN, v));
+    renderAdjustment(prayer);
+}
+
+// Under "Automatic", say which authority the last download actually used.
+function showDetectedMethod() {
+    const help = document.getElementById('methodHelp');
+    const isAuto = document.getElementById('methodSelect').value === 'auto';
+    let detected = null;
+    try {
+        const cache = JSON.parse(localStorage.getItem('athanClockPrayerCache') || '{}');
+        if (cache.calc !== undefined && !/method=/.test(cache.calc)) detected = cache.methodName;
+    } catch (e) { /* no cache yet */ }
+
+    help.textContent = isAuto
+        ? (detected ? `Currently using: ${detected}.` : 'Picks the authority used in your region.') +
+          ' Choose one if your local mosque uses a different method.'
+        : 'Times will follow this method wherever you are.';
+}
 
 function cancelSettings() {
     history.back();
@@ -47,7 +89,16 @@ function saveSettings() {
     const lng          = input.dataset.lng ? parseFloat(input.dataset.lng) : null;
     const locationType = input.dataset.locationType || 'address';
 
-    saveSettingsToStorage({ ...loadSettingsFromStorage(), location, lat, lng, locationType, theme, athan, athanLength });
+    const methodValue = document.getElementById('methodSelect').value;
+    const method      = methodValue === 'auto' ? 'auto' : Number(methodValue);
+    const school      = Number(document.getElementById('schoolSelect').value);
+    const adjustments = { ...pendingAdjustments };
+
+    saveSettingsToStorage({
+        ...loadSettingsFromStorage(),
+        location, lat, lng, locationType, theme, athan, athanLength,
+        method, school, adjustments,
+    });
 
     // Navigate to prayer times so the app refreshes with new settings
     window.location.href = 'index.html';

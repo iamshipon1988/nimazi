@@ -1,10 +1,124 @@
+// ============================================================
+//  Nimazi service worker — makes the app open without a connection.
+//
+//  • Pages: network first (so updates show up straight away), falling
+//    back to the cached copy when offline.
+//  • CSS / JS / images / fonts: served from cache, refreshed in the
+//    background. Versioned URLs (?v=N) fetch new files on each release.
+//  • Prayer times themselves are cached by app.js in localStorage.
+//
+//  Bump CACHE_VERSION when the list below changes.
+// ============================================================
+
+const CACHE_VERSION = 'nimazi-v10';
+const NETWORK_TIMEOUT_MS = 4000;
+
+const APP_SHELL = [
+    './',
+    'index.html',
+    'guide.html',
+    'qibla.html',
+    'settings.html',
+    'about.html',
+    'tools.html',
+    'css/styles.css',
+    'js/theme.js',
+    'js/utils.js',
+    'js/app.js',
+    'js/guide.js',
+    'js/settings.js',
+    'js/qibla.js',
+    'js/geomag.js',
+    'assets/images/bg-green-mobile.jpg',
+    'assets/images/bg-ramadan.jpg',
+    'assets/images/bg-kids.jpg',
+    'assets/branding/symbol-flat.svg',
+    'assets/favicon/favicon.svg',
+    'assets/favicon/favicon-96x96.png',
+    'assets/favicon/apple-touch-icon.png',
+    'assets/favicon/web-app-manifest-192x192.png',
+    'assets/favicon/site.webmanifest',
+];
+
+// Cross-origin files worth keeping for offline use (fonts and icons)
+const RUNTIME_CACHE_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+
 self.addEventListener('install', (event) => {
-    event.waitUntil(self.skipWaiting());
+    event.waitUntil((async () => {
+        const cache = await caches.open(CACHE_VERSION);
+        // One file failing (e.g. a flaky connection) must not block installation.
+        await Promise.all(APP_SHELL.map(url => cache.add(url).catch(err => console.warn('Precache failed:', url, err))));
+        await self.skipWaiting();
+    })());
 });
 
 self.addEventListener('activate', (event) => {
-    event.waitUntil(self.clients.claim());
+    event.waitUntil((async () => {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter(k => k.startsWith('nimazi-') && k !== CACHE_VERSION).map(k => caches.delete(k)));
+        await self.clients.claim();
+    })());
 });
+
+self.addEventListener('fetch', (event) => {
+    const req = event.request;
+    if (req.method !== 'GET') return;
+    if (req.headers.has('range')) return;            // audio streaming: let the browser handle it
+
+    const url = new URL(req.url);
+    const sameOrigin = url.origin === self.location.origin;
+
+    if (req.mode === 'navigate') {
+        event.respondWith(networkFirst(req));
+    } else if (sameOrigin && !url.pathname.endsWith('.mp3')) {
+        event.respondWith(staleWhileRevalidate(event, req));
+    } else if (RUNTIME_CACHE_HOSTS.includes(url.hostname)) {
+        event.respondWith(staleWhileRevalidate(event, req));
+    }
+    // Everything else (prayer time API, geocoding, audio) goes straight to the network.
+});
+
+async function networkFirst(req) {
+    const cache = await caches.open(CACHE_VERSION);
+    try {
+        const res = await withTimeout(fetch(req), NETWORK_TIMEOUT_MS);
+        if (res.ok) cache.put(req, res.clone());
+        return res;
+    } catch (e) {
+        return (await cache.match(req, { ignoreSearch: true }))
+            || (await cache.match('index.html'))
+            || Response.error();
+    }
+}
+
+async function staleWhileRevalidate(event, req) {
+    const cache = await caches.open(CACHE_VERSION);
+    const cached = await cache.match(req);
+    const refresh = fetch(req).then(res => {
+        if (res.ok || res.type === 'opaque') cache.put(req, res.clone());
+        return res;
+    });
+
+    if (cached) {
+        event.waitUntil(refresh.catch(() => {}));
+        return cached;
+    }
+    try {
+        return await refresh;
+    } catch (e) {
+        // Offline and this exact version isn't cached: serve any cached version of the file.
+        return (await cache.match(req, { ignoreSearch: true })) || Response.error();
+    }
+}
+
+function withTimeout(promise, ms) {
+    return new Promise((resolve, reject) => {
+        const t = setTimeout(() => reject(new Error('timeout')), ms);
+        promise.then(v => { clearTimeout(t); resolve(v); }, e => { clearTimeout(t); reject(e); });
+    });
+}
+
+// ==================== NOTIFICATIONS ====================
 
 self.addEventListener('notificationclick', (event) => {
     event.notification.close();

@@ -1,7 +1,6 @@
 // Settings (defaults + storage live in theme.js)
 let settings = loadSettingsFromStorage();
 
-const CALCULATION_METHOD = 2; // ISNA method
 
 // Set to true to test Ramadan mode year-round
 const RAMADAN_TEST_MODE = false;
@@ -129,7 +128,8 @@ function loadPrayerCache() {
         // Validate cache version and settings
         if (parsed.cacheVersion !== CACHE_VERSION ||
             parsed.location !== settings.location ||
-            parsed.locationType !== settings.locationType) {
+            parsed.locationType !== settings.locationType ||
+            parsed.calc !== prayerCalcQuery(settings)) {
             console.log('Cache invalidated: version or settings mismatch');
             prayerCache = createEmptyCache();
             return;
@@ -150,6 +150,8 @@ function createEmptyCache() {
         cacheVersion: CACHE_VERSION,
         location: settings.location,
         locationType: settings.locationType,
+        calc: prayerCalcQuery(settings),   // method / Asr school / adjustments used
+        methodName: null,                  // e.g. "Muslim World League" (shown in Settings)
         timezone: null,
         lastUpdated: Date.now(),
         dates: {}
@@ -395,8 +397,8 @@ async function fetchPrayerTimesForDate(date) {
         const year = date.getFullYear();
 
         const apiUrl = (settings.locationType === 'coords' && settings.lat && settings.lng)
-            ? `https://api.aladhan.com/v1/timings/${day}-${month}-${year}?latitude=${settings.lat}&longitude=${settings.lng}&method=${CALCULATION_METHOD}`
-            : `https://api.aladhan.com/v1/timingsByAddress/${day}-${month}-${year}?address=${encodeURIComponent(settings.location)}&method=${CALCULATION_METHOD}`;
+            ? `https://api.aladhan.com/v1/timings/${day}-${month}-${year}?latitude=${settings.lat}&longitude=${settings.lng}${prayerCalcQuery(settings)}`
+            : `https://api.aladhan.com/v1/timingsByAddress/${day}-${month}-${year}?address=${encodeURIComponent(settings.location)}${prayerCalcQuery(settings)}`;
 
         const response = await fetchWithTimeout(apiUrl, 15000);
 
@@ -414,6 +416,9 @@ async function fetchPrayerTimesForDate(date) {
             if (data.data.meta && data.data.meta.timezone) {
                 locationTimezone = data.data.meta.timezone;
                 prayerCache.timezone = locationTimezone;
+            }
+            if (data.data.meta && data.data.meta.method && data.data.meta.method.name) {
+                prayerCache.methodName = data.data.meta.method.name;
             }
 
             cachePrayerTimes(date, timings, hijriData);
@@ -916,7 +921,7 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 
 // Check if we're in Ramadan and show special times
-// Ramadan dates are maintained in utils.js — update RAMADAN_DATES there each year.
+// Ramadan is detected from the Islamic calendar in theme.js (isCurrentlyRamadan).
 function checkRamadanMode() {
     isRamadan = RAMADAN_TEST_MODE || isCurrentlyRamadan();
 
