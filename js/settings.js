@@ -1,14 +1,6 @@
 // Pre-fill form from saved settings
 (function initSettingsPage() {
-    const defaults = { location: '', lat: null, lng: null, locationType: 'address', theme: 'auto', athan: 'default', athanLength: 'full' };
-    const saved = localStorage.getItem('athanClockSettings');
-    let s = saved ? { ...defaults, ...JSON.parse(saved) } : defaults;
-
-    // Migrate legacy zipCode field
-    if (!s.location && s.zipCode) {
-        s.location    = s.zipCode;
-        s.locationType = 'address';
-    }
+    const s = loadSettingsFromStorage();
 
     const input = document.getElementById('locationInput');
     input.value = s.location || '';
@@ -55,7 +47,7 @@ function saveSettings() {
     const lng          = input.dataset.lng ? parseFloat(input.dataset.lng) : null;
     const locationType = input.dataset.locationType || 'address';
 
-    localStorage.setItem('athanClockSettings', JSON.stringify({ location, lat, lng, locationType, theme, athan, athanLength }));
+    saveSettingsToStorage({ ...loadSettingsFromStorage(), location, lat, lng, locationType, theme, athan, athanLength });
 
     // Navigate to prayer times so the app refreshes with new settings
     window.location.href = 'index.html';

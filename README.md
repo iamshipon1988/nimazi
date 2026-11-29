@@ -17,7 +17,8 @@ A lightweight, open-source Islamic prayer time web app. Enter any city, postal c
 - **Live Countdown** — real-time countdown to the next prayer with a timezone-aware clock
 - **Date Navigation** — browse prayer times up to 30 days forward or back with chevron buttons or left/right swipe
 - **Prayer Detail Cards** — tap any prayer to see its Rakats, description, and significance
-- **Prayer Guide** — step-by-step Wudu and Salah instructions for Fajr through Isha, Tarawih, and Eid
+- **Guide** — a menu of topics, each on its own screen: step-by-step Wudu and Salah, essential recitations (Arabic, transliteration, meaning), dhikr after prayer, Jumu'ah, travel and missed prayers, Sujood as-Sahw, Tarawih, and Eid — plus quick links to the Zakat and Mirath calculators
+- **Qibla Compass** — points to the Kaaba using your phone's compass, with the bearing and distance to Makkah; works as a north-up dial on devices without a compass
 - **Offline Cache** — stores ±3 days of prayer times in localStorage so the app works without a connection
 - **Three Themes** — Default (green), Ramadan (golden), and Kids (colorful); Auto mode switches to Ramadan theme during Ramadan
 - **PWA / Add to Home Screen** — installable on iOS and Android with proper safe-area support for the iPhone home indicator
@@ -32,10 +33,10 @@ No setup required. Clone and open:
 ```bash
 git clone https://github.com/iamshipon1988/nimazi.git
 cd nimazi
-open index.html          # macOS
-# or
-npx serve .              # any platform — avoids file:// quirks
+npx serve .
 ```
+
+Then open the `localhost` URL it prints. Don't open the HTML files directly (`file://`): some browsers, Safari in particular, keep separate storage for each file, so settings saved on one page won't show up on the others.
 
 On first load, an onboarding modal will ask for your location. Type a city name or tap the GPS icon. Settings can be changed any time via the Settings page.
 
@@ -59,14 +60,17 @@ The `auto` theme switches to Ramadan golden automatically during the Ramadan mon
 nimazi/
 ├── index.html          # Prayer times (main page)
 ├── settings.html       # Location, theme, and athan settings
-├── guide.html          # Step-by-step prayer guide
+├── guide.html          # Guide menu + topic screens (guide.html#wudu, …) + tool links
+├── qibla.html          # Qibla compass
 ├── about.html          # About, credits, and GitHub link
 │
 ├── js/
-│   ├── utils.js        # Shared utilities: Ramadan dates, location detect, autocomplete
+│   ├── theme.js        # Settings storage, Ramadan dates, theme bootstrap
+│   ├── utils.js        # Shared utilities: location detect, autocomplete, notifications
 │   ├── app.js          # Core logic: fetch, cache, display, athan, countdown
 │   ├── settings.js     # Settings page: save/load preferences
-│   └── guide.js        # Guide page: theme application, section toggles
+│   ├── qibla.js        # Qibla page: bearing math + device compass
+│   └── guide.js        # Guide page: menu ↔ topic routing
 │
 ├── css/
 │   └── styles.css      # All styles — design tokens at top, themes at bottom

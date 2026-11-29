@@ -10,14 +10,17 @@ Thank you for your interest in contributing! Nimazi is a lightweight, vanilla Ja
 nimazi/
 ├── index.html        # Main prayer times page
 ├── settings.html     # Settings page
-├── guide.html        # Prayer guide
+├── guide.html        # Guide menu + one screen per topic (guide.html#wudu, …)
+├── qibla.html        # Qibla compass
 ├── about.html        # About page
 │
 ├── js/
 │   ├── app.js        # Core prayer-times logic (fetch, cache, display, athan)
 │   ├── settings.js   # Settings page logic (save/load preferences)
-│   ├── guide.js      # Guide page (theme application + section toggles)
-│   └── utils.js      # Shared utilities (Ramadan dates, location detection, autocomplete)
+│   ├── guide.js      # Guide page: menu ↔ topic routing (by URL hash)
+│   ├── qibla.js      # Qibla compass (bearing math + device orientation)
+│   ├── theme.js      # Settings storage, Ramadan dates, theme bootstrap (loaded first on every page)
+│   └── utils.js      # Shared utilities (location detection, autocomplete, notifications)
 │
 ├── css/
 │   └── styles.css    # All styles — themes at the bottom, design tokens at the top
@@ -47,8 +50,9 @@ python -m http.server 8080
 ## Code Style
 
 - **Vanilla JS** — no frameworks, no TypeScript, no build step.
-- **No modules** — scripts are loaded via `<script>` tags in order: `utils.js` first, then the page-specific script.
-- **Shared logic lives in `utils.js`** — if you find yourself writing the same function in more than one file, it belongs there.
+- **No modules** — scripts are loaded via `<script>` tags in order: `theme.js` first (right after `<body>`, so the theme applies before paint), then `utils.js` at the end of the page, then the page-specific script.
+- **Shared logic lives in `utils.js`** (settings and theme helpers live in `theme.js`) — if you find yourself writing the same function in more than one file, it belongs there.
+- **Bump the `?v=` number** on the `<script>` and stylesheet links in every HTML page whenever you change JS or CSS. GitHub Pages lets browsers cache files for about 10 minutes, and the version number makes them fetch the new files instead of mixing old and new.
 - Indentation: **4 spaces**.
 - Prefer `const` / `let` over `var`.
 - Keep functions focused and named clearly — no abbreviations in function names.
@@ -57,7 +61,7 @@ python -m http.server 8080
 
 ## Updating Ramadan Dates
 
-Ramadan dates are stored in one place: **`utils.js`** at the top of the file in the `RAMADAN_DATES` object.
+Ramadan dates are stored in one place: **`theme.js`** at the top of the file in the `RAMADAN_DATES` object.
 
 ```js
 const RAMADAN_DATES = {
@@ -77,8 +81,7 @@ A new entry should be added before the current year ends so the app is ready whe
 
 1. Add a new option to the `<select id="themeSelect">` in `settings.html`.
 2. Add a CSS class (e.g. `body.my-theme`) in `styles.css`, following the Ramadan and Kids patterns.
-3. Handle the new theme class in `applyTheme()` in `app.js`.
-4. Handle it in the theme-application IIFE at the top of `guide.js`.
+3. Map the setting value to the CSS class in `resolveThemeClass()` in `theme.js`. Every page picks it up from there.
 
 ---
 

@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- Let the page draw edge-to-edge behind the iOS status bar instead of
+     iOS adding its own tinted/gradient bar when launched from the home screen. -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<title>Prayer Guide - Nimazi</title>
+<title>Guide - Nimazi</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css" rel="stylesheet">
+<link href="css/styles.css?v=4" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
@@ -19,37 +24,214 @@
 </head>
 
 <body class="guidePage">
-<script>
-(function(){try{var s=JSON.parse(localStorage.getItem('athanClockSettings')||'{}'),t=s.theme||'auto';if(t==='ramadan'){document.body.classList.add('ramadan-mode');}else if(t==='kids'){document.body.classList.add('kids-mode');}else if(t==='auto'){var n=new Date(),y=n.getFullYear(),rd={2025:[new Date(2025,2,1),new Date(2025,2,30)],2026:[new Date(2026,1,17),new Date(2026,2,18)],2027:[new Date(2027,1,6),new Date(2027,2,7)]};if(rd[y]&&n>=rd[y][0]&&n<=rd[y][1])document.body.classList.add('ramadan-mode');}}catch(e){}})();
-</script>
+<script src="js/theme.js?v=4"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
 <div class="container">
     <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
 
-    <div class="guide-page-header">
-        <div class="guide-page-title-area">
-            <h1 class="guide-page-title">Prayer Guide</h1>
+    <div id="guideHub">
+        <div class="guide-page-header">
+            <div class="guide-page-title-area">
+                <h1 class="guide-page-title">Guide</h1>
+            </div>
         </div>
+
+        <h2 class="guide-group-title">Prayer Basics</h2>
+        <nav class="guide-sections" aria-label="Prayer Basics">
+            <a class="guide-section guide-link" href="#wudu">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="guide-section-icon">💧</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Wudu</span>
+                            <span class="guide-section-subtitle">Ritual Purification</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+            <a class="guide-section guide-link" href="#prayer">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="guide-section-icon">🕌</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">How to Pray</span>
+                            <span class="guide-section-subtitle">Daily Salah</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+            <a class="guide-section guide-link" href="#recitations">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="guide-section-icon">📖</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Essential Recitations</span>
+                            <span class="guide-section-subtitle">What to say in Salah</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+            <a class="guide-section guide-link" href="#after-prayer">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="guide-section-icon">📿</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">After Prayer</span>
+                            <span class="guide-section-subtitle">Dhikr &amp; remembrance</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+        </nav>
+
+        <h2 class="guide-group-title">Special Prayers</h2>
+        <nav class="guide-sections" aria-label="Special Prayers">
+            <a class="guide-section guide-link" href="#jumuah">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="guide-section-icon">🕌</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Jumu'ah</span>
+                            <span class="guide-section-subtitle">Friday Congregational Prayer</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+            <a class="guide-section guide-link" href="#tarawih">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="guide-section-icon">🌙</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Tarawih</span>
+                            <span class="guide-section-subtitle">Ramadan Night Prayer</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+            <a class="guide-section guide-link" href="#eid">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="guide-section-icon">🎉</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Eid Prayer</span>
+                            <span class="guide-section-subtitle">Eid al-Fitr &amp; Eid al-Adha</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+        </nav>
+
+        <h2 class="guide-group-title">Situations</h2>
+        <nav class="guide-sections" aria-label="Situations">
+            <a class="guide-section guide-link" href="#travel">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="guide-section-icon">🧳</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Travel, Illness &amp; Missed Prayers</span>
+                            <span class="guide-section-subtitle">Allah makes it easy</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+            <a class="guide-section guide-link" href="#sahw">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="guide-section-icon">🤲</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Made a Mistake?</span>
+                            <span class="guide-section-subtitle">Sujood as-Sahw</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+            <a class="guide-section guide-link" href="#forbidden-times">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="guide-section-icon">⏳</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">When Not to Pray</span>
+                            <span class="guide-section-subtitle">Disliked prayer times</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+        </nav>
+
+        <h2 class="guide-group-title">Tools</h2>
+        <nav class="guide-sections" aria-label="Tools">
+            <a class="guide-section guide-link" href="qibla.html">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="material-icons guide-section-icon guide-tool-icon">explore</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Qibla</span>
+                            <span class="guide-section-subtitle">Find the direction of the Kaaba</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+            <a class="guide-section guide-link" href="https://zakat.nimazi.com/" target="_blank" rel="noopener noreferrer">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="material-icons guide-section-icon guide-tool-icon">volunteer_activism</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Zakat</span>
+                            <span class="guide-section-subtitle">Calculate what you owe</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">open_in_new</span>
+                </span>
+            </a>
+            <a class="guide-section guide-link" href="https://mirath.nimazi.com/" target="_blank" rel="noopener noreferrer">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="material-icons guide-section-icon guide-tool-icon">account_tree</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Mirath</span>
+                            <span class="guide-section-subtitle">Split an inheritance by Islamic law</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">open_in_new</span>
+                </span>
+            </a>
+        </nav>
+
+        <p class="guide-footnote">
+            <span class="material-icons">school</span>
+            Practices differ slightly between schools of thought (madhhabs). This guide follows widely accepted practice. When in doubt, ask a knowledgeable scholar or your local imam.
+        </p>
     </div>
 
-    <div class="guide-sections">
-
-        <!-- ── Wudu ── -->
-        <div class="guide-section" id="section-wudu">
-            <button class="guide-section-header" onclick="toggleSection('section-wudu')" aria-expanded="false" aria-controls="body-wudu">
+    <article class="guide-topic" id="topic-wudu" data-title="Wudu" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            Guide
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
                     <span class="guide-section-icon">💧</span>
                     <div class="guide-section-title-group">
-                        <span class="guide-section-title">Wudu</span>
+                        <h1 class="guide-section-title">Wudu</h1>
                         <span class="guide-section-subtitle">Ritual Purification</span>
                     </div>
                 </div>
-                <span class="material-icons guide-chevron">expand_more</span>
-            </button>
-            <div class="guide-section-body" id="body-wudu">
-                <div class="guide-section-body-inner">
+            </div>
+            <div class="guide-section-body-inner">
                     <p class="guide-intro">Wudu (ablution) is required before every Salah. It purifies the body and prepares the heart for prayer. Use clean water and perform each step in order.</p>
 
                     <div class="guide-steps">
@@ -122,24 +304,26 @@
                         <span class="material-icons guide-note-icon">info</span>
                         <p>Wudu is broken by using the bathroom, passing wind, deep sleep, or losing consciousness. A full Ghusl (ritual bath) is required after intimacy, menstruation, or post-natal bleeding.</p>
                     </div>
-                </div>
             </div>
         </div>
+    </article>
 
-        <!-- ── How to Pray ── -->
-        <div class="guide-section" id="section-prayer">
-            <button class="guide-section-header" onclick="toggleSection('section-prayer')" aria-expanded="false" aria-controls="body-prayer">
+    <article class="guide-topic" id="topic-prayer" data-title="How to Pray" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            Guide
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
                     <span class="guide-section-icon">🕌</span>
                     <div class="guide-section-title-group">
-                        <span class="guide-section-title">How to Pray</span>
+                        <h1 class="guide-section-title">How to Pray</h1>
                         <span class="guide-section-subtitle">Daily Salah</span>
                     </div>
                 </div>
-                <span class="material-icons guide-chevron">expand_more</span>
-            </button>
-            <div class="guide-section-body" id="body-prayer">
-                <div class="guide-section-body-inner">
+            </div>
+            <div class="guide-section-body-inner">
                     <p class="guide-intro">Salah is performed five times daily. Each prayer is made up of units called <strong>Rakats</strong>. Ensure you have performed Wudu and are facing the Qibla (direction of Mecca) before you begin.</p>
 
                     <h3 class="guide-sub-heading">Daily Prayer Rakats</h3>
@@ -252,24 +436,396 @@
                         <span class="material-icons guide-note-icon">info</span>
                         <p>Fajr and Asr are prayed silently throughout. In congregation, Maghrib and Isha's first two Rakats are recited aloud by the Imam; the remaining Rakats are silent.</p>
                     </div>
-                </div>
             </div>
         </div>
+    </article>
 
-        <!-- ── Tarawih ── -->
-        <div class="guide-section" id="section-tarawih">
-            <button class="guide-section-header" onclick="toggleSection('section-tarawih')" aria-expanded="false" aria-controls="body-tarawih">
+    <article class="guide-topic" id="topic-recitations" data-title="Essential Recitations" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            Guide
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
+                <div class="guide-section-title-row">
+                    <span class="guide-section-icon">📖</span>
+                    <div class="guide-section-title-group">
+                        <h1 class="guide-section-title">Essential Recitations</h1>
+                        <span class="guide-section-subtitle">What to say in Salah</span>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-section-body-inner">
+                    <p class="guide-intro">These are the core recitations used in every prayer. Each one shows the Arabic, how to pronounce it, and what it means. Take them one at a time. Even learning Al-Fatiha first lets you pray.</p>
+                    <div class="guide-recitation">
+                        <div class="guide-recitation-head">
+                            <strong>Surah Al-Fatiha</strong>
+                            <span>Every Rakat, while standing</span>
+                        </div>
+                        <p class="guide-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝١ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝٢ الرَّحْمَٰنِ الرَّحِيمِ ۝٣ مَالِكِ يَوْمِ الدِّينِ ۝٤ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝٥ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝٦ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ۝٧</p>
+                        <p class="guide-translit">Bismillahir-Rahmanir-Raheem. Al-hamdu lillahi Rabbil-'alameen. Ar-Rahmanir-Raheem. Maliki yawmid-deen. Iyyaka na'budu wa iyyaka nasta'een. Ihdinas-siratal-mustaqeem. Siratal-ladheena an'amta 'alayhim, ghayril-maghdoobi 'alayhim wa lad-dalleen.</p>
+                        <p class="guide-meaning">In the name of Allah, the Most Gracious, the Most Merciful. All praise is for Allah, Lord of all the worlds, the Most Gracious, the Most Merciful, Master of the Day of Judgement. You alone we worship, and You alone we ask for help. Guide us to the straight path: the path of those You have blessed, not of those who earned Your anger, nor of those who went astray.</p>
+                    </div>
+                    <div class="guide-recitation">
+                        <div class="guide-recitation-head">
+                            <strong>Surah Al-Ikhlas</strong>
+                            <span>A short surah after Al-Fatiha</span>
+                        </div>
+                        <p class="guide-arabic" lang="ar" dir="rtl">قُلْ هُوَ اللَّهُ أَحَدٌ ۝١ اللَّهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝٣ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ۝٤</p>
+                        <p class="guide-translit">Qul huwallahu ahad. Allahus-samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad.</p>
+                        <p class="guide-meaning">Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born, and there is none comparable to Him.</p>
+                    </div>
+                    <div class="guide-recitation">
+                        <div class="guide-recitation-head">
+                            <strong>Tashahhud</strong>
+                            <span>While sitting, after every 2 Rakats</span>
+                        </div>
+                        <p class="guide-arabic" lang="ar" dir="rtl">التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</p>
+                        <p class="guide-translit">At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alayna wa 'ala 'ibadillahis-saliheen. Ash-hadu an la ilaha illallah, wa ash-hadu anna Muhammadan 'abduhu wa rasooluh.</p>
+                        <p class="guide-meaning">All greetings, prayers, and good things are for Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and Messenger.</p>
+                    </div>
+                    <div class="guide-recitation">
+                        <div class="guide-recitation-head">
+                            <strong>Durood Ibrahim</strong>
+                            <span>Final sitting, after Tashahhud</span>
+                        </div>
+                        <p class="guide-arabic" lang="ar" dir="rtl">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ<br>اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ</p>
+                        <p class="guide-translit">Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallayta 'ala Ibraheema wa 'ala ali Ibraheem, innaka Hameedun Majeed. Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibraheema wa 'ala ali Ibraheem, innaka Hameedun Majeed.</p>
+                        <p class="guide-meaning">O Allah, send Your grace upon Muhammad and the family of Muhammad, as You sent it upon Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious.</p>
+                    </div>
+                    <div class="guide-recitation">
+                        <div class="guide-recitation-head">
+                            <strong>Tasleem</strong>
+                            <span>To end the prayer</span>
+                        </div>
+                        <p class="guide-arabic" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</p>
+                        <p class="guide-translit">As-salamu 'alaykum wa rahmatullah.</p>
+                        <p class="guide-meaning">Peace and the mercy of Allah be upon you. Say it turning your head to the right, then again turning to the left.</p>
+                    </div>
+
+            </div>
+        </div>
+    </article>
+
+    <article class="guide-topic" id="topic-after-prayer" data-title="After Prayer" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            Guide
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
+                <div class="guide-section-title-row">
+                    <span class="guide-section-icon">📿</span>
+                    <div class="guide-section-title-group">
+                        <h1 class="guide-section-title">After Prayer</h1>
+                        <span class="guide-section-subtitle">Dhikr &amp; remembrance</span>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-section-body-inner">
+                    <p class="guide-intro">The Prophet ﷺ would stay seated after the Fard prayer to remember Allah. These short phrases take only a few minutes and are a beautiful habit to build.</p>
+                    <div class="guide-recitation">
+                        <div class="guide-recitation-head">
+                            <strong>Seeking forgiveness</strong>
+                            <span>Right after Tasleem</span>
+                        </div>
+                        <p class="guide-arabic" lang="ar" dir="rtl">أَسْتَغْفِرُ اللَّهَ (×3)<br>اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</p>
+                        <p class="guide-translit">Astaghfirullah (3 times). Allahumma antas-salam wa minkas-salam, tabarakta ya dhal-jalali wal-ikram.</p>
+                        <p class="guide-meaning">I seek the forgiveness of Allah. O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of majesty and honour.</p>
+                    </div>
+                    <h3 class="guide-sub-heading">Tasbih (count on your fingers)</h3>
+                    <div class="guide-steps">
+                        <div class="guide-step">
+                            <span class="guide-step-num">1</span>
+                            <div class="guide-step-content">
+                                <strong>SubhanAllah × 33</strong>
+                                <p><em>"Glory be to Allah."</em></p>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <span class="guide-step-num">2</span>
+                            <div class="guide-step-content">
+                                <strong>Alhamdulillah × 33</strong>
+                                <p><em>"All praise is for Allah."</em></p>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <span class="guide-step-num">3</span>
+                            <div class="guide-step-content">
+                                <strong>Allahu Akbar × 33</strong>
+                                <p><em>"Allah is the Greatest."</em></p>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <span class="guide-step-num">4</span>
+                            <div class="guide-step-content">
+                                <strong>Complete 100</strong>
+                                <p><em>"La ilaha illallahu wahdahu la shareeka lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadeer."</em> There is no god but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-note">
+                        <span class="material-icons guide-note-icon">menu_book</span>
+                        <p>Reciting <strong>Ayatul Kursi</strong> (Surah Al-Baqarah, verse 255) after each Fard prayer is also strongly recommended. This is a good time for your own personal du'a, in any language.</p>
+                    </div>
+
+            </div>
+        </div>
+    </article>
+
+    <article class="guide-topic" id="topic-jumuah" data-title="Jumu'ah" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            Guide
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
+                <div class="guide-section-title-row">
+                    <span class="guide-section-icon">🕌</span>
+                    <div class="guide-section-title-group">
+                        <h1 class="guide-section-title">Jumu'ah</h1>
+                        <span class="guide-section-subtitle">Friday Congregational Prayer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-section-body-inner">
+                    <p class="guide-intro">Jumu'ah is the weekly congregational prayer held every Friday at the time of Dhuhr. It replaces Dhuhr for those who attend, and it is obligatory for adult men who are not travelling or ill. Women are welcome to attend; if they don't, they pray Dhuhr as normal.</p>
+                    <h3 class="guide-sub-heading">Sunnah of Friday</h3>
+                    <div class="guide-points">
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">shower</span>
+                            <p>Take a Ghusl (full bath), wear clean clothes, and use perfume (men)</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">directions_walk</span>
+                            <p>Go to the masjid early. The earlier you arrive, the greater the reward</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">menu_book</span>
+                            <p>Read <strong>Surah Al-Kahf</strong> at any time on Friday</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">favorite</span>
+                            <p>Send abundant blessings (salawat) on the Prophet ﷺ throughout the day</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">volunteer_activism</span>
+                            <p>Make plenty of du'a, especially in the last hour before Maghrib</p>
+                        </div>
+                    </div>
+                    <h3 class="guide-sub-heading">At the Masjid</h3>
+                    <div class="guide-steps">
+                        <div class="guide-step">
+                            <span class="guide-step-num">1</span>
+                            <div class="guide-step-content">
+                                <strong>Greet the Masjid</strong>
+                                <p>On arriving, pray 2 Rakats of <em>Tahiyyat al-Masjid</em>, then sit and wait. Many also pray 4 Rakats Sunnah before the Khutbah.</p>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <span class="guide-step-num">2</span>
+                            <div class="guide-step-content">
+                                <strong>Listen to the Khutbah</strong>
+                                <p>The Imam gives two short sermons with a brief sitting between them. Listen in silence and don't talk or use your phone, even to tell others to be quiet.</p>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <span class="guide-step-num">3</span>
+                            <div class="guide-step-content">
+                                <strong>Pray 2 Rakats Fard</strong>
+                                <p>The Imam leads 2 Rakats with recitation aloud. These replace the 4 Rakats of Dhuhr.</p>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <span class="guide-step-num">4</span>
+                            <div class="guide-step-content">
+                                <strong>Sunnah After</strong>
+                                <p>Pray 2 or 4 Rakats of Sunnah afterwards, at the masjid or at home.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-note">
+                        <span class="material-icons guide-note-icon">info</span>
+                        <p>If you miss Jumu'ah, or arrive after the Imam has finished the second Rakat, pray the regular 4 Rakats of Dhuhr instead.</p>
+                    </div>
+
+            </div>
+        </div>
+    </article>
+
+    <article class="guide-topic" id="topic-travel" data-title="Travel, Illness & Missed Prayers" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            Guide
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
+                <div class="guide-section-title-row">
+                    <span class="guide-section-icon">🧳</span>
+                    <div class="guide-section-title-group">
+                        <h1 class="guide-section-title">Travel, Illness &amp; Missed Prayers</h1>
+                        <span class="guide-section-subtitle">Allah makes it easy</span>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-section-body-inner">
+                    <p class="guide-intro">Islam makes prayer easier when life gets difficult. Prayer is never dropped, but it can be shortened, combined, or adjusted to your situation.</p>
+                    <h3 class="guide-sub-heading">When Travelling</h3>
+                    <div class="guide-points">
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">flight</span>
+                            <p><strong>Shortening (Qasr):</strong> On a journey of roughly 80 km (50 miles) or more, pray the 4-Rakat Fard prayers (Dhuhr, Asr, Isha) as 2 Rakats. Fajr and Maghrib stay the same.</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">merge_type</span>
+                            <p><strong>Combining (Jam'):</strong> Most scholars allow a traveller to pray Dhuhr and Asr together, and Maghrib and Isha together, at the time of either one. The Hanafi school limits combining to Hajj.</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">schedule</span>
+                            <p><strong>How long:</strong> These concessions apply while you are on the road and for a short stay. Once you settle somewhere for a longer stay (commonly 4 days or more, though schools differ), pray in full.</p>
+                        </div>
+                    </div>
+                    <h3 class="guide-sub-heading">When Ill or Unable</h3>
+                    <div class="guide-points">
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">chair</span>
+                            <p>If you can't stand, pray sitting. If you can't sit, pray lying on your side or back, making the movements with your head or eyes.</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">landscape</span>
+                            <p><strong>Tayammum:</strong> If there's no water, or water would harm you, strike clean earth or dust lightly with your palms, then wipe your face and hands. This replaces Wudu.</p>
+                        </div>
+                    </div>
+                    <h3 class="guide-sub-heading">Missed a Prayer?</h3>
+                    <div class="guide-points">
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">alarm</span>
+                            <p>Pray it as soon as you remember or wake up. The Prophet ﷺ said: <em>"Whoever forgets a prayer or sleeps through it, its expiation is to pray it when he remembers."</em></p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">format_list_numbered</span>
+                            <p>Pray missed prayers in order, before the current one, when you have time. Make it up with the same number of Rakats.</p>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </article>
+
+    <article class="guide-topic" id="topic-sahw" data-title="Made a Mistake?" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            Guide
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
+                <div class="guide-section-title-row">
+                    <span class="guide-section-icon">🤲</span>
+                    <div class="guide-section-title-group">
+                        <h1 class="guide-section-title">Made a Mistake?</h1>
+                        <span class="guide-section-subtitle">Sujood as-Sahw</span>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-section-body-inner">
+                    <p class="guide-intro">Everyone gets distracted in prayer sometimes. Sujood as-Sahw (the prostration of forgetfulness) is two extra prostrations that make up for small mistakes, so you don't have to start over.</p>
+                    <h3 class="guide-sub-heading">When to Do It</h3>
+                    <div class="guide-points">
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">remove_circle_outline</span>
+                            <p>You <strong>missed</strong> a required part, such as forgetting to sit for the first Tashahhud</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">add_circle_outline</span>
+                            <p>You <strong>added</strong> something by mistake, such as an extra Rakat or an extra Sujood</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">help_outline</span>
+                            <p>You're <strong>unsure</strong> how many Rakats you've prayed. Go with the lower number and continue from there</p>
+                        </div>
+                    </div>
+                    <h3 class="guide-sub-heading">How</h3>
+                    <div class="guide-steps">
+                        <div class="guide-step">
+                            <span class="guide-step-num">1</span>
+                            <div class="guide-step-content">
+                                <strong>Before Ending the Prayer</strong>
+                                <p>In the final sitting, after the Tashahhud, say <em>"Allahu Akbar"</em> and make one Sujood, sit briefly, then a second Sujood, just like in regular prayer.</p>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <span class="guide-step-num">2</span>
+                            <div class="guide-step-content">
+                                <strong>Finish as Normal</strong>
+                                <p>Sit, complete the remaining recitations, and end with Tasleem.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-note">
+                        <span class="material-icons guide-note-icon">info</span>
+                        <p>Schools differ on whether these prostrations come before or after the Tasleem. The Hanafi practice is to give one Tasleem to the right, make the two Sujoods, then repeat the Tashahhud, Durood, and Tasleem. Both are valid. Follow what you were taught.</p>
+                    </div>
+
+            </div>
+        </div>
+    </article>
+
+    <article class="guide-topic" id="topic-forbidden-times" data-title="When Not to Pray" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            Guide
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
+                <div class="guide-section-title-row">
+                    <span class="guide-section-icon">⏳</span>
+                    <div class="guide-section-title-group">
+                        <h1 class="guide-section-title">When Not to Pray</h1>
+                        <span class="guide-section-subtitle">Disliked prayer times</span>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-section-body-inner">
+                    <p class="guide-intro">There are three short windows when voluntary (nafl) prayer should be avoided. The prayer times on the home screen help you spot them.</p>
+                    <div class="guide-points">
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">wb_twilight</span>
+                            <p><strong>Sunrise:</strong> from the moment the sun begins to rise until it is fully up, about 15–20 minutes after sunrise</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">light_mode</span>
+                            <p><strong>Midday:</strong> the few minutes when the sun is at its highest, just before Dhuhr begins</p>
+                        </div>
+                        <div class="guide-point">
+                            <span class="material-icons guide-point-icon">nights_stay</span>
+                            <p><strong>Sunset:</strong> from when the sun turns yellow and begins to set until it has fully set</p>
+                        </div>
+                    </div>
+                    <div class="guide-note">
+                        <span class="material-icons guide-note-icon">info</span>
+                        <p>Most scholars also discourage voluntary prayers after praying Fajr until sunrise, and after praying Asr until sunset. Making up a missed Fard prayer is allowed at these times according to most scholars.</p>
+                    </div>
+
+            </div>
+        </div>
+    </article>
+
+    <article class="guide-topic" id="topic-tarawih" data-title="Tarawih" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            Guide
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
                     <span class="guide-section-icon">🌙</span>
                     <div class="guide-section-title-group">
-                        <span class="guide-section-title">Tarawih</span>
+                        <h1 class="guide-section-title">Tarawih</h1>
                         <span class="guide-section-subtitle">Ramadan Night Prayer</span>
                     </div>
                 </div>
-                <span class="material-icons guide-chevron">expand_more</span>
-            </button>
-            <div class="guide-section-body" id="body-tarawih">
-                <div class="guide-section-body-inner">
+            </div>
+            <div class="guide-section-body-inner">
                     <p class="guide-intro">Tarawih (تراويح) is a special Sunnah prayer performed every night during Ramadan, after Isha. Its name means "rest" — a short break is taken after every four Rakats.</p>
 
                     <h3 class="guide-sub-heading">Overview</h3>
@@ -335,24 +891,26 @@
                         <span class="material-icons guide-note-icon">star</span>
                         <p>The last 10 nights of Ramadan are especially blessed. Pray extra earnestly on the odd nights (21st, 23rd, 25th, 27th, 29th) in search of <em>Laylatul Qadr</em> — the Night of Power, better than a thousand months.</p>
                     </div>
-                </div>
             </div>
         </div>
+    </article>
 
-        <!-- ── Eid Prayer ── -->
-        <div class="guide-section" id="section-eid">
-            <button class="guide-section-header" onclick="toggleSection('section-eid')" aria-expanded="false" aria-controls="body-eid">
+    <article class="guide-topic" id="topic-eid" data-title="Eid Prayer" hidden>
+        <a class="guide-back" href="guide.html">
+            <span class="material-icons">arrow_back</span>
+            Guide
+        </a>
+        <div class="guide-section guide-topic-card">
+            <div class="guide-section-header guide-topic-header">
                 <div class="guide-section-title-row">
                     <span class="guide-section-icon">🎉</span>
                     <div class="guide-section-title-group">
-                        <span class="guide-section-title">Eid Prayer</span>
+                        <h1 class="guide-section-title">Eid Prayer</h1>
                         <span class="guide-section-subtitle">Eid al-Fitr &amp; Eid al-Adha</span>
                     </div>
                 </div>
-                <span class="material-icons guide-chevron">expand_more</span>
-            </button>
-            <div class="guide-section-body" id="body-eid">
-                <div class="guide-section-body-inner">
+            </div>
+            <div class="guide-section-body-inner">
 
                     <div class="guide-eid-types">
                         <div class="guide-eid-type">
@@ -431,11 +989,10 @@
                         <span class="material-icons guide-note-icon">favorite</span>
                         <p>Greet fellow Muslims with <em>"Eid Mubarak"</em> (Blessed Eid) or <em>"Taqabbal Allahu Minna wa Minkum"</em> (May Allah accept from us and from you). Visit family, give to charity, and spread joy.</p>
                     </div>
-                </div>
             </div>
         </div>
+    </article>
 
-    </div><!-- /.guide-sections -->
 
 </div><!-- /.container -->
 
@@ -447,9 +1004,13 @@
         <span class="material-icons">accessibility_new</span>
         <span class="side-nav-tooltip">Prayer</span>
     </a>
-    <a href="guide.html" class="side-nav-item active" aria-label="Prayer Guide">
+    <a href="guide.html" class="side-nav-item active" aria-label="Guide">
         <span class="material-icons">clean_hands</span>
         <span class="side-nav-tooltip">Guide</span>
+    </a>
+    <a href="qibla.html" class="side-nav-item" aria-label="Qibla Compass">
+        <span class="material-icons">explore</span>
+        <span class="side-nav-tooltip">Qibla</span>
     </a>
     <a href="settings.html" class="side-nav-item" aria-label="Settings">
         <span class="material-icons">settings</span>
@@ -471,9 +1032,13 @@
         <span class="material-icons">accessibility_new</span>
         <span class="bottom-nav-label">Prayer</span>
     </a>
-    <a href="guide.html" class="bottom-nav-item active" aria-label="Prayer Guide">
+    <a href="guide.html" class="bottom-nav-item active" aria-label="Guide">
         <span class="material-icons">clean_hands</span>
         <span class="bottom-nav-label">Guide</span>
+    </a>
+    <a href="qibla.html" class="bottom-nav-item" aria-label="Qibla Compass">
+        <span class="material-icons">explore</span>
+        <span class="bottom-nav-label">Qibla</span>
     </a>
     <a href="settings.html" class="bottom-nav-item" aria-label="Settings">
         <span class="material-icons">settings</span>
@@ -485,7 +1050,7 @@
     </a>
 </div>
 
-<script src="js/utils.js"></script>
-<script src="js/guide.js"></script>
+<script src="js/utils.js?v=4"></script>
+<script src="js/guide.js?v=4"></script>
 </body>
 </html>
