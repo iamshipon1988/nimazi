@@ -6667,95 +6667,134 @@ body .guide-table-note em { font-style: italic; color: inherit; font-weight: 400
 body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .guide-table-note { color: rgba(255, 255, 255, 0.8); }
 body.simple-mode .guide-table-note { font-size: 15px; color: var(--s-text); }
 
+
+
 /* ============================================================
-   ATHAN MODE — home screen on/off control
+   PRAYER BELLS — per-prayer Athan / alert on-off
    ============================================================ */
-body .athan-mode {
-    display: flex;
+body .prayer-card { position: relative; }
+
+body .prayer-bell {
+    flex-shrink: 0;
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-    width: 100%;
-    margin: 0 0 14px;
-    padding: 12px 14px;
-    text-align: left;
-    font-family: 'Source Sans 3', sans-serif;
-    color: var(--ui-text);
-    background: var(--ui-surface);
-    border: 1.5px solid var(--ui-border);
-    border-radius: 16px;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ui-muted);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    -webkit-backdrop-filter: var(--ui-blur);
-    backdrop-filter: var(--ui-blur);
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.15s ease, transform 0.1s ease;
 }
-body .athan-mode:active { transform: scale(0.99); }
+body .prayer-bell .material-icons { font-size: 22px !important; }
+body .prayer-bell.is-on { color: var(--ui-accent); }
+body .prayer-bell:active { transform: scale(0.9); }
+body .prayer-bell:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
 
-body .athan-mode-icon { font-size: 26px !important; color: var(--ui-muted); flex-shrink: 0; }
-body .athan-mode-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
-body .athan-mode-text strong { font-size: 16px; font-weight: 700; color: var(--ui-text); }
-body .athan-mode-text span   { font-size: 13px; line-height: 1.35; color: var(--ui-muted); }
-
-/* Switch */
-body .athan-mode-switch {
-    position: relative;
-    flex-shrink: 0;
-    width: 46px;
-    height: 28px;
-    border-radius: 999px;
-    background: rgba(127, 127, 127, 0.35);
-    transition: background-color 0.2s ease;
-}
-body .athan-mode-switch::after {
-    content: '';
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s ease;
-}
-
-body .athan-mode.is-on { border-color: var(--ui-accent); }
-body .athan-mode.is-on .athan-mode-icon { color: var(--ui-accent); }
-body .athan-mode.is-on .athan-mode-switch { background: var(--ui-accent); }
-body .athan-mode.is-on .athan-mode-switch::after { transform: translateX(18px); }
-body .athan-mode.needs-tap { border-style: dashed; border-color: var(--ui-accent); }
-body .athan-mode.needs-tap .athan-mode-icon { color: var(--ui-accent); }
-
-/* Green theme: beat the mobile "everything transparent" rule (see button fixes) */
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.athan-mode) {
-    background: rgba(10, 30, 18, 0.45) !important;
-    border-color: rgba(255, 255, 255, 0.22);
-}
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.athan-mode-switch) { background: rgba(255, 255, 255, 0.28) !important; }
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.athan-mode-switch)::after { background: #ffffff !important; }
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .athan-mode-text span { color: rgba(255, 255, 255, 0.78); }
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.athan-mode.is-on, .athan-mode.needs-tap) { border-color: #f4d571; }
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .athan-mode.is-on .athan-mode-icon,
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .athan-mode.needs-tap .athan-mode-icon { color: #f4d571; }
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .athan-mode.is-on :is(.athan-mode-switch) { background: #f4d571 !important; }
-
-/* Kids on phones: see-through cards with white text */
-@media (max-width: 768px) {
-    body.kids-mode .athan-mode { background: rgba(0, 0, 0, 0.3); border-color: rgba(255, 255, 255, 0.5); }
-    body.kids-mode .athan-mode-text strong,
-    body.kids-mode .athan-mode-text span,
-    body.kids-mode .athan-mode-icon { color: #ffffff; }
-    body.kids-mode .athan-mode.is-on .athan-mode-switch { background: #ffffff; }
-    body.kids-mode .athan-mode.is-on .athan-mode-switch::after { background: #009B9E; }
-}
-
-body.simple-mode .athan-mode-text strong { font-size: 18px; }
-body.simple-mode .athan-mode-text span   { font-size: 15px; }
-
-/* Desktop: the control sits inside the wider layout */
+/* Desktop grid cards: bell in the top-right corner */
 @media (min-width: 769px) {
-    body .athan-mode { max-width: 520px; margin: 0 auto 16px; }
+    body .prayer-bell { position: absolute; top: 8px; right: 8px; margin: 0; }
 }
+
+/* Green theme (the phone layout forces white text on everything) */
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-bell { color: rgba(255, 255, 255, 0.55); }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-bell.is-on { color: #f4d571; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-bell .material-icons { color: inherit; }
+
+/* Kids on phones: white on the see-through list */
 @media (max-width: 768px) {
-    body.kids-mode .athan-mode.is-on .athan-mode-icon { color: #ffffff; }
+    body.kids-mode .prayer-bell,
+    body.kids-mode .prayer-bell .material-icons { color: rgba(255, 255, 255, 0.6); }
+    body.kids-mode .prayer-bell.is-on,
+    body.kids-mode .prayer-bell.is-on .material-icons { color: #ffffff; }
 }
+
+body.simple-mode .prayer-bell { width: 46px; height: 46px; color: #7a8c81; }
+body.simple-mode .prayer-bell .material-icons { font-size: 26px !important; }
+body.simple-mode .prayer-bell.is-on { color: var(--s-accent); }
+
+/* Bell glyph inside Settings help text */
+body .inline-icon { font-size: 16px !important; vertical-align: -3px; color: var(--ui-accent); }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .inline-icon { color: #f4d571; }
+
+/* ---------- "Get alerts when closed" hint (slim, dismissible) ---------- */
+body .alerts-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 8px 6px 8px 12px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--ui-text);
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+}
+body .alerts-hint[hidden] { display: none; }
+body .alerts-hint-icon { font-size: 20px !important; color: var(--ui-accent); flex-shrink: 0; }
+body .alerts-hint-text { flex: 1; }
+body .alerts-hint-action {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    font: 700 14px 'Source Sans 3', sans-serif;
+    color: var(--ui-accent-ink);
+    background: var(--ui-accent);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+body .alerts-hint-dismiss {
+    flex-shrink: 0;
+    display: inline-flex;
+    padding: 4px;
+    border: none;
+    background: none;
+    color: var(--ui-muted);
+    cursor: pointer;
+}
+body .alerts-hint-dismiss .material-icons { font-size: 18px !important; }
+
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.alerts-hint) { background: rgba(10, 30, 18, 0.45) !important; border-color: rgba(255, 255, 255, 0.2); }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.alerts-hint-action) { background: #f4d571 !important; color: #1a4d2e !important; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .alerts-hint-icon { color: #f4d571; }
+@media (max-width: 768px) {
+    body.kids-mode .alerts-hint { background: rgba(0, 0, 0, 0.3); border-color: rgba(255, 255, 255, 0.4); }
+    body.kids-mode .alerts-hint-text,
+    body.kids-mode .alerts-hint-icon,
+    body.kids-mode .alerts-hint-dismiss .material-icons { color: #ffffff; }
+    body.kids-mode .alerts-hint-action { background: #ffffff; color: #00777A; }
+}
+body.simple-mode .alerts-hint { font-size: 16px; }
+@media (min-width: 769px) {
+    body .alerts-hint { max-width: 560px; margin: 0 auto 14px; }
+}
+
+/* ---------- Toast ---------- */
+body .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(64px + 24px + max(12px, env(safe-area-inset-bottom, 0px)));
+    transform: translate(-50%, 12px);
+    max-width: min(92vw, 420px);
+    padding: 10px 16px;
+    font: 600 14px/1.4 'Source Sans 3', sans-serif;
+    text-align: center;
+    color: #ffffff;
+    background: rgba(20, 30, 24, 0.92);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 400;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+body .toast.show { opacity: 1; transform: translate(-50%, 0); }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.toast) { background: rgba(20, 30, 24, 0.92) !important; }
+body.simple-mode .toast { font-size: 16px; }
+@media (min-width: 769px) { body .toast { bottom: 32px; } }

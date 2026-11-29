@@ -15,7 +15,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=13" rel="stylesheet">
+<link href="css/styles.css?v=14" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
@@ -26,7 +26,7 @@
 </head>
 
 <body class="settingsPage">
-<script src="js/theme.js?v=13"></script>
+<script src="js/theme.js?v=14"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -190,9 +190,19 @@
             </div>
 
             <div class="form-group">
+                <label for="keepScreenOnSelect">Keep Screen On</label>
+                <select id="keepScreenOnSelect">
+                    <option value="0">Off</option>
+                    <option value="1">On while Nimazi is open</option>
+                </select>
+                <div class="settings-help-text">Stops the screen from sleeping, so the Athan plays at every prayer. Useful for a phone or tablet left on a stand.</div>
+            </div>
+
+            <div class="form-group">
                 <label for="notificationPermissionButton">Prayer Alerts</label>
                 <button type="button" class="preview-athan-button" id="notificationPermissionButton" onclick="onAlertsButton()">Turn On Prayer Alerts</button>
                 <div class="settings-help-text" id="notificationStatus">Get a notification at each prayer time.</div>
+                <div class="settings-help-text">Choose which prayers with the <span class="material-icons inline-icon" aria-hidden="true">notifications_active</span> bell next to each prayer on the Prayer screen.</div>
             </div>
 
         </div>
@@ -265,8 +275,8 @@
     <source src="athan/default.mp3" type="audio/mpeg">
 </audio>
 
-<script src="js/utils.js?v=13"></script>
-<script src="js/push.js?v=13"></script>
-<script src="js/settings.js?v=13"></script>
+<script src="js/utils.js?v=14"></script>
+<script src="js/push.js?v=14"></script>
+<script src="js/settings.js?v=14"></script>
 </body>
 </html>

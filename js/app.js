@@ -1,6 +1,9 @@
 // Settings (defaults + storage live in theme.js)
 let settings = loadSettingsFromStorage();
 
+// The five prayers that get a bell (Athan + alert on/off)
+const BELL_PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+
 
 // Set to true to test Ramadan mode year-round
 const RAMADAN_TEST_MODE = false;
@@ -631,6 +634,7 @@ function displayPrayerTimes() {
                 ${rakatsText ? `<div class="prayer-rakats">${rakatsText}</div>` : ''}
             </div>
             <div class="prayer-time">${formatTime(timeString)}</div>
+            ${BELL_PRAYERS.includes(prayer.key) ? bellMarkup(prayer.key) : ''}
         `;
 
         // Add click handler for main prayers only
@@ -1141,18 +1145,19 @@ document.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 document.addEventListener('pointerdown', () => {
-    unlockAthanAudio().then(renderAthanMode);
+    unlockAthanAudio();
+    requestWakeLock();   // some browsers only grant it after a tap
 }, { passive: true });
 
 document.addEventListener('keydown', () => {
-    unlockAthanAudio().then(renderAthanMode);
+    unlockAthanAudio();
 }, { passive: true });
 
 document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
         checkPrayerTime();
         // The browser drops the wake lock when the page is hidden; take it back.
-        if (settings.athanMode) requestWakeLock().then(renderAthanMode);
+        requestWakeLock();
     }
 });
 
@@ -1201,6 +1206,7 @@ function checkPrayerTime() {
 
     for (const prayer of mainPrayers) {
         if (!prayerTimesData[prayer]) continue;
+        if (!athanEnabled(settings, prayer)) continue;   // bell turned off for this prayer
 
         const prayerTimeString = prayerTimesData[prayer].split(' ')[0];
 
@@ -1285,7 +1291,6 @@ function setPrayerModalButton(mode) {
             audio.play().then(() => {
                 athanAudioUnlocked = true;
                 setPrayerModalButton('stop');
-                renderAthanMode();
             }).catch(err => console.warn('Athan playback failed:', err));
         };
     } else {
@@ -1586,67 +1591,134 @@ function dismissInstallNudge() {
 showInstallNudge();
 
 
-// ==================== ATHAN MODE ====================
+// ==================== KEEP SCREEN ON ====================
 //
-// Browsers only play sound after the user has tapped the page, and they
-// pause pages that aren't on screen. "Athan mode" makes both explicit:
-// one tap unlocks the audio, and the screen is kept awake (Wake Lock API)
-// so the Athan plays at every prayer while Nimazi stays open.
+// Optional (Settings → Keep Screen On): stops the phone from sleeping while
+// Nimazi is open, so the Athan plays at every prayer on a phone or tablet
+// left on a stand. Browsers drop the lock when the page is hidden.
 
 let wakeLock = null;
 
 async function requestWakeLock() {
-    if (!('wakeLock' in navigator) || document.hidden) return false;
-    if (wakeLock) return true;
+    if (!settings.keepScreenOn || !('wakeLock' in navigator) || document.hidden || wakeLock) return;
     try {
         wakeLock = await navigator.wakeLock.request('screen');
-        wakeLock.addEventListener('release', () => { wakeLock = null; renderAthanMode(); });
-        return true;
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
     } catch (e) {
-        console.warn('Wake lock unavailable:', e);
-        return false;
+        console.warn('Wake lock unavailable:', e);   // some browsers need a tap first; retried on tap
     }
 }
 
-function releaseWakeLock() {
-    if (wakeLock) wakeLock.release().catch(() => {});
-    wakeLock = null;
+requestWakeLock();
+
+// ==================== PRAYER BELLS ====================
+//
+// A bell on each prayer turns that prayer's Athan on or off: it plays while
+// Nimazi is open and, when prayer alerts are set up, a notification is sent
+// when Nimazi is closed. Some people don't want to be woken for Fajr.
+
+
+function bellMarkup(prayer) {
+    const on = athanEnabled(settings, prayer);
+    return `<button type="button" class="prayer-bell${on ? ' is-on' : ''}" data-prayer="${prayer}" aria-pressed="${on}"
+                aria-label="${prayer} Athan and alert: ${on ? 'on' : 'off'}">
+                <span class="material-icons">${on ? 'notifications_active' : 'notifications_off'}</span>
+            </button>`;
 }
 
-async function toggleAthanMode() {
-    const fullyOn = settings.athanMode && athanAudioUnlocked;
-    if (fullyOn) {
-        settings.athanMode = false;
-        releaseWakeLock();
+function renderPrayerBells() {
+    document.querySelectorAll('.prayer-bell').forEach(btn => {
+        const prayer = btn.dataset.prayer;
+        const on = athanEnabled(settings, prayer);
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.setAttribute('aria-label', `${prayer} Athan and alert: ${on ? 'on' : 'off'}`);
+        btn.querySelector('.material-icons').textContent = on ? 'notifications_active' : 'notifications_off';
+    });
+}
+
+function alertsUsable() {
+    return typeof pushConfigured === 'function' && pushConfigured() && pushSupported();
+}
+
+async function togglePrayerBell(prayer) {
+    const on = !athanEnabled(settings, prayer);
+    settings.athanPrayers = { ...settings.athanPrayers, [prayer]: on };
+    saveSettingsToStorage({ ...loadSettingsFromStorage(), athanPrayers: settings.athanPrayers });
+    renderPrayerBells();
+
+    const alertsOn = settings.pushAlerts && alertsUsable() && Notification.permission === 'granted';
+    if (alertsOn) {
+        showToast(on ? `${prayer}: Athan and alert on` : `${prayer}: no Athan or alert`);
+        syncPushAlerts(settings, { force: true }).catch(err => {
+            console.warn('Prayer alert sync failed:', err);
+            showToast('Couldn’t update alerts. Check your connection and try again.');
+        });
     } else {
-        settings.athanMode = true;
-        await unlockAthanAudio();
-        await requestWakeLock();
+        showToast(on ? `${prayer}: Athan on while Nimazi is open` : `${prayer}: Athan off`);
     }
-    saveSettingsToStorage({ ...loadSettingsFromStorage(), athanMode: settings.athanMode });
-    renderAthanMode();
 }
 
-function renderAthanMode() {
-    const btn = document.getElementById('athanModeButton');
-    if (!btn) return;
-    const on = settings.athanMode && athanAudioUnlocked;
-    const needsTap = settings.athanMode && !athanAudioUnlocked;
+// Bell taps (delegated; cards are re-rendered often). Don't open the details pop-up.
+document.getElementById('prayerGrid').addEventListener('click', (e) => {
+    const bell = e.target.closest('.prayer-bell');
+    if (!bell) return;
+    e.stopPropagation();
+    togglePrayerBell(bell.dataset.prayer);
+}, true);
 
-    btn.classList.toggle('is-on', on);
-    btn.classList.toggle('needs-tap', needsTap);
-    btn.setAttribute('aria-pressed', String(on));
-    document.getElementById('athanModeIcon').textContent = on ? 'volume_up' : needsTap ? 'touch_app' : 'volume_off';
-    document.getElementById('athanModeTitle').textContent =
-        on ? 'Athan is on' : needsTap ? 'Tap to turn the Athan back on' : 'Turn on the Athan';
-    document.getElementById('athanModeSub').textContent =
-        on ? (wakeLock ? 'Screen stays awake while Nimazi is open' : 'Keep Nimazi open on screen')
-           : needsTap ? 'Your browser needs a tap each time Nimazi opens'
-           : 'Plays at each prayer while Nimazi is open';
+// ---------- "Get alerts when Nimazi is closed" hint ----------
+
+const ALERTS_HINT_KEY = 'nimazi_alerts_hint_dismissed';
+
+function renderAlertsHint() {
+    const hint = document.getElementById('alertsHint');
+    if (!hint) return;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(ALERTS_HINT_KEY) === '1'; } catch (e) {}
+    const show = alertsUsable() && !settings.pushAlerts && !dismissed &&
+        !pushNeedsHomeScreen() && Notification.permission !== 'denied' &&
+        BELL_PRAYERS.some(p => athanEnabled(settings, p));
+    hint.hidden = !show;
 }
 
-if (settings.athanMode) requestWakeLock().then(renderAthanMode);
-renderAthanMode();
+function dismissAlertsHint() {
+    try { localStorage.setItem(ALERTS_HINT_KEY, '1'); } catch (e) {}
+    renderAlertsHint();
+}
+
+async function enableAlertsFromHome() {
+    const btn = document.getElementById('alertsHintAction');
+    btn.disabled = true;
+    btn.textContent = 'Turning on…';
+    try {
+        const result = await enablePushAlerts(settings);
+        settings.pushAlerts = true;
+        saveSettingsToStorage({ ...loadSettingsFromStorage(), pushAlerts: true });
+        const next = result && result.next ? ` Next: ${result.next.prayer} at ${result.next.label}.` : '';
+        showToast(`Prayer alerts on.${next} Tap a bell to turn a prayer off.`, 6000);
+    } catch (err) {
+        showToast(err.message || 'Couldn’t turn on prayer alerts.', 6000);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Turn on';
+        renderAlertsHint();
+    }
+}
+
+// ---------- Toast ----------
+
+let toastTimer = null;
+function showToast(message, ms = 3000) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+
+renderAlertsHint();
 
 // ==================== OPENED FROM A PRAYER ALERT ====================
 //

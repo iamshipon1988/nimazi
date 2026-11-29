@@ -13,7 +13,7 @@
 // ============================================================
 
 import { sendPush } from './webpush.js';
-import { aladhanDate, fetchDay, formatLocalTime, normaliseCalc } from './prayer.js';
+import { PRAYERS, aladhanDate, fetchDay, formatLocalTime, normaliseCalc } from './prayer.js';
 
 const PUSH_HOSTS = ['fcm.googleapis.com', 'push.services.mozilla.com', 'web.push.apple.com', 'notify.windows.com'];
 const STALE_AFTER_SEC = 15 * 60;    // don't announce a prayer more than 15 min late
@@ -93,6 +93,8 @@ async function subscribe(body, env) {
     if (!hasCoords && !location) throw httpError(400, 'Location required');
 
     const calc = normaliseCalc(body);
+    // Prayers with the bell on (default: all five, e.g. older app versions)
+    const prayers = Array.isArray(body.prayers) ? PRAYERS.filter(p => body.prayers.includes(p)) : PRAYERS;
     const id = await subscriptionId(sub.endpoint);
     const now = Math.floor(Date.now() / 1000);
     const row = {
@@ -101,15 +103,16 @@ async function subscribe(body, env) {
         lat: hasCoords ? Math.round(lat * 100) / 100 : null,   // ~1 km is plenty for prayer times
         lng: hasCoords ? Math.round(lng * 100) / 100 : null,
         calc: JSON.stringify(calc),
+        prayers: prayers.join(','),
     };
 
     // Upsert, and rebuild the queue so changed settings take effect now
     await env.DB.batch([
-        env.DB.prepare(`INSERT INTO subscriptions (id, endpoint, p256dh, auth, location, lat, lng, calc, timezone, scheduled_until, created_at, updated_at)
-                        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, NULL, 0, ?9, ?9)
+        env.DB.prepare(`INSERT INTO subscriptions (id, endpoint, p256dh, auth, location, lat, lng, calc, prayers, timezone, scheduled_until, created_at, updated_at)
+                        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?10, NULL, 0, ?9, ?9)
                         ON CONFLICT(id) DO UPDATE SET endpoint = ?2, p256dh = ?3, auth = ?4, location = ?5, lat = ?6, lng = ?7, calc = ?8,
-                                                      scheduled_until = 0, updated_at = ?9`)
-            .bind(row.id, row.endpoint, row.p256dh, row.auth, row.location, row.lat, row.lng, row.calc, now),
+                                                      prayers = ?10, scheduled_until = 0, updated_at = ?9`)
+            .bind(row.id, row.endpoint, row.p256dh, row.auth, row.location, row.lat, row.lng, row.calc, now, row.prayers),
         env.DB.prepare('DELETE FROM alerts WHERE sub_id = ?').bind(id),
     ]);
 
@@ -141,13 +144,15 @@ async function deleteSubscription(env, id) {
 async function scheduleSubscription(env, sub, now) {
     const tz = sub.timezone || 'UTC';
     const days = sub.timezone ? [0, 1] : [-1, 0, 1];
+    // '' = every bell off; NULL/undefined = never set (older rows) → all five
+    const wanted = new Set((sub.prayers == null ? PRAYERS.join(',') : sub.prayers).split(',').filter(Boolean));
     let timezone = sub.timezone, inserts = [], until = now;
     try {
         const results = await Promise.all(days.map(d => fetchDay(sub, aladhanDate((now + d * 86400) * 1000, tz))));
         for (const day of results) {
             timezone = day.timezone || timezone;
             for (const t of day.times) {
-                if (t.dueAt <= now) continue;
+                if (t.dueAt <= now || !wanted.has(t.prayer)) continue;
                 until = Math.max(until, t.dueAt);
                 const label = formatLocalTime(t.iso);
                 const dateKey = t.iso.slice(0, 10);
@@ -160,6 +165,8 @@ async function scheduleSubscription(env, sub, now) {
         await env.DB.prepare('UPDATE subscriptions SET scheduled_until = ? WHERE id = ?').bind(now + 15 * 60 - REFILL_AHEAD_SEC, sub.id).run();
         return { timezone, next: null };
     }
+    // Every bell off: nothing to queue, so check again in 12 hours rather than every minute
+    if (!wanted.size) until = now + 12 * 3600;
     inserts.push(env.DB.prepare('UPDATE subscriptions SET timezone = ?, scheduled_until = ? WHERE id = ?').bind(timezone, until, sub.id));
     await env.DB.batch(inserts);
 

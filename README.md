@@ -13,8 +13,8 @@ A lightweight, open-source Islamic prayer time web app. Enter any city, postal c
 
 - **Accurate Prayer Times** — powered by the [Aladhan API](https://aladhan.com/prayer-times-api) for any city or location worldwide
 - **Location Autocomplete** — type a city, postal code, or address with live suggestions; or tap "detect" for GPS
-- **Athan** — plays the call to prayer at each prayer time with a choice of voices (Makkah, Madinah, Al-Aqsa, and more). *Athan mode* keeps the screen awake so it plays reliably while Nimazi is open
-- **Prayer Alerts** — optional push notifications at each prayer time, even when Nimazi is closed; tap one to hear the Athan (needs the [push server](push-server/README.md))
+- **Athan** — plays the call to prayer at each prayer time with a choice of voices (Makkah, Madinah, Al-Aqsa, and more). A bell next to each prayer turns it on or off, e.g. no Athan for Fajr. *Keep Screen On* (Settings) keeps the phone awake so it plays reliably while Nimazi is open
+- **Prayer Alerts** — optional push notifications for the prayers whose bell is on, even when Nimazi is closed; tap one to hear the Athan (needs the [push server](push-server/README.md))
 - **Live Countdown** — real-time countdown to the next prayer with a timezone-aware clock
 - **Date Navigation** — browse prayer times up to 30 days forward or back with chevron buttons or left/right swipe
 - **Prayer Detail Cards** — tap any prayer to see its Rakats, description, and significance

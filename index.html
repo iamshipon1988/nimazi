@@ -15,7 +15,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=13" rel="stylesheet">
+<link href="css/styles.css?v=14" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
@@ -26,7 +26,7 @@
 </head>
 
 <body>
-<script src="js/theme.js?v=13"></script>
+<script src="js/theme.js?v=14"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -77,14 +77,15 @@
         </div>
     </div>
 
-    <button type="button" class="athan-mode" id="athanModeButton" onclick="toggleAthanMode()" aria-pressed="false">
-        <span class="material-icons athan-mode-icon" id="athanModeIcon">volume_off</span>
-        <span class="athan-mode-text">
-            <strong id="athanModeTitle">Turn on the Athan</strong>
-            <span id="athanModeSub">Plays at each prayer while Nimazi is open</span>
-        </span>
-        <span class="athan-mode-switch" aria-hidden="true"></span>
-    </button>
+    <!-- Shown only while prayer alerts aren't set up (bells then work only while Nimazi is open) -->
+    <div class="alerts-hint" id="alertsHint" hidden>
+        <span class="material-icons alerts-hint-icon">notifications_active</span>
+        <span class="alerts-hint-text">Get the Athan alerts even when Nimazi is closed.</span>
+        <button type="button" class="alerts-hint-action" id="alertsHintAction" onclick="enableAlertsFromHome()">Turn on</button>
+        <button type="button" class="alerts-hint-dismiss" onclick="dismissAlertsHint()" aria-label="Dismiss">
+            <span class="material-icons">close</span>
+        </button>
+    </div>
 
     <div class="prayer-grid" id="prayerGrid">
         <div class="loading">Loading prayer times</div>
@@ -191,6 +192,9 @@
     <source src="athan/default.mp3" type="audio/mpeg">
 </audio>
 
+<!-- Small confirmation messages (prayer bells) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <!-- Install nudge — shown once on first mobile visit when not already installed -->
 <div class="install-nudge" id="installNudge">
     <span class="material-icons install-nudge-icon">add_to_home_screen</span>
@@ -201,9 +205,9 @@
     </button>
 </div>
 
-<script src="js/utils.js?v=13"></script>
-<script src="js/push.js?v=13"></script>
-<script src="js/app.js?v=13"></script>
+<script src="js/utils.js?v=14"></script>
+<script src="js/push.js?v=14"></script>
+<script src="js/app.js?v=14"></script>
 
 </body>
 </html>

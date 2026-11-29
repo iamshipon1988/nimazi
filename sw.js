@@ -10,7 +10,7 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v13';
+const CACHE_VERSION = 'nimazi-v14';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [

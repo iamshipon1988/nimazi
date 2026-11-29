@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS subscriptions (
     lat             REAL,                   -- rounded to 2 decimals (~1 km)
     lng             REAL,
     calc            TEXT NOT NULL,          -- JSON: method, school, adjustments
+    prayers         TEXT NOT NULL DEFAULT 'Fajr,Dhuhr,Asr,Maghrib,Isha',  -- prayers with the bell on
     timezone        TEXT,                   -- IANA zone reported by Aladhan
     scheduled_until INTEGER NOT NULL DEFAULT 0,  -- epoch seconds of the last queued alert
     created_at      INTEGER NOT NULL,

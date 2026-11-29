@@ -72,6 +72,7 @@ function pushSettingsBody(subscription, s) {
         method: s.method,
         school: s.school,
         adjustments: s.adjustments,
+        prayers: ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].filter(p => athanEnabled(s, p)),   // bells that are on
     };
 }
 

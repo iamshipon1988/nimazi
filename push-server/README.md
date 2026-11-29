@@ -86,7 +86,7 @@ That's up to 40 alerts per minute, roughly 57,000 a day. If many users in one ci
 |---|---|---|---|
 | `GET` | `/health` | | `{ ok: true }` |
 | `GET` | `/vapid-public-key` | | Public key the app subscribes with |
-| `POST` | `/subscribe` | `{ subscription, location, lat, lng, method, school, adjustments }` | Creates or updates the device and rebuilds its queue. Returns `{ ok, timezone, next }` |
+| `POST` | `/subscribe` | `{ subscription, location, lat, lng, method, school, adjustments, prayers }` | Creates or updates the device and rebuilds its queue. `prayers` lists the prayers whose bell is on (default: all five). Returns `{ ok, timezone, next }` |
 | `POST` | `/unsubscribe` | `{ endpoint }` | Deletes the device and its queue |
 
 ## Files
@@ -94,4 +94,5 @@ That's up to 40 alerts per minute, roughly 57,000 a day. If many users in one ci
 - `src/index.js`: HTTP API and cron job
 - `src/webpush.js`: Web Push encryption (RFC 8291) and VAPID (RFC 8292), WebCrypto only. Verified against the RFC 8291 test vector.
 - `src/prayer.js`: Aladhan requests and calculation settings (mirrors `js/theme.js`)
-- `schema.sql`: D1 tables
+- `schema.sql`: D1 tables (for a new database)
+- `migrations/`: changes for an existing database. Apply in order, e.g. `npx wrangler d1 execute nimazi-push --remote --file migrations/0001_add_prayers.sql`, then `npm run deploy`

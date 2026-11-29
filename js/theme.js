@@ -14,7 +14,8 @@ const DEFAULT_SETTINGS = Object.freeze({
     theme: 'auto',            // auto, default, ramadan, kids, simple
     athan: 'default',         // Athan voice file name (athan/<name>.mp3)
     athanLength: 'full',      // full or short (15 seconds)
-    athanMode: false,         // home screen "Athan on" switch (keeps the screen awake)
+    athanPrayers: Object.freeze({ Fajr: true, Dhuhr: true, Asr: true, Maghrib: true, Isha: true }), // bell per prayer: Athan + alert
+    keepScreenOn: false,      // keep the screen awake while Nimazi is open (Wake Lock)
     pushAlerts: false,        // prayer alerts when Nimazi is closed (push server)
 
     // Prayer time calculation (sent to the Aladhan API)
@@ -66,10 +67,15 @@ function loadSettingsFromStorage() {
     // getting ISNA. Keep their times unchanged until they pick a method.
     if (saved.location && saved.method === undefined) saved.method = 2;
 
+    // The old home screen "Athan mode" switch kept the screen awake
+    if (saved.athanMode === true && saved.keepScreenOn === undefined) saved.keepScreenOn = true;
+    delete saved.athanMode;
+
     return {
         ...DEFAULT_SETTINGS,
         ...saved,
         adjustments: { ...DEFAULT_SETTINGS.adjustments, ...(saved.adjustments || {}) },
+        athanPrayers: { ...DEFAULT_SETTINGS.athanPrayers, ...(saved.athanPrayers || {}) },
     };
 }
 
@@ -79,6 +85,11 @@ function saveSettingsToStorage(newSettings) {
     } catch (e) {
         console.warn('Unable to save settings:', e);
     }
+}
+
+// Prayers whose bell is on (Athan while open + alert when closed)
+function athanEnabled(s, prayer) {
+    return !s.athanPrayers || s.athanPrayers[prayer] !== false;
 }
 
 // ==================== PRAYER CALCULATION ====================

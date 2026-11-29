@@ -87,7 +87,8 @@ The prayer cache in `app.js` stores the parameters it was built with (`calc`) an
 
 ## Athan and Prayer Alerts
 
-- **While Nimazi is open:** `checkPrayerTime()` in `app.js` plays the Athan. Browsers only allow sound after a tap, and pause pages that aren't on screen. *Athan mode*, the switch on the home screen, unlocks audio with one tap and keeps the screen awake (Wake Lock API).
+- **Per-prayer bells:** each of the five prayers has a bell (`settings.athanPrayers`, checked with `athanEnabled()` in `theme.js`). Off means no Athan while open and no alert when closed for that prayer.
+- **While Nimazi is open:** `checkPrayerTime()` in `app.js` plays the Athan for prayers whose bell is on. Browsers only allow sound after a tap, and pause pages that aren't on screen. *Keep Screen On* in Settings keeps the phone awake (Wake Lock API).
 - **While Nimazi is closed:** the optional server in [`push-server/`](push-server/README.md) sends Web Push alerts. `js/push.js` subscribes the device (set `PUSH_SERVER_URL` there after deploying), and `sw.js` shows the notification. Tapping it opens `index.html?athan=<Prayer>`, which plays the Athan, or shows **Play Athan** if the browser needs a tap first.
 - **Custom sound:** a web app can't play a custom notification sound, so alerts use the phone's standard sound.
 

@@ -18,6 +18,7 @@ let pendingAdjustments = {};   // edited copy of settings.adjustments, saved on 
     document.getElementById('themeSelect').value = s.theme;
     document.getElementById('athanSelect').value = s.athan;
     document.getElementById('athanLengthSelect').value = s.athanLength;
+    document.getElementById('keepScreenOnSelect').value = s.keepScreenOn ? '1' : '0';
 
     // Prayer time calculation
     document.getElementById('methodSelect').value = String(s.method);
@@ -86,6 +87,7 @@ function readSettingsForm() {
         theme:        document.getElementById('themeSelect').value,
         athan:        document.getElementById('athanSelect').value,
         athanLength:  document.getElementById('athanLengthSelect').value,
+        keepScreenOn: document.getElementById('keepScreenOnSelect').value === '1',
         method:       methodValue === 'auto' ? 'auto' : Number(methodValue),
         school:       Number(document.getElementById('schoolSelect').value),
         adjustments:  { ...pendingAdjustments },
