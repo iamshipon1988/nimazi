@@ -169,6 +169,7 @@ function seekBy(seconds) {
     aState.time = to;
     saveAudioState();
     renderProgress();
+    updatePositionState({ force: true });
 }
 
 function closePlayer() {
@@ -181,7 +182,8 @@ function closePlayer() {
     aState.surah = 0;
     aState.time = 0;
     saveAudioState();
-    if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
+    media.clear();
+    mediaStarted = false;
     renderPlayer();
 }
 
@@ -215,6 +217,7 @@ audio.addEventListener('loadedmetadata', () => {
     }
     pendingSeek = 0;
     renderProgress();
+    updatePositionState({ force: true });
 });
 
 audio.addEventListener('timeupdate', () => {
@@ -225,7 +228,8 @@ audio.addEventListener('timeupdate', () => {
     renderProgress();
 });
 
-audio.addEventListener('play', () => { renderPlayer(); });
+let mediaStarted = false;   // only show system media controls once something has played on this visit
+audio.addEventListener('play', () => { mediaStarted = true; renderPlayer(); updatePositionState({ force: true }); });
 audio.addEventListener('pause', () => { saveAudioState(); renderPlayer(); });
 audio.addEventListener('waiting', () => player.classList.add('is-loading'));
 audio.addEventListener('playing', () => player.classList.remove('is-loading'));
@@ -251,23 +255,67 @@ audio.addEventListener('error', () => {
 window.addEventListener('pagehide', saveAudioState);
 
 // ==================== LOCK SCREEN / HEADPHONES ====================
+//
+// Browsers and the iOS app: the web Media Session API. The Android app:
+// Android's WebView doesn't connect that to the system, so the
+// @capgo/capacitor-media-session plugin does the same job natively and
+// runs a media foreground service, which also keeps the audio going with
+// the app in the background or the screen off.
+
+const nativeMedia = IS_NATIVE_APP && window.Capacitor.getPlatform() === 'android' && window.Capacitor.Plugins
+    ? window.Capacitor.Plugins.MediaSession : null;
+const webMedia = !nativeMedia && 'mediaSession' in navigator ? navigator.mediaSession : null;
+let nativeArtwork = null;      // the app icon as a data: URL (the plugin can't load https://localhost)
+// Plugin calls: most return a Promise, but callback methods (setActionHandler) return an id; never throw
+const quiet = (call) => { try { const r = call(); if (r && typeof r.catch === 'function') r.catch(() => {}); } catch (e) {} };
+let lastNativePosition = 0;
+
+const media = {
+    setMetadata(meta) {
+        if (nativeMedia) {
+            quiet(() => nativeMedia.setMetadata({ ...meta, artwork: nativeArtwork ? [{ src: nativeArtwork, sizes: '512x512', type: 'image/png' }] : [] }));
+        } else if (webMedia) {
+            try { webMedia.metadata = new MediaMetadata(meta); } catch (e) {}
+        }
+    },
+    setState(state) {   // 'playing' | 'paused' | 'none'
+        if (nativeMedia) quiet(() => nativeMedia.setPlaybackState({ playbackState: state }));
+        else if (webMedia) { try { webMedia.playbackState = state; } catch (e) {} }
+    },
+    setPosition(pos, { force = false } = {}) {
+        if (nativeMedia) {
+            const now = Date.now();
+            if (!force && now - lastNativePosition < 2000) return;   // the bridge is slower than timeupdate
+            lastNativePosition = now;
+            quiet(() => nativeMedia.setPositionState(pos));
+        } else if (webMedia && webMedia.setPositionState) {
+            try { webMedia.setPositionState(pos); } catch (e) {}
+        }
+    },
+    clear() {
+        if (nativeMedia) quiet(() => nativeMedia.setPlaybackState({ playbackState: 'none' }));   // stops the service
+        else if (webMedia) { try { webMedia.metadata = null; webMedia.playbackState = 'none'; } catch (e) {} }
+    },
+    setHandler(action, fn) {
+        if (nativeMedia) quiet(() => nativeMedia.setActionHandler({ action }, fn));
+        else if (webMedia) { try { webMedia.setActionHandler(action, fn); } catch (e) { /* not supported here */ } }
+    },
+};
 
 function updateMediaSession() {
-    if (!('mediaSession' in navigator) || !aState.surah) return;
-    try {
-        navigator.mediaSession.metadata = new MediaMetadata({
-            title: surahName(aState.surah),
-            artist: reciterName(reciterById(aState.reciter)),
-            album: t('quran.title'),
-            artwork: [
-                { src: new URL('assets/favicon/web-app-manifest-192x192.png', location.href).href, sizes: '192x192', type: 'image/png' },
-                { src: new URL('assets/favicon/web-app-manifest-512x512.png', location.href).href, sizes: '512x512', type: 'image/png' },
-            ],
-        });
-    } catch (e) {}
+    if (!aState.surah) return;
+    media.setMetadata({
+        title: surahName(aState.surah),
+        artist: reciterName(reciterById(aState.reciter)),
+        album: t('quran.title'),
+        artwork: [
+            { src: new URL('assets/favicon/web-app-manifest-192x192.png', location.href).href, sizes: '192x192', type: 'image/png' },
+            { src: new URL('assets/favicon/web-app-manifest-512x512.png', location.href).href, sizes: '512x512', type: 'image/png' },
+        ],
+    });
 }
 
-if ('mediaSession' in navigator) {
+{
     const handlers = {
         play: () => togglePlay(),
         pause: () => audio.pause(),
@@ -278,21 +326,25 @@ if ('mediaSession' in navigator) {
         seekto: (d) => { if (d && Number.isFinite(d.seekTime)) seekBy(d.seekTime - (audio.currentTime || 0)); },
         stop: () => closePlayer(),
     };
-    for (const [action, fn] of Object.entries(handlers)) {
-        try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) { /* not supported here */ }
-    }
+    for (const [action, fn] of Object.entries(handlers)) media.setHandler(action, fn);
 }
 
-function updatePositionState() {
-    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+if (nativeMedia) {
+    // Load the icon once for the notification / lock screen
+    fetch('assets/favicon/web-app-manifest-512x512.png')
+        .then(r => r.blob())
+        .then(b => new Promise((resolve) => { const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.readAsDataURL(b); }))
+        .then(url => { nativeArtwork = url; updateMediaSession(); })
+        .catch(() => {});
+}
+
+function updatePositionState(opts) {
     if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
-    try {
-        navigator.mediaSession.setPositionState({
-            duration: audio.duration,
-            playbackRate: audio.playbackRate || 1,
-            position: Math.min(audio.currentTime, audio.duration),
-        });
-    } catch (e) {}
+    media.setPosition({
+        duration: audio.duration,
+        playbackRate: audio.playbackRate || 1,
+        position: Math.min(audio.currentTime, audio.duration),
+    }, opts);
 }
 
 // ==================== DOWNLOADS ====================
@@ -489,7 +541,7 @@ function renderPlayer() {
     if (audio.paused) player.classList.remove('is-loading');
     renderProgress();
     renderListenControls();
-    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+    if (mediaStarted) media.setState(playing ? 'playing' : 'paused');
 }
 
 function renderProgress() {
