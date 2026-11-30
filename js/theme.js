@@ -4,6 +4,11 @@
 //  correct theme class is applied before the page paints.
 // ============================================================
 
+// Running inside the iOS / Android app (Capacitor) rather than a browser.
+// Capacitor defines window.Capacitor before the page's scripts run.
+const IS_NATIVE_APP = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+if (IS_NATIVE_APP) document.documentElement.classList.add('is-native-app');   // CSS: .web-only is hidden
+
 const SETTINGS_KEY = 'athanClockSettings';
 
 const DEFAULT_SETTINGS = Object.freeze({

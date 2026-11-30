@@ -214,11 +214,13 @@ function setupLocationAutocomplete(inputEl, wrapperEl, onSubmit) {
 let nimaziServiceWorkerRegistrationPromise = null;
 
 function isStandaloneDisplayMode() {
+    if (IS_NATIVE_APP) return true;   // the store app behaves like the installed web app
     return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 }
 
 async function registerNimaziServiceWorker() {
-    if (!('serviceWorker' in navigator)) return null;
+    // The store app ships its files inside the app, so no offline cache is needed there
+    if (IS_NATIVE_APP || !('serviceWorker' in navigator)) return null;
     if (!nimaziServiceWorkerRegistrationPromise) {
         nimaziServiceWorkerRegistrationPromise = navigator.serviceWorker.register('sw.js');
     }

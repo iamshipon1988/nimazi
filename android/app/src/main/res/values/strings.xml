@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Nimazi</string>
+    <string name="title_activity_main">Nimazi</string>
+    <string name="package_name">com.nimazi.app</string>
+    <string name="custom_url_scheme">com.nimazi.app</string>
+</resources>

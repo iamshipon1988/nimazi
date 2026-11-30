@@ -21,6 +21,7 @@ function pushServer(path) {
 }
 
 function pushSupported() {
+    if (IS_NATIVE_APP) return false;   // web push: browsers only (the app needs native notifications)
     return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 }
 

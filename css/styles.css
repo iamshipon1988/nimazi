@@ -7990,3 +7990,10 @@ body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-downloads-text { co
 @media (max-width: 768px) {
     body.kids-mode :is(.quran-downloads-text, .quran-downloads .quran-link-btn) { color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important; }
 }
+
+/* ============================================================
+   STORE APP (Capacitor): hide what only applies in a browser —
+   web push alerts, "add to home screen", the external tip link.
+   ============================================================ */
+html.is-native-app .web-only,
+html.is-native-app .install-nudge { display: none !important; }

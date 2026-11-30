@@ -1,0 +1,13 @@
+{
+  "appId": "com.nimazi.app",
+  "appName": "Nimazi",
+  "webDir": "www",
+  "backgroundColor": "#163A26",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#163A26"
+  },
+  "android": {
+    "backgroundColor": "#163A26"
+  }
+}
