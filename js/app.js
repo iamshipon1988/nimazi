@@ -1193,6 +1193,10 @@ function checkPrayerTime() {
     const windowStartMs = Math.max(lastPrayerCheckAt, nowMs - MISSED_PRAYER_GRACE_MS);
     lastPrayerCheckAt = nowMs;
 
+    // Store app with alerts on: the notification plays the Athan (tap it for
+    // the full one), so don't start a second one over it
+    if (usesNativeAlerts() && settings.nativeAlerts) return;
+
     // Only check the 5 main prayers
     const mainPrayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
@@ -1629,7 +1633,12 @@ function renderPrayerBells() {
     });
 }
 
+// Store app: alerts are scheduled on the phone (js/native-alerts.js); browsers use web push
+const usesNativeAlerts = () => typeof NativeAlerts !== 'undefined' && NativeAlerts.available();
+const alertsAreOn = (s) => usesNativeAlerts() ? Boolean(s.nativeAlerts) : Boolean(s.pushAlerts);
+
 function alertsUsable() {
+    if (usesNativeAlerts()) return true;
     return typeof pushConfigured === 'function' && pushConfigured() && pushSupported();
 }
 
@@ -1638,6 +1647,13 @@ async function togglePrayerBell(prayer) {
     settings.athanPrayers = { ...settings.athanPrayers, [prayer]: on };
     saveSettingsToStorage({ ...loadSettingsFromStorage(), athanPrayers: settings.athanPrayers });
     renderPrayerBells();
+
+    if (usesNativeAlerts()) {
+        // Store app: add or drop this prayer's scheduled alerts
+        if (settings.nativeAlerts) NativeAlerts.refresh();
+        showToast(t(settings.nativeAlerts ? (on ? 'toast.alertOn' : 'toast.alertOff') : (on ? 'toast.athanOnOpen' : 'toast.athanOff'), { prayer: prayerLabel(prayer) }));
+        return;
+    }
 
     const alertsOn = settings.pushAlerts && alertsUsable() && Notification.permission === 'granted';
     if (alertsOn) {
@@ -1668,8 +1684,8 @@ function renderAlertsHint() {
     if (!hint) return;
     let dismissed = false;
     try { dismissed = localStorage.getItem(ALERTS_HINT_KEY) === '1'; } catch (e) {}
-    const show = alertsUsable() && !settings.pushAlerts && !dismissed &&
-        !pushNeedsHomeScreen() && Notification.permission !== 'denied' &&
+    const show = alertsUsable() && !alertsAreOn(settings) && !dismissed &&
+        !pushNeedsHomeScreen() && (typeof Notification === 'undefined' || Notification.permission !== 'denied') &&
         BELL_PRAYERS.some(p => athanEnabled(settings, p));
     hint.hidden = !show;
 }
@@ -1684,9 +1700,15 @@ async function enableAlertsFromHome() {
     btn.disabled = true;
     btn.textContent = t('common.turningOn');
     try {
-        const result = await enablePushAlerts(settings);
-        settings.pushAlerts = true;
-        saveSettingsToStorage({ ...loadSettingsFromStorage(), pushAlerts: true });
+        let result;
+        if (usesNativeAlerts()) {
+            result = await NativeAlerts.enable(settings);
+            settings.nativeAlerts = true;
+        } else {
+            result = await enablePushAlerts(settings);
+            settings.pushAlerts = true;
+            saveSettingsToStorage({ ...loadSettingsFromStorage(), pushAlerts: true });
+        }
         const next = result && result.next ? t('toast.next', { prayer: prayerLabel(result.next.prayer), time: result.next.label }) : '';
         showToast(t('toast.alertsOn', { next }), 6000);
     } catch (err) {

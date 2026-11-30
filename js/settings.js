@@ -41,6 +41,10 @@ let pendingAdjustments = {};   // edited copy of settings.adjustments, saved on 
 
     registerNimaziServiceWorker();
     updateAlertsUI();
+    // Back from the phone's Settings (notifications / alarms may have changed)
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && usesNativeAlertsHere()) updateAlertsUI();
+    });
 })();
 
 // Wire up shared autocomplete (utils.js)
@@ -117,6 +121,13 @@ async function saveSettings() {
 
     saveSettingsToStorage(next);
 
+    // Store app: reschedule the phone's alerts for the new location / settings / voice
+    if (next.nativeAlerts && usesNativeAlertsHere()) {
+        const btn = document.querySelector('.settings-save-button');
+        if (btn) { btn.disabled = true; btn.textContent = t('common.saving'); }
+        await Promise.race([NativeAlerts.refresh({ force: true }), new Promise(resolve => setTimeout(resolve, 8000))]);
+    }
+
     // Prayer alerts follow the new location / calculation settings
     if (next.pushAlerts && typeof syncPushAlerts === 'function') {
         const btn = document.querySelector('.settings-save-button');
@@ -180,10 +191,65 @@ function pushAlertsAvailable() {
 }
 
 function onAlertsButton() {
+    if (usesNativeAlertsHere()) return toggleNativeAlerts();
     return pushAlertsAvailable() ? togglePushAlerts() : requestPrayerNotifications();
 }
 
+// ---------- Store app: alerts scheduled on the phone (js/native-alerts.js) ----------
+
+function usesNativeAlertsHere() {
+    return typeof NativeAlerts !== 'undefined' && NativeAlerts.available();
+}
+
+async function updateNativeAlertsUI(message) {
+    const button = document.getElementById('notificationPermissionButton');
+    const status = document.getElementById('notificationStatus');
+    const s = loadSettingsFromStorage();
+    const perm = await NativeAlerts.permissionState();
+    button.disabled = false;
+
+    if (perm === 'denied') {
+        button.disabled = true;
+        button.textContent = t('settings.alertsBlocked');
+        status.textContent = t('settings.alertsBlockedApp');
+        return;
+    }
+    const on = Boolean(s.nativeAlerts) && perm === 'granted';
+    button.textContent = t(on ? 'settings.alertsTurnOff' : 'settings.alertsTurnOn');
+    let text = message || t(on ? 'settings.alertsOnStatus' : 'settings.alertsIntro');
+    if (on && !(await NativeAlerts.exactAllowed())) text += ' ' + t('settings.alertsExactHelp');
+    status.textContent = text;
+}
+
+async function toggleNativeAlerts() {
+    const button = document.getElementById('notificationPermissionButton');
+    const status = document.getElementById('notificationStatus');
+    const saved = loadSettingsFromStorage();
+    button.disabled = true;
+    try {
+        if (saved.nativeAlerts) {
+            button.textContent = t('common.turningOff');
+            await NativeAlerts.disable();
+            await updateNativeAlertsUI(t('settings.alertsOff'));
+        } else {
+            const form = readSettingsForm();
+            if (!form.location) throw new Error(t('settings.enterCity'));
+            button.textContent = t('common.turningOn');
+            const next = await NativeAlerts.enable(form);
+            const nextText = next ? t('toast.next', { prayer: prayerLabel(next.prayer), time: next.label }) : '';
+            await updateNativeAlertsUI(t('settings.alertsOnNext', { next: nextText }));
+        }
+    } catch (err) {
+        console.warn('Prayer alerts:', err);
+        await updateNativeAlertsUI();
+        status.textContent = err.message || t('settings.alertsError');
+    } finally {
+        button.disabled = false;
+    }
+}
+
 async function updateAlertsUI(message) {
+    if (usesNativeAlertsHere()) return updateNativeAlertsUI(message);
     if (!pushAlertsAvailable()) return updateNotificationPermissionUI();
 
     const button = document.getElementById('notificationPermissionButton');

@@ -10,7 +10,7 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v26';
+const CACHE_VERSION = 'nimazi-v27';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [
@@ -35,6 +35,7 @@ const APP_SHELL = [
     'js/push.js',
     'js/tasbih.js',
     'js/prayerlog.js',
+    'js/native-alerts.js',
     'js/quran-data.js',
     'js/quran-core.js',
     'js/quran.js',

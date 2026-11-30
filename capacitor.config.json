@@ -9,5 +9,11 @@
   },
   "android": {
     "backgroundColor": "#163A26"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_nimazi",
+      "iconColor": "#163A26"
+    }
   }
 }
