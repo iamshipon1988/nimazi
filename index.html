@@ -13,7 +13,7 @@
 
 <title data-i18n="title.home">Nimazi - Prayer Companion</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Inter:wght@300..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 <link href="css/styles.css?v=24" rel="stylesheet">
 
@@ -92,14 +92,8 @@
         <div class="loading" data-i18n="home.loadingTimes">Loading prayer times</div>
     </div>
 
-    <a href="qibla.html" class="home-link">
-        <span class="material-icons home-link-icon" aria-hidden="true">explore</span>
-        <span class="home-link-text">
-            <span class="home-link-title" data-i18n="nav.qibla">Qibla</span>
-            <span class="home-link-sub" data-i18n="guide.qiblaSub">Find the direction of the Kaaba</span>
-        </span>
-        <span class="material-icons home-link-chevron" aria-hidden="true">chevron_right</span>
-    </a>
+    <!-- Quran: next two ayahs after your place (js/quran-home.js) -->
+    <section class="quran-card quran-continue home-quran" id="homeQuran" hidden></section>
 
 
 </div>
@@ -232,6 +226,9 @@
 <script src="js/push.js?v=24"></script>
 <script src="js/prayerlog.js?v=24"></script>
 <script src="js/app.js?v=24"></script>
+<script src="js/quran-data.js?v=24"></script>
+<script src="js/quran-core.js?v=24"></script>
+<script src="js/quran-home.js?v=24"></script>
 
 </body>
 </html>

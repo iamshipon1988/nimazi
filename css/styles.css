@@ -7533,7 +7533,40 @@ body .quran-btn-wide { width: 100%; }
 
 /* ---------- Continue reading ---------- */
 body .quran-continue { display: flex; flex-direction: column; gap: 12px; }
-body .quran-continue-head { display: flex; flex-direction: column; gap: 2px; }
+body .quran-continue-head { display: flex; align-items: flex-start; gap: 8px; }
+body .quran-continue-head-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+body .quran-continue-hide {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: -6px;
+    margin-inline-start: 0;
+    color: var(--ui-muted);
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+body .quran-continue-hide .material-icons { font-size: 20px !important; }
+body .quran-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 4px 0;
+    font: 600 14px 'Inter', system-ui, sans-serif;
+    color: var(--ui-accent);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+body .quran-link-btn .material-icons { font-size: 18px !important; }
+
+/* On the Prayer screen: below the prayer list */
+body .home-quran { width: 100%; margin-top: 14px; text-align: start; }
+body .home-quran[hidden] { display: none; }
 body .quran-continue-title { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ui-accent); margin: 0; }
 html:is([lang="bn"], [lang="ur"], [lang="ar"]) body .quran-continue-title { letter-spacing: 0; text-transform: none; font-size: 15px; }
 body .quran-continue-ref { font-size: 19px; font-weight: 700; color: var(--ui-text); text-decoration: none; }
@@ -7603,9 +7636,20 @@ body .quran-surah-text { flex: 1; min-width: 0; display: flex; flex-direction: c
 body .quran-surah-name { font-size: 16px; font-weight: 700; }
 body .quran-surah-sub { font-size: 13px; color: var(--ui-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body .quran-surah-ar { flex-shrink: 0; font-family: 'Amiri Quran', 'Amiri', serif; font-size: 22px; line-height: 1.6; color: var(--ui-text); }
-body .quran-surah-status { flex-shrink: 0; }
-body .quran-surah-status.is-done { font-size: 20px !important; color: var(--ui-accent); }
-body .quran-surah-status.is-reading { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; color: var(--ui-accent-ink); background: var(--ui-accent); }
+/* Read: filled badge with a tick. Reading: a ring round the number shows how far in. */
+body .quran-surah-num.is-done { color: var(--ui-accent-ink); background: var(--ui-accent); }
+body .quran-surah-num.is-done .material-icons { font-size: 20px !important; font-weight: 700; }
+body .quran-surah-num.is-reading { position: relative; border-color: var(--ui-border); }
+body .quran-surah-num.is-reading::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ui-accent) calc(var(--p, 0) * 1%), transparent 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+}
+body .quran-surah-reading { font-weight: 700; color: var(--ui-accent); }
 body .quran-empty { text-align: center; color: var(--ui-muted); padding: 12px; }
 
 /* ---------- Reader ---------- */
@@ -7706,20 +7750,24 @@ body .quran-error { display: flex; flex-direction: column; align-items: center; 
 
 body .quran-credit { font-size: 12px; text-align: center; color: var(--ui-muted); padding: 4px 16px 8px; }
 
-/* Toast with Undo */
-body .quran-toast.has-action { display: flex; align-items: center; gap: 14px; pointer-events: auto; text-align: start; }
-body .quran-toast:not(.show) { pointer-events: none; }
+/* Toast with Undo (any page's #toast; app.js may reuse it for plain text) */
+body .toast:has(.quran-toast-undo) { display: flex; align-items: center; gap: 14px; text-align: start; }
+body .toast.show:has(.quran-toast-undo) { pointer-events: auto; }
 body .quran-toast-undo { flex-shrink: 0; padding: 4px 2px; font: 700 14px 'Inter', system-ui, sans-serif; color: #f4d571; background: none; border: 0; cursor: pointer; }
 
 /* Green theme: dark glass so text stays readable on the photo (beats the mobile transparent rule) */
 body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.quran-card, .quran-surahs, .quran-ayahs) { background: rgba(10, 30, 18, 0.55) !important; border-color: rgba(255, 255, 255, 0.18); }
 body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.quran-search, .quran-chip, .quran-btn, .quran-icon-btn) { background: rgba(10, 30, 18, 0.45) !important; border-color: rgba(255, 255, 255, 0.22); }
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.quran-chip[aria-pressed="true"], .quran-btn-primary, .quran-surah-status.is-reading, .quran-ayah.is-next .quran-ayah-num) { background: #f4d571 !important; border-color: #f4d571; color: #1a4d2e !important; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.quran-chip[aria-pressed="true"], .quran-btn-primary, .quran-surah-num.is-done, .quran-ayah.is-next .quran-ayah-num) { background: #f4d571 !important; border-color: #f4d571; color: #1a4d2e !important; }
+/* The phone rule turns every element white: keep dark text on gold buttons' inner spans */
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.quran-btn-primary, .quran-surah-num.is-done) * { color: #1a4d2e !important; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-surah-num.is-reading { border-color: rgba(255, 255, 255, 0.25); }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-surah-num.is-reading::before { background: conic-gradient(#f4d571 calc(var(--p, 0) * 1%), transparent 0); }
 body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-progress { background: rgba(255, 255, 255, 0.14) !important; border-color: transparent; }
 body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-progress-fill { background: #f4d571 !important; }
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.quran-continue-title, .quran-tr, .quran-ayah-end, .quran-head-ar, .quran-surah-num, .quran-btn:not(.quran-btn-primary) .material-icons, .quran-surah-status.is-done, .quran-ayah.is-read .quran-ayah-mark, .quran-ayah-here, .quran-khatm-note, .quran-surah-done) { color: #f4d571; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.quran-link-btn, .quran-continue-title, .quran-tr, .quran-ayah-end, .quran-head-ar, .quran-surah-num, .quran-btn:not(.quran-btn-primary) .material-icons, .quran-surah-reading, .quran-ayah.is-read .quran-ayah-mark, .quran-ayah-here, .quran-khatm-note, .quran-surah-done) { color: #f4d571; }
 body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-surah-num { border-color: #f4d571; }
-body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.quran-muted, .quran-progress-text, .quran-surah-sub, .quran-head-sub, .quran-ayah-num, .quran-ayah-mark, .quran-credit, .quran-empty, .quran-search) { color: rgba(255, 255, 255, 0.75); }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.quran-continue-hide, .quran-muted, .quran-progress-text, .quran-surah-sub, .quran-head-sub, .quran-ayah-num, .quran-ayah-mark, .quran-credit, .quran-empty, .quran-search) { color: rgba(255, 255, 255, 0.75); }
 body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-surah:active { background: rgba(255, 255, 255, 0.08) !important; }
 
 /* Kids on phones: text outside the cards sits on the photo */
@@ -7741,7 +7789,7 @@ body.simple-mode :is(.quran-surah-name, .quran-chip, .quran-btn) { font-size: 17
 body.simple-mode .quran-surah-sub { font-size: 15px; color: var(--s-muted); }
 
 /* ============================================================
-   PRAYER SCREEN — shortcut rows under the prayer list (Qibla)
+   PRAYER SCREEN — Qibla row, last item of the prayer grid (app.js)
    ============================================================ */
 body .home-link {
     display: flex;
@@ -7785,3 +7833,39 @@ body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .home-link :is(.home-link-
 
 body.simple-mode .home-link .home-link-title { font-size: 18px; }
 body.simple-mode .home-link .home-link-sub { font-size: 15px; color: var(--s-muted); }
+
+/* Qibla in the prayer grid. Card layouts (wider than a portrait phone):
+   a full-width strip under the cards, at its natural height while the
+   prayer rows share the stretch (3 columns: 2 rows of cards; 2 columns: 3). */
+body .prayer-grid .prayer-qibla { grid-column: 1 / -1; margin-top: 0; }
+body .prayer-grid:has(> .prayer-qibla) { grid-template-rows: repeat(2, 1fr) auto; }
+@media (max-width: 768px) {
+    body .prayer-grid:has(> .prayer-qibla) { grid-template-rows: repeat(3, 1fr) auto; }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+    body .prayer-grid:has(> .prayer-qibla) { grid-template-rows: repeat(2, 1fr) auto; }
+}
+
+/* Portrait phones: a row of the timeline card, icon in the timeline column */
+@media (max-width: 480px) and (orientation: portrait) {
+    body:not(.simple-mode) .prayer-grid .prayer-qibla {
+        gap: 14px;
+        padding: 14px 0 2px;
+        background: transparent !important;
+        border: 0;
+        border-top: 1px solid var(--ui-border);
+        border-radius: 0;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    body:not(.simple-mode) .prayer-grid .prayer-qibla .home-link-icon { width: 30px; height: 30px; margin-inline-start: -7px; font-size: 18px !important; }
+    /* the timeline line stops at Isha */
+    body .prayer-card:has(+ .prayer-qibla)::after { display: none !important; }
+    body .prayer-card:has(+ .prayer-qibla) { padding-bottom: 12px; }
+
+    body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .prayer-grid .prayer-qibla { border-top-color: rgba(255, 255, 255, 0.18); }
+    /* Kids: white on the teal list */
+    body.kids-mode .prayer-grid .prayer-qibla { color: #ffffff; border-top-color: rgba(255, 255, 255, 0.3); }
+    body.kids-mode .prayer-grid .prayer-qibla :is(.home-link-sub, .home-link-chevron) { color: rgba(255, 255, 255, 0.85); }
+    body.kids-mode .prayer-grid .prayer-qibla .home-link-icon { background: #ffffff; color: #00777A; }
+}

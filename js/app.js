@@ -644,6 +644,19 @@ function displayPrayerTimes() {
         grid.appendChild(card);
     });
 
+    // Qibla: last row of the list (it moved out of the bottom bar for the Quran tab)
+    const qibla = document.createElement('a');
+    qibla.href = 'qibla.html';
+    qibla.className = 'home-link prayer-qibla';
+    qibla.innerHTML = `
+        <span class="material-icons home-link-icon" aria-hidden="true">explore</span>
+        <span class="home-link-text">
+            <span class="home-link-title">${t('nav.qibla')}</span>
+            <span class="home-link-sub">${t('guide.qiblaSub')}</span>
+        </span>
+        <span class="material-icons home-link-chevron" aria-hidden="true">chevron_right</span>`;
+    grid.appendChild(qibla);
+
     // Add Ramadan banner at the bottom on mobile
     if (isMobileViewport() && isRamadan) {
         const ramadanBanner = document.createElement('div');
