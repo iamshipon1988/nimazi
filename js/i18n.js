@@ -119,11 +119,11 @@ en: {
     'qibla.tip4': 'Nimazi adjusts for the difference between magnetic and true north where you are. Phone compasses can still be off by a few degrees, and facing the general direction of the Kaaba is enough when you can’t be certain.',
     'compass.0': 'N', 'compass.1': 'NE', 'compass.2': 'E', 'compass.3': 'SE', 'compass.4': 'S', 'compass.5': 'SW', 'compass.6': 'W', 'compass.7': 'NW',
 
-    'guide.more': 'More', 'guide.aboutSub': 'About the app, open source and support', 'guide.title': "Guide", 'guide.back': "Guide", 'guide.basics': 'Prayer Basics', 'guide.special': 'Special Prayers', 'guide.situations': 'Situations', 'guide.tools': 'Tools',
+    'guide.more': 'More', 'guide.aboutSub': 'About the app and support', 'guide.title': "Guide", 'guide.back': "Guide", 'guide.basics': 'Prayer Basics', 'guide.special': 'Special Prayers', 'guide.situations': 'Situations', 'guide.tools': 'Tools',
     'guide.qiblaSub': 'Find the direction of the Kaaba', 'guide.zakatSub': 'Calculate what you owe', 'guide.mirathSub': 'Split an inheritance by Islamic law',
     'guide.englishNote': '',
 
-    'tools.title': 'Islamic Tools', 'tools.intro': 'Purpose-built calculators for worship and Islamic life', 'tools.free': 'Free',
+    'tools.title': 'Islamic Tools', 'tools.intro': 'Purpose-built calculators for worship and Islamic life',
     'tools.zakat': 'Zakat', 'tools.mirath': 'Mirath', 'tools.open': 'Open Calculator', 'tools.soon': 'More tools coming soon, insha\'Allah.',
     'tools.zakatDesc': 'Calculate your annual Zakat obligation across savings, gold, silver, investments, and business assets — with clear guidance on each category.',
     'tools.mirathDesc': 'Calculate Islamic inheritance shares for any estate according to the principles of Fara\'id — specifying heirs and getting a clear breakdown.',
@@ -241,11 +241,11 @@ bn: {
     'qibla.tip4': 'আপনার অবস্থানে চৌম্বক ও প্রকৃত উত্তরের পার্থক্য নিমাজি নিজেই সমন্বয় করে। তবুও ফোনের কম্পাস কয়েক ডিগ্রি ভুল হতে পারে; নিশ্চিত হতে না পারলে কাবার সাধারণ দিকে মুখ করাই যথেষ্ট।',
     'compass.0': 'উত্তর', 'compass.1': 'উত্তর-পূর্ব', 'compass.2': 'পূর্ব', 'compass.3': 'দক্ষিণ-পূর্ব', 'compass.4': 'দক্ষিণ', 'compass.5': 'দক্ষিণ-পশ্চিম', 'compass.6': 'পশ্চিম', 'compass.7': 'উত্তর-পশ্চিম',
 
-    'guide.more': 'আরও', 'guide.aboutSub': 'অ্যাপ সম্পর্কে, ওপেন সোর্স ও সহায়তা', 'guide.title': "গাইড", 'guide.back': "গাইড", 'guide.basics': 'নামাজের মূল বিষয়', 'guide.special': 'বিশেষ নামাজ', 'guide.situations': 'বিশেষ পরিস্থিতি', 'guide.tools': 'টুলস',
+    'guide.more': 'আরও', 'guide.aboutSub': 'অ্যাপ সম্পর্কে ও সহায়তা', 'guide.title': "গাইড", 'guide.back': "গাইড", 'guide.basics': 'নামাজের মূল বিষয়', 'guide.special': 'বিশেষ নামাজ', 'guide.situations': 'বিশেষ পরিস্থিতি', 'guide.tools': 'টুলস',
     'guide.qiblaSub': 'কাবার দিক খুঁজুন', 'guide.zakatSub': 'যাকাতের হিসাব করুন', 'guide.mirathSub': 'ইসলামি আইনে উত্তরাধিকার ভাগ করুন',
     'guide.englishNote': 'গাইডের বিষয়বস্তু আপাতত ইংরেজিতে।',
 
-    'tools.title': 'ইসলামিক টুলস', 'tools.intro': 'ইবাদত ও ইসলামি জীবনের জন্য তৈরি হিসাবযন্ত্র', 'tools.free': 'বিনামূল্যে',
+    'tools.title': 'ইসলামিক টুলস', 'tools.intro': 'ইবাদত ও ইসলামি জীবনের জন্য তৈরি হিসাবযন্ত্র',
     'tools.zakat': 'যাকাত', 'tools.mirath': 'মিরাস', 'tools.open': 'ক্যালকুলেটর খুলুন', 'tools.soon': 'আরও টুলস শীঘ্রই আসছে, ইনশাআল্লাহ।',
     'tools.zakatDesc': 'সঞ্চয়, সোনা, রুপা, বিনিয়োগ ও ব্যবসার সম্পদের ওপর বার্ষিক যাকাত হিসাব করুন — প্রতিটি খাতের স্পষ্ট নির্দেশনাসহ।',
     'tools.mirathDesc': 'ফারায়েজের নীতি অনুযায়ী যেকোনো সম্পত্তির ইসলামি উত্তরাধিকার ভাগ হিসাব করুন — উত্তরাধিকারী বেছে নিয়ে স্পষ্ট বণ্টন পান।',
@@ -363,11 +363,11 @@ ur: {
     'qibla.tip4': 'نمازی آپ کے مقام پر مقناطیسی اور حقیقی شمال کا فرق خود درست کرتا ہے۔ پھر بھی فون کا قطب نما چند درجے غلط ہو سکتا ہے؛ یقین نہ ہو تو کعبہ کی عمومی سمت کی طرف رخ کرنا کافی ہے۔',
     'compass.0': 'شمال', 'compass.1': 'شمال مشرق', 'compass.2': 'مشرق', 'compass.3': 'جنوب مشرق', 'compass.4': 'جنوب', 'compass.5': 'جنوب مغرب', 'compass.6': 'مغرب', 'compass.7': 'شمال مغرب',
 
-    'guide.more': 'مزید', 'guide.aboutSub': 'ایپ کے بارے میں، اوپن سورس اور تعاون', 'guide.title': "رہنمائی", 'guide.back': "رہنمائی", 'guide.basics': 'نماز کی بنیادی باتیں', 'guide.special': 'خاص نمازیں', 'guide.situations': 'خاص حالات', 'guide.tools': 'ٹولز',
+    'guide.more': 'مزید', 'guide.aboutSub': 'ایپ کے بارے میں اور تعاون', 'guide.title': "رہنمائی", 'guide.back': "رہنمائی", 'guide.basics': 'نماز کی بنیادی باتیں', 'guide.special': 'خاص نمازیں', 'guide.situations': 'خاص حالات', 'guide.tools': 'ٹولز',
     'guide.qiblaSub': 'کعبہ کی سمت معلوم کریں', 'guide.zakatSub': 'اپنی زکوٰۃ کا حساب کریں', 'guide.mirathSub': 'اسلامی قانون کے مطابق وراثت تقسیم کریں',
     'guide.englishNote': 'رہنمائی کا مواد فی الحال انگریزی میں ہے۔',
 
-    'tools.title': 'اسلامی ٹولز', 'tools.intro': 'عبادت اور اسلامی زندگی کے لیے خاص حساب کے آلات', 'tools.free': 'مفت',
+    'tools.title': 'اسلامی ٹولز', 'tools.intro': 'عبادت اور اسلامی زندگی کے لیے خاص حساب کے آلات',
     'tools.zakat': 'زکوٰۃ', 'tools.mirath': 'میراث', 'tools.open': 'کیلکولیٹر کھولیں', 'tools.soon': 'مزید ٹولز جلد آ رہے ہیں، ان شاء اللہ۔',
     'tools.zakatDesc': 'بچت، سونا، چاندی، سرمایہ کاری اور کاروباری اثاثوں پر سالانہ زکوٰۃ کا حساب کریں — ہر زمرے کی واضح رہنمائی کے ساتھ۔',
     'tools.mirathDesc': 'فرائض کے اصولوں کے مطابق کسی بھی ترکے کے اسلامی وراثتی حصوں کا حساب کریں — ورثاء منتخب کریں اور واضح تقسیم حاصل کریں۔',
@@ -485,11 +485,11 @@ ar: {
     'qibla.tip4': 'يصحّح نمازي الفرق بين الشمال المغناطيسي والحقيقي في موقعك. ومع ذلك قد تخطئ بوصلة الهاتف ببضع درجات، ويكفي التوجه إلى جهة الكعبة عند عدم التيقن.',
     'compass.0': 'شمال', 'compass.1': 'شمال شرق', 'compass.2': 'شرق', 'compass.3': 'جنوب شرق', 'compass.4': 'جنوب', 'compass.5': 'جنوب غرب', 'compass.6': 'غرب', 'compass.7': 'شمال غرب',
 
-    'guide.more': 'المزيد', 'guide.aboutSub': 'عن التطبيق والمصدر المفتوح والدعم', 'guide.title': "الدليل", 'guide.back': "الدليل", 'guide.basics': 'أساسيات الصلاة', 'guide.special': 'صلوات خاصة', 'guide.situations': 'حالات خاصة', 'guide.tools': 'الأدوات',
+    'guide.more': 'المزيد', 'guide.aboutSub': 'عن التطبيق والدعم', 'guide.title': "الدليل", 'guide.back': "الدليل", 'guide.basics': 'أساسيات الصلاة', 'guide.special': 'صلوات خاصة', 'guide.situations': 'حالات خاصة', 'guide.tools': 'الأدوات',
     'guide.qiblaSub': 'اعرف اتجاه الكعبة', 'guide.zakatSub': 'احسب زكاتك', 'guide.mirathSub': 'قسّم الميراث وفق الشريعة',
     'guide.englishNote': 'محتوى الدليل متاح بالإنجليزية حاليًا.',
 
-    'tools.title': 'أدوات إسلامية', 'tools.intro': 'حاسبات مخصّصة للعبادة والحياة الإسلامية', 'tools.free': 'مجاني',
+    'tools.title': 'أدوات إسلامية', 'tools.intro': 'حاسبات مخصّصة للعبادة والحياة الإسلامية',
     'tools.zakat': 'الزكاة', 'tools.mirath': 'الميراث', 'tools.open': 'افتح الحاسبة', 'tools.soon': 'المزيد من الأدوات قريبًا، إن شاء الله.',
     'tools.zakatDesc': 'احسب زكاتك السنوية على المدخرات والذهب والفضة والاستثمارات وعروض التجارة — مع إرشاد واضح لكل فئة.',
     'tools.mirathDesc': 'احسب أنصبة الميراث الشرعية لأي تركة وفق علم الفرائض — حدّد الورثة واحصل على توزيع واضح.',
@@ -607,11 +607,11 @@ id: {
     'qibla.tip4': 'Nimazi menyesuaikan selisih antara utara magnetik dan utara sejati di lokasi Anda. Kompas ponsel tetap bisa meleset beberapa derajat, dan menghadap ke arah Ka\'bah secara umum sudah cukup bila tidak yakin.',
     'compass.0': 'Utara', 'compass.1': 'Timur Laut', 'compass.2': 'Timur', 'compass.3': 'Tenggara', 'compass.4': 'Selatan', 'compass.5': 'Barat Daya', 'compass.6': 'Barat', 'compass.7': 'Barat Laut',
 
-    'guide.more': 'Lainnya', 'guide.aboutSub': 'Tentang aplikasi, sumber terbuka, dan dukungan', 'guide.title': "Panduan", 'guide.back': "Panduan", 'guide.basics': 'Dasar Salat', 'guide.special': 'Salat Khusus', 'guide.situations': 'Keadaan Khusus', 'guide.tools': 'Alat',
+    'guide.more': 'Lainnya', 'guide.aboutSub': 'Tentang aplikasi dan dukungan', 'guide.title': "Panduan", 'guide.back': "Panduan", 'guide.basics': 'Dasar Salat', 'guide.special': 'Salat Khusus', 'guide.situations': 'Keadaan Khusus', 'guide.tools': 'Alat',
     'guide.qiblaSub': 'Temukan arah Ka\'bah', 'guide.zakatSub': 'Hitung zakat Anda', 'guide.mirathSub': 'Bagi warisan menurut hukum Islam',
     'guide.englishNote': 'Isi panduan saat ini masih dalam bahasa Inggris.',
 
-    'tools.title': 'Alat Islami', 'tools.intro': 'Kalkulator khusus untuk ibadah dan kehidupan Islami', 'tools.free': 'Gratis',
+    'tools.title': 'Alat Islami', 'tools.intro': 'Kalkulator khusus untuk ibadah dan kehidupan Islami',
     'tools.zakat': 'Zakat', 'tools.mirath': 'Waris', 'tools.open': 'Buka Kalkulator', 'tools.soon': 'Alat lainnya segera hadir, insyaallah.',
     'tools.zakatDesc': 'Hitung kewajiban zakat tahunan atas tabungan, emas, perak, investasi, dan aset usaha — dengan panduan jelas untuk setiap kategori.',
     'tools.mirathDesc': 'Hitung bagian warisan Islam untuk harta apa pun sesuai ilmu faraid — tentukan ahli waris dan dapatkan rincian yang jelas.',

@@ -5117,39 +5117,6 @@ body.simple-mode .about-tool-name {
     color: #1d7245;
 }
 
-/* GitHub card */
-.about-card-github {
-    border-color: rgba(244, 213, 113, 0.35);
-}
-
-.about-github-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 14px;
-    padding: 10px 20px;
-    background: linear-gradient(135deg, #f4d571 0%, #e0c45c 100%);
-    color: #1a4d2e;
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-    box-shadow: 0 2px 12px rgba(244, 213, 113, 0.3);
-}
-
-.about-github-link:hover {
-    box-shadow: 0 4px 18px rgba(244, 213, 113, 0.5);
-    transform: translateY(-1px);
-}
-
-.about-github-icon {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-}
-
 .about-link-arrow {
     font-size: 16px !important;
 }
@@ -5267,16 +5234,6 @@ body.simple-mode .about-feature-icon {
     color: #1d7245;
 }
 
-body.ramadan-mode .about-github-link {
-    background: linear-gradient(135deg, #c8941e 0%, #a67a10 100%);
-    color: #fff8e7;
-}
-
-body.simple-mode .about-github-link {
-    background: linear-gradient(135deg, #1d7245 0%, #1d7245 100%);
-    color: #f1f5f2;
-}
-
 body.ramadan-mode .about-credit-label {
     color: rgba(60, 40, 5, 0.5);
 }
@@ -5291,14 +5248,6 @@ body.ramadan-mode .about-credit-link {
 
 body.simple-mode .about-credit-link {
     color: #1d7245;
-}
-
-body.ramadan-mode .about-card-github {
-    border-color: rgba(139, 105, 20, 0.35);
-}
-
-body.simple-mode .about-card-github {
-    border-color: rgba(29, 114, 69, 0.35);
 }
 
 body.ramadan-mode .about-card-support {
@@ -5320,10 +5269,6 @@ body.simple-mode .about-inline-link {
 /* ── Kids overrides ── */
 body.kids-mode .about-card-title {
     color: #ffffff;
-}
-
-body.kids-mode .about-github-link {
-    color: #1a3a5c;
 }
 
 body.kids-mode .about-credit-link {

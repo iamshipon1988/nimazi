@@ -1,7 +1,7 @@
 # Nimazi
 ### Your Muslim Prayer Companion
 
-A lightweight, open-source Islamic prayer time web app. Enter any city, postal code, or address and Nimazi will deliver accurate prayer times, play the Athan at each prayer, and guide you through how to pray — with no account, no ads, and no tracking.
+A lightweight Islamic prayer time web app. Enter any city, postal code, or address and Nimazi will deliver accurate prayer times, play the Athan at each prayer, and guide you through how to pray — with no account and no tracking.
 
 🌐 **Live at [nimazi.com](https://nimazi.com)**
 
@@ -71,7 +71,7 @@ nimazi/
 ├── guide.html          # Guide tab: prayer log, guide topics (guide.html#wudu, …), tools
 ├── qibla.html          # Qibla compass
 ├── tasbih.html         # Tasbih counter
-├── about.html          # About, credits, and GitHub link
+├── about.html          # About, credits, and support
 │
 ├── js/
 │   ├── theme.js        # Settings, calculation params, Ramadan detection, theme bootstrap
