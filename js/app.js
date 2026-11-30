@@ -100,21 +100,6 @@ function isSameDay(date1, date2) {
     return formatDateKey(date1) === formatDateKey(date2);
 }
 
-function parsePrayerTimeToday(prayerTimeString, baseDate = new Date()) {
-    const [hours, minutes] = prayerTimeString.split(':').map(Number);
-    if (!Number.isFinite(hours) || !Number.isFinite(minutes)) return null;
-
-    return new Date(
-        baseDate.getFullYear(),
-        baseDate.getMonth(),
-        baseDate.getDate(),
-        hours,
-        minutes,
-        0,
-        0
-    );
-}
-
 // ==================== CACHE MANAGEMENT FUNCTIONS ====================
 
 // Initialize cache from localStorage
@@ -1208,7 +1193,8 @@ function checkPrayerTime() {
 
         // Validate prayer time format before comparing
         if (!prayerTimeString || prayerTimeString.length < 4) continue;
-        const prayerDate = parsePrayerTimeToday(prayerTimeString, now);
+        // In the location's time zone, like the list and countdown (the phone may be set to another zone)
+        const prayerDate = parseTimeString(prayerTimeString, now);
         if (!prayerDate) continue;
 
         // Allow a short catch-up window in case iOS briefly suspends timers.
@@ -1702,7 +1688,7 @@ async function enableAlertsFromHome() {
     try {
         let result;
         if (usesNativeAlerts()) {
-            result = await NativeAlerts.enable(settings);
+            result = { next: await NativeAlerts.enable(settings) };
             settings.nativeAlerts = true;
         } else {
             result = await enablePushAlerts(settings);
@@ -1751,7 +1737,7 @@ renderAlertsHint();
         if (prayerTimesData && prayerTimesData[prayer]) {
             clearInterval(timer);
             const time = prayerTimesData[prayer].split(' ')[0];
-            const at = parsePrayerTimeToday(time, new Date());
+            const at = parseTimeString(time, new Date());
             // Only if the prayer started within the last 30 minutes
             if (at && Date.now() >= at.getTime() - 60 * 1000 && Date.now() - at.getTime() < 30 * 60 * 1000) {
                 lastAnnouncedPrayer = prayer;

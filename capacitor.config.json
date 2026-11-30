@@ -14,6 +14,9 @@
     "LocalNotifications": {
       "smallIcon": "ic_stat_nimazi",
       "iconColor": "#163A26"
+    },
+    "SystemBars": {
+      "style": "DARK"
     }
   }
 }

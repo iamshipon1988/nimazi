@@ -336,6 +336,20 @@ function initPullToRefresh() {
 
 initPullToRefresh();
 
+// ==================== ANDROID BACK BUTTON (store app) ====================
+// Back goes to the previous page or view (Guide and Quran use #links, which
+// are history entries too). On the first screen it sends the app to the
+// background instead of closing it, so a recitation keeps playing.
+
+(function handleAndroidBackButton() {
+    const App = IS_NATIVE_APP && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (!App) return;
+    App.addListener('backButton', ({ canGoBack }) => {
+        if (canGoBack) history.back();
+        else App.minimizeApp();
+    });
+})();
+
 // Register on every page so the app shell gets cached for offline use,
 // whichever page the user opens first.
 registerNimaziServiceWorker();

@@ -143,6 +143,13 @@ function applyThemeClass(theme, ramadan) {
     document.documentElement.style.backgroundColor = top;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', top);
+
+    // Store app: status bar icons light on the dark tops (green, kids), dark on the light ones
+    const bars = IS_NATIVE_APP && window.Capacitor.Plugins && window.Capacitor.Plugins.SystemBars;
+    if (bars) {
+        const darkTop = !cls || cls === 'kids-mode';
+        bars.setStyle({ style: darkTop ? 'DARK' : 'LIGHT' }).catch(() => {});
+    }
 }
 
 applyThemeClass(loadSettingsFromStorage().theme);

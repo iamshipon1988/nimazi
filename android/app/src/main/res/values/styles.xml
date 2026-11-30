@@ -13,6 +13,9 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Behind the status and navigation bars when the WebView is padded
+             clear of them (Android System WebView older than 140) -->
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
     </style>
 
 
