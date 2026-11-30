@@ -119,7 +119,7 @@ en: {
     'qibla.tip4': 'Nimazi adjusts for the difference between magnetic and true north where you are. Phone compasses can still be off by a few degrees, and facing the general direction of the Kaaba is enough when you can’t be certain.',
     'compass.0': 'N', 'compass.1': 'NE', 'compass.2': 'E', 'compass.3': 'SE', 'compass.4': 'S', 'compass.5': 'SW', 'compass.6': 'W', 'compass.7': 'NW',
 
-    'guide.title': "Explore", 'guide.back': "Explore", 'guide.basics': 'Prayer Basics', 'guide.special': 'Special Prayers', 'guide.situations': 'Situations', 'guide.tools': 'Tools',
+    'guide.more': 'More', 'guide.aboutSub': 'About the app, open source and support', 'guide.title': "Explore", 'guide.back': "Explore", 'guide.basics': 'Prayer Basics', 'guide.special': 'Special Prayers', 'guide.situations': 'Situations', 'guide.tools': 'Tools',
     'guide.qiblaSub': 'Find the direction of the Kaaba', 'guide.zakatSub': 'Calculate what you owe', 'guide.mirathSub': 'Split an inheritance by Islamic law',
     'guide.englishNote': '',
 
@@ -240,7 +240,7 @@ bn: {
     'qibla.tip4': 'আপনার অবস্থানে চৌম্বক ও প্রকৃত উত্তরের পার্থক্য নিমাজি নিজেই সমন্বয় করে। তবুও ফোনের কম্পাস কয়েক ডিগ্রি ভুল হতে পারে; নিশ্চিত হতে না পারলে কাবার সাধারণ দিকে মুখ করাই যথেষ্ট।',
     'compass.0': 'উত্তর', 'compass.1': 'উত্তর-পূর্ব', 'compass.2': 'পূর্ব', 'compass.3': 'দক্ষিণ-পূর্ব', 'compass.4': 'দক্ষিণ', 'compass.5': 'দক্ষিণ-পশ্চিম', 'compass.6': 'পশ্চিম', 'compass.7': 'উত্তর-পশ্চিম',
 
-    'guide.title': "অন্বেষণ", 'guide.back': "অন্বেষণ", 'guide.basics': 'নামাজের মূল বিষয়', 'guide.special': 'বিশেষ নামাজ', 'guide.situations': 'বিশেষ পরিস্থিতি', 'guide.tools': 'টুলস',
+    'guide.more': 'আরও', 'guide.aboutSub': 'অ্যাপ সম্পর্কে, ওপেন সোর্স ও সহায়তা', 'guide.title': "অন্বেষণ", 'guide.back': "অন্বেষণ", 'guide.basics': 'নামাজের মূল বিষয়', 'guide.special': 'বিশেষ নামাজ', 'guide.situations': 'বিশেষ পরিস্থিতি', 'guide.tools': 'টুলস',
     'guide.qiblaSub': 'কাবার দিক খুঁজুন', 'guide.zakatSub': 'যাকাতের হিসাব করুন', 'guide.mirathSub': 'ইসলামি আইনে উত্তরাধিকার ভাগ করুন',
     'guide.englishNote': 'গাইডের বিষয়বস্তু আপাতত ইংরেজিতে।',
 
@@ -361,7 +361,7 @@ ur: {
     'qibla.tip4': 'نمازی آپ کے مقام پر مقناطیسی اور حقیقی شمال کا فرق خود درست کرتا ہے۔ پھر بھی فون کا قطب نما چند درجے غلط ہو سکتا ہے؛ یقین نہ ہو تو کعبہ کی عمومی سمت کی طرف رخ کرنا کافی ہے۔',
     'compass.0': 'شمال', 'compass.1': 'شمال مشرق', 'compass.2': 'مشرق', 'compass.3': 'جنوب مشرق', 'compass.4': 'جنوب', 'compass.5': 'جنوب مغرب', 'compass.6': 'مغرب', 'compass.7': 'شمال مغرب',
 
-    'guide.title': "دریافت", 'guide.back': "دریافت", 'guide.basics': 'نماز کی بنیادی باتیں', 'guide.special': 'خاص نمازیں', 'guide.situations': 'خاص حالات', 'guide.tools': 'ٹولز',
+    'guide.more': 'مزید', 'guide.aboutSub': 'ایپ کے بارے میں، اوپن سورس اور تعاون', 'guide.title': "دریافت", 'guide.back': "دریافت", 'guide.basics': 'نماز کی بنیادی باتیں', 'guide.special': 'خاص نمازیں', 'guide.situations': 'خاص حالات', 'guide.tools': 'ٹولز',
     'guide.qiblaSub': 'کعبہ کی سمت معلوم کریں', 'guide.zakatSub': 'اپنی زکوٰۃ کا حساب کریں', 'guide.mirathSub': 'اسلامی قانون کے مطابق وراثت تقسیم کریں',
     'guide.englishNote': 'رہنمائی کا مواد فی الحال انگریزی میں ہے۔',
 
@@ -482,7 +482,7 @@ ar: {
     'qibla.tip4': 'يصحّح نمازي الفرق بين الشمال المغناطيسي والحقيقي في موقعك. ومع ذلك قد تخطئ بوصلة الهاتف ببضع درجات، ويكفي التوجه إلى جهة الكعبة عند عدم التيقن.',
     'compass.0': 'شمال', 'compass.1': 'شمال شرق', 'compass.2': 'شرق', 'compass.3': 'جنوب شرق', 'compass.4': 'جنوب', 'compass.5': 'جنوب غرب', 'compass.6': 'غرب', 'compass.7': 'شمال غرب',
 
-    'guide.title': "استكشف", 'guide.back': "استكشف", 'guide.basics': 'أساسيات الصلاة', 'guide.special': 'صلوات خاصة', 'guide.situations': 'حالات خاصة', 'guide.tools': 'الأدوات',
+    'guide.more': 'المزيد', 'guide.aboutSub': 'عن التطبيق والمصدر المفتوح والدعم', 'guide.title': "استكشف", 'guide.back': "استكشف", 'guide.basics': 'أساسيات الصلاة', 'guide.special': 'صلوات خاصة', 'guide.situations': 'حالات خاصة', 'guide.tools': 'الأدوات',
     'guide.qiblaSub': 'اعرف اتجاه الكعبة', 'guide.zakatSub': 'احسب زكاتك', 'guide.mirathSub': 'قسّم الميراث وفق الشريعة',
     'guide.englishNote': 'محتوى الدليل متاح بالإنجليزية حاليًا.',
 
@@ -603,7 +603,7 @@ id: {
     'qibla.tip4': 'Nimazi menyesuaikan selisih antara utara magnetik dan utara sejati di lokasi Anda. Kompas ponsel tetap bisa meleset beberapa derajat, dan menghadap ke arah Ka\'bah secara umum sudah cukup bila tidak yakin.',
     'compass.0': 'Utara', 'compass.1': 'Timur Laut', 'compass.2': 'Timur', 'compass.3': 'Tenggara', 'compass.4': 'Selatan', 'compass.5': 'Barat Daya', 'compass.6': 'Barat', 'compass.7': 'Barat Laut',
 
-    'guide.title': "Jelajahi", 'guide.back': "Jelajahi", 'guide.basics': 'Dasar Salat', 'guide.special': 'Salat Khusus', 'guide.situations': 'Keadaan Khusus', 'guide.tools': 'Alat',
+    'guide.more': 'Lainnya', 'guide.aboutSub': 'Tentang aplikasi, sumber terbuka, dan dukungan', 'guide.title': "Jelajahi", 'guide.back': "Jelajahi", 'guide.basics': 'Dasar Salat', 'guide.special': 'Salat Khusus', 'guide.situations': 'Keadaan Khusus', 'guide.tools': 'Alat',
     'guide.qiblaSub': 'Temukan arah Ka\'bah', 'guide.zakatSub': 'Hitung zakat Anda', 'guide.mirathSub': 'Bagi warisan menurut hukum Islam',
     'guide.englishNote': 'Isi panduan saat ini masih dalam bahasa Inggris.',
 

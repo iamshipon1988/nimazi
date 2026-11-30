@@ -7150,3 +7150,267 @@ body.simple-mode .prayer-log-cell { font-size: 14px; }
 @media (min-width: 769px) {
     .install-nudge { display: none !important; }
 }
+
+/* ============================================================
+   PRAYER POP-UP (index.html #prayerDetailsModal)
+   One clean card: name + time, a list of the parts of the prayer,
+   a short description and the "Mark as prayed" button. Colours come
+   from --pd-* tokens so each theme only sets the tokens. !important
+   is needed to beat the mobile "every element" theme rules.
+   ============================================================ */
+body .prayer-details-modal {
+    --pd-card:    #143c26;
+    --pd-text:    #ffffff;
+    --pd-muted:   rgba(255, 255, 255, 0.72);
+    --pd-accent:  #f4d571;
+    --pd-ink:     #143c26;
+    --pd-row:     rgba(255, 255, 255, 0.06);
+    --pd-row-hi:  rgba(244, 213, 113, 0.14);
+    --pd-line:    rgba(255, 255, 255, 0.12);
+    --pd-edge:    rgba(244, 213, 113, 0.35);
+    --pd-font:    'Inter', 'Source Sans 3', system-ui, sans-serif;
+    background: rgba(0, 0, 0, 0.55) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    padding: 16px;
+    box-sizing: border-box;
+}
+body.ramadan-mode .prayer-details-modal {
+    --pd-card: #fffdf8; --pd-text: #33290f; --pd-muted: #74602f; --pd-accent: #8b6914; --pd-ink: #ffffff;
+    --pd-row: rgba(212, 165, 74, 0.09); --pd-row-hi: rgba(139, 105, 20, 0.12); --pd-line: rgba(139, 105, 20, 0.16); --pd-edge: rgba(139, 105, 20, 0.25);
+}
+body.simple-mode .prayer-details-modal {
+    --pd-card: #ffffff; --pd-text: #14241b; --pd-muted: #3e5247; --pd-accent: #1b6b43; --pd-ink: #ffffff;
+    --pd-row: #f6f9f7; --pd-row-hi: #e3f1e8; --pd-line: #d3ded7; --pd-edge: #d3ded7;
+}
+body.kids-mode .prayer-details-modal {
+    --pd-card: #ffffff; --pd-text: #131313; --pd-muted: #555555; --pd-accent: #009B9E; --pd-ink: #ffffff;
+    --pd-row: #f5fbfb; --pd-row-hi: rgba(0, 155, 158, 0.12); --pd-line: #e6eeee; --pd-edge: transparent;
+}
+
+body .prayer-details-modal .prayer-details-content {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 400px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 24px;
+    background: var(--pd-card) !important;
+    color: var(--pd-text) !important;
+    border: 1px solid var(--pd-edge);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    text-align: start;
+    font-family: var(--pd-font);
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    animation: pdIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes pdIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body .prayer-details-modal .prayer-details-content { animation: none; }
+}
+body .prayer-details-modal .prayer-details-content * {
+    color: inherit;
+    text-shadow: none !important;
+}
+
+/* Close */
+body .prayer-details-modal .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    left: auto;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--pd-row) !important;
+    color: var(--pd-muted) !important;
+    transform: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+body .prayer-details-modal .modal-close:hover { background: var(--pd-line) !important; color: var(--pd-text) !important; transform: none; }
+body .prayer-details-modal .modal-close .material-icons { font-size: 20px !important; color: inherit; }
+[dir="rtl"] body .prayer-details-modal .modal-close { right: auto; left: 16px; }
+body .prayer-details-modal .modal-close:focus-visible { outline: 2px solid var(--pd-accent); outline-offset: 2px; }
+
+/* Name + time */
+body .prayer-details-modal .prayer-details-head {
+    padding-inline-end: 44px;   /* clear the close button */
+    margin-bottom: 20px;
+}
+body .prayer-details-modal .prayer-details-content h2 {
+    margin: 0;
+    font-family: var(--pd-font);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+    text-align: start;
+    color: var(--pd-text) !important;
+}
+body .prayer-details-modal .prayer-details-time {
+    margin: 4px 0 0;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+    opacity: 1;
+    color: var(--pd-muted) !important;
+}
+
+/* Parts of the prayer */
+body .prayer-details-modal .rakats-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 18px;
+    padding: 0;
+    background: transparent !important;
+    border: none;
+    text-align: start;
+}
+body .prayer-details-modal .rakat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--pd-row) !important;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 1;
+}
+body .prayer-details-modal .rakat-item.rakat-required {
+    background: var(--pd-row-hi) !important;
+    box-shadow: inset 3px 0 0 var(--pd-accent);
+}
+[dir="rtl"] body .prayer-details-modal .rakat-item.rakat-required { box-shadow: inset -3px 0 0 var(--pd-accent); }
+body .prayer-details-modal .rakat-item .rakat-type {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--pd-text) !important;
+}
+body .prayer-details-modal .rakat-item .rakat-tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+    color: var(--pd-muted) !important;
+    border: 1px solid var(--pd-line);
+}
+body .prayer-details-modal .rakat-item.rakat-required .rakat-tag {
+    color: var(--pd-ink) !important;
+    background: var(--pd-accent) !important;
+    border-color: var(--pd-accent);
+}
+body .prayer-details-modal .rakat-item .rakat-count {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--pd-muted) !important;
+}
+body .prayer-details-modal .rakat-item.rakat-required .rakat-count {
+    font-weight: 600;
+    color: var(--pd-text) !important;
+}
+
+/* Description */
+body .prayer-details-modal .prayer-description {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    text-align: start;
+    opacity: 1;
+    color: var(--pd-muted) !important;
+}
+
+/* Mark as prayed: full width under the text */
+body .prayer-details-modal .prayer-details-check {
+    display: flex;
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px 18px;
+    font-family: var(--pd-font);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border-radius: 14px;
+    border: 1.5px solid var(--pd-accent);
+    background: transparent !important;
+    color: var(--pd-text) !important;
+}
+body .prayer-details-modal .prayer-details-check[hidden] { display: none; }
+body .prayer-details-modal .prayer-details-check .material-icons { color: var(--pd-accent) !important; }
+body .prayer-details-modal .prayer-details-check.is-done { background: var(--pd-accent) !important; color: var(--pd-ink) !important; }
+body .prayer-details-modal .prayer-details-check.is-done * { color: var(--pd-ink) !important; }
+
+/* Bangla / Urdu / Arabic: Inter for Latin, the script font for the rest */
+html:is([lang="bn"], [lang="ur"], [lang="ar"]) body .prayer-details-modal .prayer-details-content :not(.material-icons) {
+    font-family: 'Inter', 'Source Sans 3', var(--lang-font), sans-serif !important;
+    letter-spacing: 0 !important;
+}
+
+/* ---------- Pull to refresh (installed app only, js/utils.js) ---------- */
+.pull-refresh {
+    --ptr-bg: #143c26; --ptr-fg: #f4d571;
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    left: 50%;
+    z-index: 1100;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transform: translate(-50%, -56px);
+    opacity: 0;
+    pointer-events: none;
+}
+body.ramadan-mode .pull-refresh { --ptr-bg: #ffffff; --ptr-fg: #8b6914; }
+body.simple-mode .pull-refresh  { --ptr-bg: #ffffff; --ptr-fg: #1b6b43; }
+body.kids-mode .pull-refresh    { --ptr-bg: #ffffff; --ptr-fg: #009B9E; }
+/* beats the mobile "every element is transparent" theme rule */
+html body div.pull-refresh:not(.x):not(.y) { background: var(--ptr-bg) !important; }
+.pull-refresh .material-icons { font-size: 24px !important; color: var(--ptr-fg) !important; transition: transform 0.15s ease; }
+.pull-refresh.is-ready .material-icons { transform: scale(1.15); }
+.pull-refresh.is-settling { transition: transform 0.25s ease, opacity 0.25s ease; }
+.pull-refresh.is-refreshing .material-icons { animation: ptrSpin 0.7s linear infinite; }
+@keyframes ptrSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    .pull-refresh.is-refreshing .material-icons { animation-duration: 2s; }
+}
+
+/* ---------- Phones: no false scroll, no stretched prayer list ----------
+   In a home-screen app on iOS, 100vh can be taller than what's visible,
+   which made a page that fits scroll a little (and showed a scrollbar).
+   On phones the page is now only as tall as its content; the body still
+   covers the screen (dvh = the visible height) so the background fills it.
+   The prayer list no longer stretches to fill the leftover space. */
+@media (max-width: 768px) {
+    html { height: auto; }
+    body { height: auto; min-height: 100vh; min-height: 100dvh; }
+    body .container { min-height: 0; }
+    body .prayer-grid { flex: none; }
+    /* Tasbih centres its counter in the screen, so it keeps a full-height page */
+    body.tasbihPage .container { min-height: 100vh; min-height: 100dvh; }
+}
+
+/* ---------- Tasbih beads icon in the navs (same size as the Material icons) ---------- */
+.nav-svg-icon { width: 22px; height: 22px; flex-shrink: 0; display: block; }
+body.simple-mode .bottom-nav-item .nav-svg-icon { width: 26px; height: 26px; }
+body svg.guide-svg-icon { width: 26px; height: 26px; display: block; }

@@ -1436,18 +1436,16 @@ function showPrayerDetails(prayerName, prayerTime) {
     if (!info) return;
 
     // Update modal content
-    document.getElementById('detailsPrayerName').textContent = `${info.icon} ${prayerLabel(prayerName)}`;
+    document.getElementById('detailsPrayerName').textContent = prayerLabel(prayerName);
     document.getElementById('detailsPrayerTime').textContent = formatTime(prayerTime);
 
-    // Build rakats info with required/optional distinction
-    const rakatsHtml = info.rakats.map(r => {
-        const requiredClass = r.required ? 'rakat-required' : 'rakat-optional';
-        const requiredLabel = ` (${t(r.required ? 'rakat.required' : 'rakat.optional')})`;
-        return `<div class="rakat-item ${requiredClass}">
-            <span class="rakat-type">${t('rakat.' + r.type)}${requiredLabel}:</span>
-            ${t('rakat.count', { n: formatNumber(r.count) })}
-        </div>`;
-    }).join('');
+    // One row per part of the prayer, in the order it is prayed
+    const rakatsHtml = info.rakats.map(r => `
+        <div class="rakat-item ${r.required ? 'rakat-required' : 'rakat-optional'}">
+            <span class="rakat-type">${t('rakat.' + r.type)}</span>
+            <span class="rakat-tag">${t(r.required ? 'rakat.required' : 'rakat.optional')}</span>
+            <span class="rakat-count">${t('rakat.count', { n: formatNumber(r.count) })}</span>
+        </div>`).join('');
     document.getElementById('rakatsInfo').innerHTML = rakatsHtml;
 
     // Set description

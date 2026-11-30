@@ -255,6 +255,85 @@ async function showPrayerNotification(title, options = {}) {
     }
 }
 
+// ==================== PULL TO REFRESH ====================
+// Pull down from the top of the page and let go to reload it. Only in the
+// installed app: in a browser tab, Safari and Chrome already do this.
+
+function initPullToRefresh() {
+    if (!isStandaloneDisplayMode() || !('ontouchstart' in window)) return;
+
+    const THRESHOLD = 70;   // px (after resistance) needed to refresh
+    const MAX = 110;
+    const el = document.createElement('div');
+    el.className = 'pull-refresh';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<span class="material-icons">refresh</span>';
+    document.body.appendChild(el);
+
+    let startY = null;
+    let pull = 0;
+    let busy = false;
+
+    const atTop = (target) => {
+        if ((document.scrollingElement?.scrollTop || 0) > 0 || document.body.scrollTop > 0 || window.scrollY > 0) return false;
+        for (let n = target; n && n !== document.body; n = n.parentElement) {
+            if (n.scrollTop > 0) return false;   // inside a scrolled list or pop-up
+        }
+        return true;
+    };
+    const blocked = (target) =>
+        target.closest('[data-no-pull-refresh], input, select, textarea, [contenteditable="true"]') ||
+        document.querySelector('[class*="modal"].show');
+
+    const render = () => {
+        const progress = Math.min(pull / THRESHOLD, 1);
+        el.style.transform = `translate(-50%, ${pull - 56}px) rotate(${pull * 3}deg)`;
+        el.style.opacity = String(progress);
+        el.classList.toggle('is-ready', pull >= THRESHOLD);
+    };
+    const reset = () => {
+        startY = null;
+        pull = 0;
+        el.classList.add('is-settling');
+        el.style.transform = '';
+        el.style.opacity = '';
+        el.classList.remove('is-ready');
+        setTimeout(() => el.classList.remove('is-settling'), 250);
+    };
+
+    document.addEventListener('touchstart', (e) => {
+        if (busy || e.touches.length !== 1 || blocked(e.target) || !atTop(e.target)) return;
+        startY = e.touches[0].clientY;
+        pull = 0;
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+        if (startY === null) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy <= 0 && pull === 0) { startY = null; return; }   // scrolling up, not pulling
+        pull = Math.min(Math.max(dy, 0) * 0.5, MAX);            // resistance
+        render();
+    }, { passive: true });
+
+    const end = () => {
+        if (startY === null) return;
+        if (pull >= THRESHOLD) {
+            busy = true;
+            el.classList.add('is-refreshing');
+            el.style.transform = `translate(-50%, ${THRESHOLD - 56}px)`;
+            el.style.opacity = '1';
+            if (navigator.vibrate) navigator.vibrate(10);
+            setTimeout(() => location.reload(), 150);
+        } else {
+            reset();
+        }
+    };
+    document.addEventListener('touchend', end, { passive: true });
+    document.addEventListener('touchcancel', reset, { passive: true });
+}
+
+initPullToRefresh();
+
 // Register on every page so the app shell gets cached for offline use,
 // whichever page the user opens first.
 registerNimaziServiceWorker();
