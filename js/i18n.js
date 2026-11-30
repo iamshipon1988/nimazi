@@ -21,9 +21,9 @@ const LANGUAGES = {
 const I18N = {
 // ------------------------------------------------------------ English
 en: {
-    'nav.prayer': 'Prayer', 'nav.guide': "Explore", 'nav.qibla': 'Qibla', 'nav.settings': 'Settings', 'nav.tools': 'Tools', 'nav.about': 'About',
+    'nav.prayer': 'Prayer', 'nav.guide': "Guide", 'nav.qibla': 'Qibla', 'nav.settings': 'Settings', 'nav.tools': 'Tools', 'nav.about': 'About',
     'nav.prayerTimes': 'Prayer Times', 'nav.qiblaCompass': 'Qibla Compass', 'nav.moreTools': 'More Tools',
-    'title.home': 'Nimazi - Prayer Companion', 'title.settings': 'Settings - Nimazi', 'title.guide': "Explore - Nimazi", 'title.qibla': 'Qibla - Nimazi', 'title.tools': 'Islamic Tools - Nimazi', 'title.about': 'About - Nimazi',
+    'title.home': 'Nimazi - Prayer Companion', 'title.settings': 'Settings - Nimazi', 'title.guide': "Guide - Nimazi", 'title.qibla': 'Qibla - Nimazi', 'title.tools': 'Islamic Tools - Nimazi', 'title.about': 'About - Nimazi',
 
     'prayer.Fajr': 'Fajr', 'prayer.Dhuhr': 'Dhuhr', 'prayer.Asr': 'Asr', 'prayer.Maghrib': 'Maghrib', 'prayer.Isha': 'Isha',
     'prayer.Imsak': 'Sehri', 'prayer.Sunrise': 'Sunrise', 'prayer.Sunset': 'Sunset',
@@ -119,7 +119,7 @@ en: {
     'qibla.tip4': 'Nimazi adjusts for the difference between magnetic and true north where you are. Phone compasses can still be off by a few degrees, and facing the general direction of the Kaaba is enough when you can’t be certain.',
     'compass.0': 'N', 'compass.1': 'NE', 'compass.2': 'E', 'compass.3': 'SE', 'compass.4': 'S', 'compass.5': 'SW', 'compass.6': 'W', 'compass.7': 'NW',
 
-    'guide.more': 'More', 'guide.aboutSub': 'About the app, open source and support', 'guide.title': "Explore", 'guide.back': "Explore", 'guide.basics': 'Prayer Basics', 'guide.special': 'Special Prayers', 'guide.situations': 'Situations', 'guide.tools': 'Tools',
+    'guide.more': 'More', 'guide.aboutSub': 'About the app, open source and support', 'guide.title': "Guide", 'guide.back': "Guide", 'guide.basics': 'Prayer Basics', 'guide.special': 'Special Prayers', 'guide.situations': 'Situations', 'guide.tools': 'Tools',
     'guide.qiblaSub': 'Find the direction of the Kaaba', 'guide.zakatSub': 'Calculate what you owe', 'guide.mirathSub': 'Split an inheritance by Islamic law',
     'guide.englishNote': '',
 
@@ -142,9 +142,9 @@ en: {
 
 // ------------------------------------------------------------ বাংলা (Bangla)
 bn: {
-    'nav.prayer': 'নামাজ', 'nav.guide': "অন্বেষণ", 'nav.qibla': 'কিবলা', 'nav.settings': 'সেটিংস', 'nav.tools': 'টুলস', 'nav.about': 'পরিচিতি',
+    'nav.prayer': 'নামাজ', 'nav.guide': "গাইড", 'nav.qibla': 'কিবলা', 'nav.settings': 'সেটিংস', 'nav.tools': 'টুলস', 'nav.about': 'পরিচিতি',
     'nav.prayerTimes': 'নামাজের সময়', 'nav.qiblaCompass': 'কিবলা কম্পাস', 'nav.moreTools': 'আরও টুলস',
-    'title.home': 'নিমাজি - নামাজের সঙ্গী', 'title.settings': 'সেটিংস - নিমাজি', 'title.guide': "অন্বেষণ - নিমাজি", 'title.qibla': 'কিবলা - নিমাজি', 'title.tools': 'ইসলামিক টুলস - নিমাজি', 'title.about': 'পরিচিতি - নিমাজি',
+    'title.home': 'নিমাজি - নামাজের সঙ্গী', 'title.settings': 'সেটিংস - নিমাজি', 'title.guide': "গাইড - নিমাজি", 'title.qibla': 'কিবলা - নিমাজি', 'title.tools': 'ইসলামিক টুলস - নিমাজি', 'title.about': 'পরিচিতি - নিমাজি',
 
     'prayer.Fajr': 'ফজর', 'prayer.Dhuhr': 'যোহর', 'prayer.Asr': 'আসর', 'prayer.Maghrib': 'মাগরিব', 'prayer.Isha': 'এশা',
     'prayer.Imsak': 'সেহরি', 'prayer.Sunrise': 'সূর্যোদয়', 'prayer.Sunset': 'সূর্যাস্ত',
@@ -240,7 +240,7 @@ bn: {
     'qibla.tip4': 'আপনার অবস্থানে চৌম্বক ও প্রকৃত উত্তরের পার্থক্য নিমাজি নিজেই সমন্বয় করে। তবুও ফোনের কম্পাস কয়েক ডিগ্রি ভুল হতে পারে; নিশ্চিত হতে না পারলে কাবার সাধারণ দিকে মুখ করাই যথেষ্ট।',
     'compass.0': 'উত্তর', 'compass.1': 'উত্তর-পূর্ব', 'compass.2': 'পূর্ব', 'compass.3': 'দক্ষিণ-পূর্ব', 'compass.4': 'দক্ষিণ', 'compass.5': 'দক্ষিণ-পশ্চিম', 'compass.6': 'পশ্চিম', 'compass.7': 'উত্তর-পশ্চিম',
 
-    'guide.more': 'আরও', 'guide.aboutSub': 'অ্যাপ সম্পর্কে, ওপেন সোর্স ও সহায়তা', 'guide.title': "অন্বেষণ", 'guide.back': "অন্বেষণ", 'guide.basics': 'নামাজের মূল বিষয়', 'guide.special': 'বিশেষ নামাজ', 'guide.situations': 'বিশেষ পরিস্থিতি', 'guide.tools': 'টুলস',
+    'guide.more': 'আরও', 'guide.aboutSub': 'অ্যাপ সম্পর্কে, ওপেন সোর্স ও সহায়তা', 'guide.title': "গাইড", 'guide.back': "গাইড", 'guide.basics': 'নামাজের মূল বিষয়', 'guide.special': 'বিশেষ নামাজ', 'guide.situations': 'বিশেষ পরিস্থিতি', 'guide.tools': 'টুলস',
     'guide.qiblaSub': 'কাবার দিক খুঁজুন', 'guide.zakatSub': 'যাকাতের হিসাব করুন', 'guide.mirathSub': 'ইসলামি আইনে উত্তরাধিকার ভাগ করুন',
     'guide.englishNote': 'গাইডের বিষয়বস্তু আপাতত ইংরেজিতে।',
 
@@ -263,9 +263,9 @@ bn: {
 
 // ------------------------------------------------------------ اردو (Urdu)
 ur: {
-    'nav.prayer': 'نماز', 'nav.guide': "دریافت", 'nav.qibla': 'قبلہ', 'nav.settings': 'ترتیبات', 'nav.tools': 'ٹولز', 'nav.about': 'تعارف',
+    'nav.prayer': 'نماز', 'nav.guide': "رہنمائی", 'nav.qibla': 'قبلہ', 'nav.settings': 'ترتیبات', 'nav.tools': 'ٹولز', 'nav.about': 'تعارف',
     'nav.prayerTimes': 'نماز کے اوقات', 'nav.qiblaCompass': 'قبلہ نما', 'nav.moreTools': 'مزید ٹولز',
-    'title.home': 'نمازی - نماز کا ساتھی', 'title.settings': 'ترتیبات - نمازی', 'title.guide': "دریافت - نمازی", 'title.qibla': 'قبلہ - نمازی', 'title.tools': 'اسلامی ٹولز - نمازی', 'title.about': 'تعارف - نمازی',
+    'title.home': 'نمازی - نماز کا ساتھی', 'title.settings': 'ترتیبات - نمازی', 'title.guide': "رہنمائی - نمازی", 'title.qibla': 'قبلہ - نمازی', 'title.tools': 'اسلامی ٹولز - نمازی', 'title.about': 'تعارف - نمازی',
 
     'prayer.Fajr': 'فجر', 'prayer.Dhuhr': 'ظہر', 'prayer.Asr': 'عصر', 'prayer.Maghrib': 'مغرب', 'prayer.Isha': 'عشاء',
     'prayer.Imsak': 'سحری', 'prayer.Sunrise': 'طلوعِ آفتاب', 'prayer.Sunset': 'غروبِ آفتاب',
@@ -361,7 +361,7 @@ ur: {
     'qibla.tip4': 'نمازی آپ کے مقام پر مقناطیسی اور حقیقی شمال کا فرق خود درست کرتا ہے۔ پھر بھی فون کا قطب نما چند درجے غلط ہو سکتا ہے؛ یقین نہ ہو تو کعبہ کی عمومی سمت کی طرف رخ کرنا کافی ہے۔',
     'compass.0': 'شمال', 'compass.1': 'شمال مشرق', 'compass.2': 'مشرق', 'compass.3': 'جنوب مشرق', 'compass.4': 'جنوب', 'compass.5': 'جنوب مغرب', 'compass.6': 'مغرب', 'compass.7': 'شمال مغرب',
 
-    'guide.more': 'مزید', 'guide.aboutSub': 'ایپ کے بارے میں، اوپن سورس اور تعاون', 'guide.title': "دریافت", 'guide.back': "دریافت", 'guide.basics': 'نماز کی بنیادی باتیں', 'guide.special': 'خاص نمازیں', 'guide.situations': 'خاص حالات', 'guide.tools': 'ٹولز',
+    'guide.more': 'مزید', 'guide.aboutSub': 'ایپ کے بارے میں، اوپن سورس اور تعاون', 'guide.title': "رہنمائی", 'guide.back': "رہنمائی", 'guide.basics': 'نماز کی بنیادی باتیں', 'guide.special': 'خاص نمازیں', 'guide.situations': 'خاص حالات', 'guide.tools': 'ٹولز',
     'guide.qiblaSub': 'کعبہ کی سمت معلوم کریں', 'guide.zakatSub': 'اپنی زکوٰۃ کا حساب کریں', 'guide.mirathSub': 'اسلامی قانون کے مطابق وراثت تقسیم کریں',
     'guide.englishNote': 'رہنمائی کا مواد فی الحال انگریزی میں ہے۔',
 
@@ -384,9 +384,9 @@ ur: {
 
 // ------------------------------------------------------------ العربية (Arabic)
 ar: {
-    'nav.prayer': 'الصلاة', 'nav.guide': "استكشف", 'nav.qibla': 'القبلة', 'nav.settings': 'الإعدادات', 'nav.tools': 'الأدوات', 'nav.about': 'حول',
+    'nav.prayer': 'الصلاة', 'nav.guide': "الدليل", 'nav.qibla': 'القبلة', 'nav.settings': 'الإعدادات', 'nav.tools': 'الأدوات', 'nav.about': 'حول',
     'nav.prayerTimes': 'أوقات الصلاة', 'nav.qiblaCompass': 'بوصلة القبلة', 'nav.moreTools': 'أدوات أخرى',
-    'title.home': 'نمازي - رفيق الصلاة', 'title.settings': 'الإعدادات - نمازي', 'title.guide': "استكشف - نمازي", 'title.qibla': 'القبلة - نمازي', 'title.tools': 'أدوات إسلامية - نمازي', 'title.about': 'حول - نمازي',
+    'title.home': 'نمازي - رفيق الصلاة', 'title.settings': 'الإعدادات - نمازي', 'title.guide': "الدليل - نمازي", 'title.qibla': 'القبلة - نمازي', 'title.tools': 'أدوات إسلامية - نمازي', 'title.about': 'حول - نمازي',
 
     'prayer.Fajr': 'الفجر', 'prayer.Dhuhr': 'الظهر', 'prayer.Asr': 'العصر', 'prayer.Maghrib': 'المغرب', 'prayer.Isha': 'العشاء',
     'prayer.Imsak': 'السحور', 'prayer.Sunrise': 'الشروق', 'prayer.Sunset': 'الغروب',
@@ -482,7 +482,7 @@ ar: {
     'qibla.tip4': 'يصحّح نمازي الفرق بين الشمال المغناطيسي والحقيقي في موقعك. ومع ذلك قد تخطئ بوصلة الهاتف ببضع درجات، ويكفي التوجه إلى جهة الكعبة عند عدم التيقن.',
     'compass.0': 'شمال', 'compass.1': 'شمال شرق', 'compass.2': 'شرق', 'compass.3': 'جنوب شرق', 'compass.4': 'جنوب', 'compass.5': 'جنوب غرب', 'compass.6': 'غرب', 'compass.7': 'شمال غرب',
 
-    'guide.more': 'المزيد', 'guide.aboutSub': 'عن التطبيق والمصدر المفتوح والدعم', 'guide.title': "استكشف", 'guide.back': "استكشف", 'guide.basics': 'أساسيات الصلاة', 'guide.special': 'صلوات خاصة', 'guide.situations': 'حالات خاصة', 'guide.tools': 'الأدوات',
+    'guide.more': 'المزيد', 'guide.aboutSub': 'عن التطبيق والمصدر المفتوح والدعم', 'guide.title': "الدليل", 'guide.back': "الدليل", 'guide.basics': 'أساسيات الصلاة', 'guide.special': 'صلوات خاصة', 'guide.situations': 'حالات خاصة', 'guide.tools': 'الأدوات',
     'guide.qiblaSub': 'اعرف اتجاه الكعبة', 'guide.zakatSub': 'احسب زكاتك', 'guide.mirathSub': 'قسّم الميراث وفق الشريعة',
     'guide.englishNote': 'محتوى الدليل متاح بالإنجليزية حاليًا.',
 
@@ -505,9 +505,9 @@ ar: {
 
 // ------------------------------------------------------------ Bahasa Indonesia
 id: {
-    'nav.prayer': 'Salat', 'nav.guide': "Jelajahi", 'nav.qibla': 'Kiblat', 'nav.settings': 'Pengaturan', 'nav.tools': 'Alat', 'nav.about': 'Tentang',
+    'nav.prayer': 'Salat', 'nav.guide': "Panduan", 'nav.qibla': 'Kiblat', 'nav.settings': 'Pengaturan', 'nav.tools': 'Alat', 'nav.about': 'Tentang',
     'nav.prayerTimes': 'Waktu Salat', 'nav.qiblaCompass': 'Kompas Kiblat', 'nav.moreTools': 'Alat Lainnya',
-    'title.home': 'Nimazi - Teman Salat', 'title.settings': 'Pengaturan - Nimazi', 'title.guide': "Jelajahi - Nimazi", 'title.qibla': 'Kiblat - Nimazi', 'title.tools': 'Alat Islami - Nimazi', 'title.about': 'Tentang - Nimazi',
+    'title.home': 'Nimazi - Teman Salat', 'title.settings': 'Pengaturan - Nimazi', 'title.guide': "Panduan - Nimazi", 'title.qibla': 'Kiblat - Nimazi', 'title.tools': 'Alat Islami - Nimazi', 'title.about': 'Tentang - Nimazi',
 
     'prayer.Fajr': 'Subuh', 'prayer.Dhuhr': 'Zuhur', 'prayer.Asr': 'Asar', 'prayer.Maghrib': 'Magrib', 'prayer.Isha': 'Isya',
     'prayer.Imsak': 'Imsak', 'prayer.Sunrise': 'Terbit', 'prayer.Sunset': 'Terbenam',
@@ -603,7 +603,7 @@ id: {
     'qibla.tip4': 'Nimazi menyesuaikan selisih antara utara magnetik dan utara sejati di lokasi Anda. Kompas ponsel tetap bisa meleset beberapa derajat, dan menghadap ke arah Ka\'bah secara umum sudah cukup bila tidak yakin.',
     'compass.0': 'Utara', 'compass.1': 'Timur Laut', 'compass.2': 'Timur', 'compass.3': 'Tenggara', 'compass.4': 'Selatan', 'compass.5': 'Barat Daya', 'compass.6': 'Barat', 'compass.7': 'Barat Laut',
 
-    'guide.more': 'Lainnya', 'guide.aboutSub': 'Tentang aplikasi, sumber terbuka, dan dukungan', 'guide.title': "Jelajahi", 'guide.back': "Jelajahi", 'guide.basics': 'Dasar Salat', 'guide.special': 'Salat Khusus', 'guide.situations': 'Keadaan Khusus', 'guide.tools': 'Alat',
+    'guide.more': 'Lainnya', 'guide.aboutSub': 'Tentang aplikasi, sumber terbuka, dan dukungan', 'guide.title': "Panduan", 'guide.back': "Panduan", 'guide.basics': 'Dasar Salat', 'guide.special': 'Salat Khusus', 'guide.situations': 'Keadaan Khusus', 'guide.tools': 'Alat',
     'guide.qiblaSub': 'Temukan arah Ka\'bah', 'guide.zakatSub': 'Hitung zakat Anda', 'guide.mirathSub': 'Bagi warisan menurut hukum Islam',
     'guide.englishNote': 'Isi panduan saat ini masih dalam bahasa Inggris.',
 

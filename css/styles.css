@@ -20,7 +20,7 @@
 body, html {
     width: 100%;
     height: 100vh;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     color: #fff;
     overflow-x: hidden;
     overflow-y: auto;
@@ -306,7 +306,7 @@ body.kids-mode {
     background-size: cover;
     background-position: center bottom;
     background-attachment: fixed;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     color: #131313;
 }
 
@@ -349,7 +349,7 @@ body.kids-mode .current-time {
         3px -3px 0px #FFF,
         -3px 3px 0px #FFF,
         0 0 15px rgba(255, 255, 255, 0.9);
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-weight: 900;
     font-size: 56px;
     letter-spacing: 3px;
@@ -718,7 +718,7 @@ body.kids-mode .preview-athan-button:hover {
 }
 
 .current-time {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 52px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -1433,7 +1433,7 @@ body.simple-mode .date-nav-button.pressing {
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
 }
 
 /* Responsive */
@@ -2757,7 +2757,7 @@ body.simple-mode .date-nav-button.pressing {
         text-decoration: none;
         padding: 6px 8px;
         transition: color 0.15s ease;
-        font-family: 'Source Sans 3', sans-serif;
+        font-family: 'Inter', system-ui, sans-serif;
         position: relative;
     }
 
@@ -2981,7 +2981,7 @@ body.simple-mode .date-nav-button.pressing {
     border-radius: 8px;
     cursor: pointer;
     font-weight: 600;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .action-btn-primary {
@@ -3169,7 +3169,7 @@ body.simple-mode .prayer-modal-info {
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
 }
 
 .prayer-modal-button:hover {
@@ -3569,14 +3569,14 @@ body.kids-mode .detect-location-button:hover {
 }
 
 .suggestion-primary {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 14px;
     font-weight: 500;
     color: #ffffff;
 }
 
 .suggestion-secondary {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 12px;
     color: rgba(255, 255, 255, 0.5);
     margin-top: 2px;
@@ -3662,7 +3662,7 @@ body.kids-mode .suggestion-secondary {
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.1);
     color: #fff;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     transition: all 0.3s ease;
 }
 
@@ -3719,7 +3719,7 @@ body.simple-mode .form-group select:focus {
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     border: 2px solid rgba(244, 213, 113, 0.5);
     background: linear-gradient(135deg, rgba(244, 213, 113, 0.2) 0%, rgba(224, 196, 92, 0.2) 100%);
     color: #f4d571;
@@ -3772,7 +3772,7 @@ body.kids-mode .preview-athan-button:hover {
 
 .settings-help-text {
     margin-top: 10px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 13px;
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.78);
@@ -3799,7 +3799,7 @@ body.kids-mode .settings-help-text {
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     border: none;
 }
 
@@ -3916,7 +3916,7 @@ body.simple-mode .settings-copyright a {
 }
 
 .guide-page-title {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 24px;
     font-weight: 700;
     color: #ffffff;
@@ -3987,7 +3987,7 @@ body.simple-mode .settings-copyright a {
 }
 
 .guide-section-title {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 19px;
     font-weight: 600;
     color: #f4d571;
@@ -3997,7 +3997,7 @@ body.simple-mode .settings-copyright a {
 .guide-section-subtitle {
     font-size: 14px;
     color: rgba(255, 255, 255, 0.6);
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
 }
 
 .guide-chevron {
@@ -4015,7 +4015,7 @@ body.simple-mode .settings-copyright a {
 
 /* Intro paragraph */
 .guide-intro {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 16px;
     line-height: 1.75;
     color: rgba(255, 255, 255, 0.85);
@@ -4028,7 +4028,7 @@ body.simple-mode .settings-copyright a {
 
 /* Sub-section heading */
 .guide-sub-heading {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 13px;
     font-weight: 700;
     color: #f4d571;
@@ -4063,7 +4063,7 @@ body.simple-mode .settings-copyright a {
     font-size: 13px;
     flex-shrink: 0;
     margin-top: 1px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
 }
 
 .guide-step-content {
@@ -4072,7 +4072,7 @@ body.simple-mode .settings-copyright a {
 
 .guide-step-content strong {
     display: block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 16px;
     font-weight: 600;
     color: #ffffff;
@@ -4080,7 +4080,7 @@ body.simple-mode .settings-copyright a {
 }
 
 .guide-step-content p {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 15px;
     line-height: 1.7;
     color: rgba(255, 255, 255, 0.78);
@@ -4115,7 +4115,7 @@ body.simple-mode .settings-copyright a {
 }
 
 .guide-point p {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 15px;
     line-height: 1.7;
     color: rgba(255, 255, 255, 0.85);
@@ -4142,7 +4142,7 @@ body.simple-mode .settings-copyright a {
 }
 
 .guide-note p {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 13px;
     line-height: 1.7;
     color: rgba(255, 255, 255, 0.78);
@@ -4160,7 +4160,7 @@ body.simple-mode .settings-copyright a {
 .guide-table {
     width: 100%;
     border-collapse: collapse;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 13px;
 }
 
@@ -4225,12 +4225,12 @@ body.simple-mode .settings-copyright a {
     padding: 3px 10px;
     border-radius: 20px;
     margin-bottom: 8px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     letter-spacing: 0.3px;
 }
 
 .guide-eid-type p {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 13px;
     line-height: 1.65;
     color: rgba(255, 255, 255, 0.78);
@@ -4951,7 +4951,7 @@ body.aboutPage .bismillah {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 18px;
     font-weight: 700;
     color: #f4d571;
@@ -4965,7 +4965,7 @@ body.aboutPage .bismillah {
 }
 
 .about-body {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 15px;
     line-height: 1.75;
     color: rgba(255, 255, 255, 0.85);
@@ -5005,7 +5005,7 @@ body.aboutPage .bismillah {
 
 .about-feature-list li strong {
     display: block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 15px;
     font-weight: 600;
     color: #ffffff;
@@ -5013,7 +5013,7 @@ body.aboutPage .bismillah {
 }
 
 .about-feature-list li p {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 14px;
     line-height: 1.65;
     color: rgba(255, 255, 255, 0.72);
@@ -5130,7 +5130,7 @@ body.simple-mode .about-tool-name {
     padding: 10px 20px;
     background: linear-gradient(135deg, #f4d571 0%, #e0c45c 100%);
     color: #1a4d2e;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 14px;
     font-weight: 700;
     border-radius: 8px;
@@ -5187,7 +5187,7 @@ body.simple-mode .about-tool-name {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 15px;
 }
 
@@ -5434,7 +5434,7 @@ body.simple-mode .settings-page-card {
         border: none;
         cursor: pointer;
         transition: color 0.2s ease, background 0.2s ease;
-        font-family: 'Source Sans 3', sans-serif;
+        font-family: 'Inter', system-ui, sans-serif;
     }
 
     .side-nav-item:hover,
@@ -5478,7 +5478,7 @@ body.simple-mode .settings-page-card {
         color: #ffffff;
         font-size: 12px;
         font-weight: 500;
-        font-family: 'Source Sans 3', sans-serif;
+        font-family: 'Inter', system-ui, sans-serif;
         padding: 5px 10px;
         border-radius: 6px;
         white-space: nowrap;
@@ -5644,7 +5644,7 @@ body.simple-mode .settings-page-card {
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.1);
     color: #fff;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
     outline: none;
 }
@@ -5696,7 +5696,7 @@ body.simple-mode .settings-page-card {
     background: linear-gradient(135deg, #f4d571 0%, #e0c45c 100%);
     color: #1a4d2e;
     cursor: pointer;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     margin-top: 4px;
 }
@@ -5991,7 +5991,7 @@ body .qibla-ticks line { stroke: var(--ui-muted); stroke-width: 0.8; opacity: 0.
 body .qibla-ticks line.major { stroke-width: 1.6; opacity: 1; }
 
 body .qibla-cardinal {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 13px;
     font-weight: 700;
     text-anchor: middle;
@@ -6031,7 +6031,7 @@ body .qibla-button {
     max-width: 320px;
     margin: 0 auto 16px;
     padding: 14px 20px;
-    font: 700 16px 'Source Sans 3', sans-serif;
+    font: 700 16px 'Inter', system-ui, sans-serif;
     color: var(--ui-accent-ink);
     background: var(--ui-accent);
     border: none;
@@ -6108,7 +6108,7 @@ body .qibla-link-button {
     background: none;
     border: none;
     padding: 6px;
-    font: 700 14px 'Source Sans 3', sans-serif;
+    font: 700 14px 'Inter', system-ui, sans-serif;
     color: var(--ui-accent);
     cursor: pointer;
     text-decoration: underline;
@@ -6573,7 +6573,7 @@ body .adjust-btn {
     border: 1.5px solid var(--ui-border);
     background: var(--ui-surface-2);
     color: var(--ui-text);
-    font: 600 22px/1 'Source Sans 3', sans-serif;
+    font: 600 22px/1 'Inter', system-ui, sans-serif;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
@@ -6746,7 +6746,7 @@ body .alerts-hint-text { flex: 1; }
 body .alerts-hint-action {
     flex-shrink: 0;
     padding: 6px 12px;
-    font: 700 14px 'Source Sans 3', sans-serif;
+    font: 700 14px 'Inter', system-ui, sans-serif;
     color: var(--ui-accent-ink);
     background: var(--ui-accent);
     border: none;
@@ -6787,7 +6787,7 @@ body .toast {
     transform: translate(-50%, 12px);
     max-width: min(92vw, 420px);
     padding: 10px 16px;
-    font: 600 14px/1.4 'Source Sans 3', sans-serif;
+    font: 600 14px/1.4 'Inter', system-ui, sans-serif;
     text-align: center;
     color: #ffffff;
     background: rgba(20, 30, 24, 0.92);
@@ -6808,10 +6808,10 @@ body.simple-mode .toast { font-size: 16px; }
    LANGUAGES — fonts and right-to-left (see js/i18n.js)
    ============================================================ */
 
-/* Bangla / Urdu / Arabic: Latin text keeps Source Sans 3; the script
+/* Bangla / Urdu / Arabic: Latin text uses Inter; the script
    font fills in the rest. Icons, Bismillah and Quranic Arabic keep theirs. */
 html:is([lang="bn"], [lang="ur"], [lang="ar"]) body :not(.material-icons):not(.bismillah):not(.guide-arabic):not(.tool-card-watermark):not(.tool-card-arabic-sub):not(.qibla-cardinal) {
-    font-family: 'Source Sans 3', var(--lang-font), sans-serif !important;
+    font-family: 'Inter', var(--lang-font), sans-serif !important;
 }
 html:is([lang="ur"], [lang="ar"]) body { line-height: 1.5; }
 
@@ -6888,7 +6888,7 @@ body .tasbih-chips[hidden] { display: none; }
 body .tasbih-chip {
     flex-shrink: 0;
     padding: 8px 14px;
-    font: 600 14px 'Source Sans 3', sans-serif;
+    font: 600 14px 'Inter', system-ui, sans-serif;
     white-space: nowrap;
     color: var(--ui-text);
     background: var(--ui-surface);
@@ -6945,7 +6945,7 @@ body .tasbih-action {
     align-items: center;
     gap: 6px;
     padding: 9px 16px;
-    font: 600 15px 'Source Sans 3', sans-serif;
+    font: 600 15px 'Inter', system-ui, sans-serif;
     color: var(--ui-text);
     background: var(--ui-surface);
     border: 1px solid var(--ui-border);
@@ -7087,7 +7087,7 @@ body .prayer-details-check {
     gap: 8px;
     margin-top: 18px;
     padding: 11px 18px;
-    font: 700 15px 'Source Sans 3', sans-serif;
+    font: 700 15px 'Inter', system-ui, sans-serif;
     color: var(--ui-text);
     background: transparent;
     border: 1.5px solid var(--ui-accent);
@@ -7168,7 +7168,7 @@ body .prayer-details-modal {
     --pd-row-hi:  rgba(244, 213, 113, 0.14);
     --pd-line:    rgba(255, 255, 255, 0.12);
     --pd-edge:    rgba(244, 213, 113, 0.35);
-    --pd-font:    'Inter', 'Source Sans 3', system-ui, sans-serif;
+    --pd-font:    'Inter', system-ui, sans-serif;
     background: rgba(0, 0, 0, 0.55) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
@@ -7359,7 +7359,7 @@ body .prayer-details-modal .prayer-details-check.is-done * { color: var(--pd-ink
 
 /* Bangla / Urdu / Arabic: Inter for Latin, the script font for the rest */
 html:is([lang="bn"], [lang="ur"], [lang="ar"]) body .prayer-details-modal .prayer-details-content :not(.material-icons) {
-    font-family: 'Inter', 'Source Sans 3', var(--lang-font), sans-serif !important;
+    font-family: 'Inter', var(--lang-font), sans-serif !important;
     letter-spacing: 0 !important;
 }
 
@@ -7414,3 +7414,47 @@ html body div.pull-refresh:not(.x):not(.y) { background: var(--ptr-bg) !importan
 .nav-svg-icon { width: 22px; height: 22px; flex-shrink: 0; display: block; }
 body.simple-mode .bottom-nav-item .nav-svg-icon { width: 26px; height: 26px; }
 body svg.guide-svg-icon { width: 26px; height: 26px; display: block; }
+
+/* ============================================================
+   TYPOGRAPHY — Inter everywhere (Arabic keeps Amiri / Noto)
+   Proper kerning and contextual alternates, slightly tighter
+   tracking on headings, and even-width digits for times so the
+   numbers line up and don't jiggle as the clock ticks.
+   ============================================================ */
+html, body {
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "calt" 1;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font-family: inherit; }
+
+body :is(h1, h2, h3, .guide-page-title, .prayer-name, .next-prayer-name, .guide-section-title,
+         .about-card-title, .settings-section-title, .onboarding-title) {
+    letter-spacing: -0.015em;
+}
+body :is(.current-time, .prayer-time, .next-prayer-time, .countdown, .prayer-modal-time,
+         .prayer-details-time, .ramadan-time-value, .tasbih-count, .qibla-degrees) {
+    font-variant-numeric: tabular-nums;
+}
+/* Non-Latin scripts: no negative tracking (it breaks joined letters) */
+html:is([lang="bn"], [lang="ur"], [lang="ar"]) body :is(h1, h2, h3, .guide-page-title, .prayer-name,
+    .next-prayer-name, .guide-section-title, .about-card-title, .settings-section-title, .onboarding-title) {
+    letter-spacing: 0;
+}
+
+/* Narrow phones (iPhone SE and similar) */
+/* Times never break across lines ("11:49 / AM") */
+body :is(.prayer-time, .next-prayer-time, .prayer-modal-time, .prayer-details-time) { white-space: nowrap; }
+/* Text inputs may shrink so the button beside them stays inside the card */
+body :is(.zip-input-group, .onboarding-input-group) input { min-width: 0; }
+@media (max-width: 480px) and (orientation: portrait) {
+    /* Date row: arrows take their own space, so the date can't run under them */
+    body .date-info { flex-direction: row; align-items: center; }
+    body .date-info .date-nav-button { position: static; }
+    body .date-info .date-container { min-width: 0; padding: 0 6px; }
+    body .date-info .gregorian-date { font-size: clamp(14px, 4.2vw, 16px); }
+    body .date-info :is(.gregorian-date, .hijri-date) { white-space: normal; text-wrap: balance; }
+}

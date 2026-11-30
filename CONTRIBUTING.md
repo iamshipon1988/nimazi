@@ -10,7 +10,7 @@ Thank you for your interest in contributing! Nimazi is a lightweight, vanilla Ja
 nimazi/
 ├── index.html        # Main prayer times page
 ├── settings.html     # Settings page
-├── guide.html        # Explore tab: prayer log, guide topics (guide.html#wudu, …), tools
+├── guide.html        # Guide tab: prayer log, guide topics (guide.html#wudu, …), tools
 ├── qibla.html        # Qibla compass
 ├── about.html        # About page
 │
@@ -102,7 +102,7 @@ The prayer cache in `app.js` stores the parameters it was built with (`calc`) an
 ## Tasbih and Prayer Log
 
 - **Tasbih** (`tasbih.html`, `js/tasbih.js`): *After Prayer* follows the sequence taught in the Guide (Sahih Muslim): 33/33/33, then the tahlil to complete 100. The count is saved in `localStorage` under `nimazi_tasbih`.
-- **Prayer log:** storage and the log screen are in `js/prayerlog.js`, which loads on the Prayer screen and in Explore. Ticks happen in `app.js`, on the list or with "Mark as prayed" in the prayer pop-up, and both use `prayerTickable()`. A prayer can be ticked once its time has started, or on any earlier day. The log screen is `guide.html#log`. Data stays on the device, in `localStorage` `nimazi_prayer_log` as `{ "YYYY-MM-DD": { Fajr: 1, … } }`, pruned after about 400 days.
+- **Prayer log:** storage and the log screen are in `js/prayerlog.js`, which loads on the Prayer screen and in the Guide. Ticks happen in `app.js`, on the list or with "Mark as prayed" in the prayer pop-up, and both use `prayerTickable()`. A prayer can be ticked once its time has started, or on any earlier day. The log screen is `guide.html#log`. Data stays on the device, in `localStorage` `nimazi_prayer_log` as `{ "YYYY-MM-DD": { Fajr: 1, … } }`, pruned after about 400 days.
 
 ---
 

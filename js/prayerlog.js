@@ -3,7 +3,7 @@
 //
 //  localStorage "nimazi_prayer_log" = { "2026-11-29": { Fajr: 1, Dhuhr: 1 } }
 //  Ticks are made on the Prayer screen (app.js) or in a prayer's pop-up;
-//  the log screen lives in Explore (guide.html#log).
+//  the log screen lives in the Guide (guide.html#log).
 // ============================================================
 
 const PRAYER_LOG_KEY = 'nimazi_prayer_log';
@@ -47,7 +47,7 @@ function prayedCount(log, date) {
     return LOG_PRAYERS.filter(p => isPrayed(log, logDateKey(date), p)).length;
 }
 
-// ==================== LOG SCREEN (Explore → Prayer log) ====================
+// ==================== LOG SCREEN (Guide → Prayer log) ====================
 
 function renderPrayerLogScreen(root) {
     if (!root) return;

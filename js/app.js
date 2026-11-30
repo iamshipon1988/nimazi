@@ -308,11 +308,19 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
+// Header date: "Monday, November 30, 2026", or "Mon, Nov 30, 2026" on very narrow phones
+function formatHeaderDate(date, tzOpts) {
+    if (window.innerWidth >= 360) return formatLongDate(date, tzOpts);
+    const opts = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+    if (tzOpts.timeZone) opts.timeZone = tzOpts.timeZone;
+    return new Intl.DateTimeFormat(APP_LOCALE, opts).format(date);
+}
+
 // Update Gregorian date
 function updateGregorianDate() {
     const now = new Date();
     const tzOpts = locationTimezone ? { timeZone: locationTimezone } : {};
-    document.getElementById('gregorianDate').textContent = formatLongDate(now, tzOpts);
+    document.getElementById('gregorianDate').textContent = formatHeaderDate(now, tzOpts);
 }
 
 updateGregorianDate();
@@ -320,7 +328,7 @@ updateGregorianDate();
 // Update Gregorian date to show currently viewed date
 function updateGregorianDateForViewed() {
     const tzOpts = locationTimezone ? { timeZone: locationTimezone } : {};
-    document.getElementById('gregorianDate').textContent = formatLongDate(currentViewedDate, tzOpts);
+    document.getElementById('gregorianDate').textContent = formatHeaderDate(currentViewedDate, tzOpts);
 }
 
 // Update Hijri date from API data or cache
