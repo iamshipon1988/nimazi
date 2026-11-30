@@ -7739,3 +7739,49 @@ body.simple-mode .quran-size-3 .quran-ar { font-size: 50px; }
 body.simple-mode .quran-size-3 :is(.quran-tr, .quran-tl) { font-size: 25px; }
 body.simple-mode :is(.quran-surah-name, .quran-chip, .quran-btn) { font-size: 17px; }
 body.simple-mode .quran-surah-sub { font-size: 15px; color: var(--s-muted); }
+
+/* ============================================================
+   PRAYER SCREEN — shortcut rows under the prayer list (Qibla)
+   ============================================================ */
+body .home-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--ui-text);
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 16px;
+    -webkit-backdrop-filter: var(--ui-blur);
+    backdrop-filter: var(--ui-blur);
+    -webkit-tap-highlight-color: transparent;
+}
+body .home-link * { color: inherit; }
+body .home-link:active { transform: scale(0.985); }
+body .home-link .home-link-icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    font-size: 22px !important;
+    border-radius: 50%;
+    color: var(--ui-accent-ink);
+    background: var(--ui-accent);
+}
+body .home-link-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+body .home-link .home-link-title { font-size: 16px; font-weight: 700; }
+body .home-link .home-link-sub { font-size: 13px; color: var(--ui-muted); }
+body .home-link .home-link-chevron { font-size: 22px !important; color: var(--ui-muted); }
+[dir="rtl"] body .home-link-chevron { transform: scaleX(-1); }
+
+/* Green theme: dark glass and gold, as on the other cards */
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .home-link { background: rgba(10, 30, 18, 0.45) !important; border-color: rgba(255, 255, 255, 0.2); }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .home-link .home-link-icon { background: #f4d571 !important; color: #1a4d2e; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .home-link :is(.home-link-sub, .home-link-chevron) { color: rgba(255, 255, 255, 0.75); }
+
+body.simple-mode .home-link .home-link-title { font-size: 18px; }
+body.simple-mode .home-link .home-link-sub { font-size: 15px; color: var(--s-muted); }
