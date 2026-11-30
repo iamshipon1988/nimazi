@@ -8013,3 +8013,35 @@ body.simple-mode .quran-player-title { font-size: 17px; }
 body.simple-mode .quran-player .quran-player-sub { font-size: 14px; }
 body.simple-mode .quran-player .quran-player-time span { font-size: 13px; }
 body.simple-mode .quran-reciter select { font-size: 16px; }
+
+/* ---------- Quran: offline downloads (js/quran-audio.js) ---------- */
+body .quran-download { --dl: 0%; position: relative; font-variant-numeric: tabular-nums; }
+body .quran-download .material-icons:empty { display: none; }
+body .quran-download-ring { display: none; }
+body .quran-download.is-active .quran-download-ring {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ui-accent) var(--dl), var(--ui-border) 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+}
+body .quran-download.is-done { border-color: var(--ui-accent); }
+body .quran-download.is-queued .material-icons { color: var(--ui-muted); }
+
+body .quran-surah-sub .quran-surah-offline { font-size: 14px !important; vertical-align: -2px; margin-inline-end: 4px; color: var(--ui-accent); }
+
+body .quran-downloads { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; padding: 2px 6px; font-size: 14px; color: var(--ui-muted); }
+body .quran-downloads[hidden] { display: none; }
+body .quran-downloads > .material-icons { font-size: 18px !important; color: var(--ui-accent); }
+body .quran-downloads-text { flex: 1; min-width: 0; }
+
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-download.is-active .quran-download-ring { background: conic-gradient(#f4d571 var(--dl), rgba(255, 255, 255, 0.22) 0) !important; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-download.is-done { border-color: #f4d571; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) :is(.quran-surah-offline, .quran-downloads > .material-icons) { color: #f4d571; }
+body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-downloads-text { color: rgba(255, 255, 255, 0.8); }
+@media (max-width: 768px) {
+    body.kids-mode :is(.quran-downloads-text, .quran-downloads .quran-link-btn) { color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important; }
+}

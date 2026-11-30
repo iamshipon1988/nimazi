@@ -36,6 +36,9 @@ function renderSurahList() {
             t(type === 'M' ? 'quran.meccan' : 'quran.medinan'),
         ].filter(Boolean).map(escapeHtml);
         if (reading) sub.unshift(`<span class="quran-surah-reading">${escapeHtml(t('quran.reading'))}</span>`);
+        // Recitation downloaded for the chosen reciter (quran-audio.js)
+        const offline = typeof isSurahDownloaded === 'function' && isSurahDownloaded(n)
+            ? `<span class="material-icons quran-surah-offline" role="img" aria-label="${escapeHtml(t('quran.downloaded'))}">download_done</span>` : '';
 
         // Status sits in the number badge: a tick once read, a ring showing how far in while reading
         let badge = `<span class="quran-surah-num">${formatNumber(n)}</span>`;
@@ -50,7 +53,7 @@ function renderSurahList() {
                 ${badge}
                 <span class="quran-surah-text">
                     <span class="quran-surah-name">${escapeHtml(name)}</span>
-                    <span class="quran-surah-sub">${sub.join(' · ')}</span>
+                    <span class="quran-surah-sub">${offline}${sub.join(' · ')}</span>
                 </span>
                 <span class="quran-surah-ar quran-script" lang="ar" dir="rtl">${escapeHtml(ar)}</span>
             </a>
