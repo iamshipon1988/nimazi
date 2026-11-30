@@ -39,6 +39,7 @@ const APP_SHELL = [
     'js/quran-core.js',
     'js/quran.js',
     'js/quran-home.js',
+    'js/quran-audio.js',
     'assets/images/bg-green-mobile.jpg',
     'assets/images/bg-ramadan.jpg',
     'assets/images/bg-kids.jpg',

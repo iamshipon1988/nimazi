@@ -114,6 +114,7 @@ async function renderReader(surah, scrollTo) {
     const token = ++readerToken;
     readerSurah = surah;
     qs('quranSurahHead').innerHTML = surahHeadHtml(surah);
+    if (typeof renderListenControls === 'function') renderListenControls();   // quran-audio.js
     applyReaderSettings();
     renderReaderFoot();
 

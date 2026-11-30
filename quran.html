@@ -66,6 +66,8 @@
                 <button type="button" class="quran-icon-btn" id="quranBigger" data-i18n-aria="quran.bigger" aria-label="Larger text"><span class="material-icons">text_increase</span></button>
             </div>
             <div id="quranSurahHead"></div>
+            <!-- Listen + reciter (js/quran-audio.js) -->
+            <div class="quran-listen" id="quranListen"></div>
         </header>
 
         <div class="quran-chips" role="group" data-i18n-aria="quran.show" aria-label="Show">
@@ -80,6 +82,25 @@
     </main>
 
     <p class="quran-credit" id="quranCredit"></p>
+</div>
+
+<!-- Listen mode: player bar above the bottom bar (js/quran-audio.js) -->
+<div class="quran-player" id="quranPlayer" role="region" data-i18n-aria="quran.player" aria-label="Quran player" hidden>
+    <div class="quran-player-row">
+        <button type="button" class="quran-player-play" id="qpPlay" aria-label="Play"><span class="material-icons" aria-hidden="true">play_arrow</span></button>
+        <a class="quran-player-info" id="qpInfo" href="#1">
+            <span class="quran-player-title" id="qpTitle"></span>
+            <span class="quran-player-sub" id="qpSub"></span>
+        </a>
+        <button type="button" class="quran-player-btn" id="qpBack" data-i18n-aria="quran.back10" aria-label="Back 10 seconds"><span class="material-icons" aria-hidden="true">replay_10</span></button>
+        <button type="button" class="quran-player-btn" id="qpNext" data-i18n-aria="quran.nextSurah" aria-label="Next surah"><span class="material-icons quran-flip" aria-hidden="true">skip_next</span></button>
+        <button type="button" class="quran-player-btn quran-player-close" id="qpClose" data-i18n-aria="quran.closePlayer" aria-label="Stop and close"><span class="material-icons" aria-hidden="true">close</span></button>
+    </div>
+    <div class="quran-player-time">
+        <span id="qpCur">0:00</span>
+        <input type="range" class="quran-player-seek" id="qpSeek" min="0" max="0" step="1" value="0" data-i18n-aria="quran.position" aria-label="Position" data-no-pull-refresh>
+        <span id="qpDur">-:--</span>
+    </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -149,5 +170,6 @@
 <script src="js/quran-data.js?v=24"></script>
 <script src="js/quran-core.js?v=24"></script>
 <script src="js/quran.js?v=24"></script>
+<script src="js/quran-audio.js?v=24"></script>
 </body>
 </html>
