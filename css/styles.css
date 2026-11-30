@@ -7997,3 +7997,9 @@ body:not(.ramadan-mode):not(.kids-mode, .simple-mode) .quran-downloads-text { co
    ============================================================ */
 html.is-native-app .web-only,
 html.is-native-app .install-nudge { display: none !important; }
+
+/* ---------- Privacy policy (privacy.html) ---------- */
+body .privacy-list { margin: 8px 0 12px; padding-inline-start: 20px; }
+body .privacy-list li { margin: 6px 0; line-height: 1.55; font-size: 15px; }
+body .privacy-meta { font-size: 13px; opacity: 0.75; margin-top: 10px; }
+body.simple-mode .privacy-list li { font-size: 17px; }

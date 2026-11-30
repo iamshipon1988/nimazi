@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- No apple-mobile-web-app-status-bar-style on purpose: since iOS 26.1,
+     "black-translucent" makes iOS draw a gradient over the top of the app.
+     With the default style the status bar takes the page/theme colour
+     (set per theme in js/theme.js). -->
+<meta name="theme-color" content="#545d3c">
+
+<title data-i18n="title.privacy">Privacy Policy - Nimazi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="css/styles.css?v=26" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/png" href="assets/favicon/favicon-32x32.png" sizes="32x32" />
+<link rel="icon" type="image/png" href="assets/favicon/favicon-16x16.png" sizes="16x16" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
+<link rel="shortcut icon" href="assets/favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Nimazi" />
+<link rel="manifest" href="assets/favicon/site.webmanifest" />
+</head>
+
+<body class="aboutPage privacyPage">
+<script src="js/theme.js?v=26"></script>
+<script src="js/i18n.js?v=26"></script>
+<script src="js/native-alerts.js?v=26"></script>
+<div class="pattern-overlay"></div>
+<div class="geometric-pattern"></div>
+
+<div class="container">
+    <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+
+    <div class="guide-page-header">
+        <div class="guide-page-title-area">
+            <h1 class="guide-page-title" data-i18n="privacy.title">Privacy Policy</h1>
+        </div>
+    </div>
+    <p class="page-intro" data-i18n-note="about.englishNote" hidden></p>
+
+    <div class="about-sections" lang="en" dir="ltr">
+
+        <div class="about-card">
+            <h2 class="about-card-title">
+                <span class="material-icons about-card-icon">privacy_tip</span>
+                In short
+            </h2>
+            <p class="about-body">
+                Nimazi has no accounts. It currently shows no ads and uses no analytics or tracking. Your settings, prayer log, Quran progress and downloads stay on your device. To give you prayer times, place names, the Quran and recitations, Nimazi asks a few outside services for them, sending only what each one needs.
+            </p>
+            <p class="privacy-meta">Last updated: 30 November 2026 · Applies to nimazi.com and the Nimazi apps for iPhone, iPad and Android</p>
+        </div>
+
+        <div class="about-card">
+            <h2 class="about-card-title">
+                <span class="material-icons about-card-icon">smartphone</span>
+                What stays on your device
+            </h2>
+            <ul class="privacy-list">
+                <li>Your location (the place you chose, or your coordinates if you used your location) and your prayer-time settings</li>
+                <li>Your preferences: language, theme, Athan voice, clock format, and which prayers have the Athan on</li>
+                <li>Your prayer log, Tasbih counts, Quran reading place and display choices</li>
+                <li>Quran text you have opened and recitations you have downloaded, so they work offline</li>
+            </ul>
+            <p class="about-body">
+                This is kept in your browser's or the app's own storage. Nimazi can't see it. Clearing the site's data, or deleting the app, removes it.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2 class="about-card-title">
+                <span class="material-icons about-card-icon">cloud_sync</span>
+                What is sent to other services
+            </h2>
+            <p class="about-body">
+                These services receive a request when you use the feature. Nimazi doesn't send them your name, contact details or any identifier. Like any website, they see your device's IP address with each request, and their own privacy policies apply.
+            </p>
+            <ul class="privacy-list">
+                <li><strong>Prayer times — <a class="about-credit-link" href="https://aladhan.com" target="_blank" rel="noopener noreferrer">Aladhan</a>:</strong> your coordinates or the place you typed, the date and your calculation settings.</li>
+                <li><strong>Place name for your location — <a class="about-credit-link" href="https://www.bigdatacloud.com" target="_blank" rel="noopener noreferrer">BigDataCloud</a>:</strong> your coordinates, only when you tap the location button.</li>
+                <li><strong>Place suggestions — <a class="about-credit-link" href="https://photon.komoot.io" target="_blank" rel="noopener noreferrer">Photon by Komoot</a>:</strong> the text you type in the location search.</li>
+                <li><strong>Quran text — <a class="about-credit-link" href="https://alquran.cloud" target="_blank" rel="noopener noreferrer">alquran.cloud</a>:</strong> which surah you open and in which translation.</li>
+                <li><strong>Recitations — <a class="about-credit-link" href="https://quranicaudio.com" target="_blank" rel="noopener noreferrer">QuranicAudio.com</a>:</strong> which surah and reciter you play or download.</li>
+                <li><strong>Fonts and icons — <a class="about-credit-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Fonts</a>:</strong> standard font requests.</li>
+            </ul>
+        </div>
+
+        <div class="about-card">
+            <h2 class="about-card-title">
+                <span class="material-icons about-card-icon">notifications_active</span>
+                Prayer alerts
+            </h2>
+            <p class="about-body">
+                <strong>In the iPhone, iPad and Android apps</strong>, prayer alerts are scheduled on your device. Nothing is sent to Nimazi.
+            </p>
+            <p class="about-body">
+                <strong>In a web browser</strong>, alerts are optional and are sent by Nimazi's server (hosted by Cloudflare) when Nimazi isn't open. If you turn them on, the server stores only what it needs to send them: your browser's push address and keys, your place (the name you typed, or coordinates rounded to about 1&nbsp;km), your calculation settings, which prayers have the Athan on, the alert language and clock format, your time zone, and the upcoming alert times. It stores no name, account, email or IP address. Turning alerts off deletes this straight away, and it is also deleted if your browser stops accepting alerts.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2 class="about-card-title">
+                <span class="material-icons about-card-icon">verified_user</span>
+                Permissions
+            </h2>
+            <ul class="privacy-list">
+                <li><strong>Location</strong> (only while you use Nimazi, and only if you tap the location button): for prayer times and the Qibla where you are.</li>
+                <li><strong>Notifications</strong> (if you turn on prayer alerts): to alert you at prayer times.</li>
+                <li><strong>Motion / compass</strong> (only on the Qibla page): to point you towards the Kaaba.</li>
+                <li><strong>Background audio</strong> (apps): so recitations keep playing with the screen off.</li>
+            </ul>
+            <p class="about-body">
+                You can turn any of these off in your device's settings. Nimazi keeps working; you can type your city instead of sharing your location.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2 class="about-card-title">
+                <span class="material-icons about-card-icon">dns</span>
+                Hosting and the support button
+            </h2>
+            <p class="about-body">
+                nimazi.com is hosted by GitHub Pages, which may keep standard request logs (such as IP addresses) for security, under GitHub's privacy policy. Nimazi doesn't receive or use these logs.
+            </p>
+            <p class="about-body">
+                On the website, the "Buy me a chai" button on the About page is provided by Buy Me a Coffee and loads from their servers. If you use it, their privacy policy applies. The apps don't include it.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2 class="about-card-title">
+                <span class="material-icons about-card-icon">family_restroom</span>
+                Children
+            </h2>
+            <p class="about-body">
+                Nimazi is suitable for all ages and doesn't knowingly collect personal information from anyone, including children.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2 class="about-card-title">
+                <span class="material-icons about-card-icon">tune</span>
+                Your choices
+            </h2>
+            <ul class="privacy-list">
+                <li>Change or remove your location any time in Settings.</li>
+                <li>Turn prayer alerts off in Settings; for the website, this deletes your alert details from Nimazi's server.</li>
+                <li>Remove downloaded recitations in the Quran tab.</li>
+                <li>Delete everything by clearing nimazi.com's site data in your browser, or by deleting the app.</li>
+            </ul>
+            <p class="about-body">
+                Because Nimazi doesn't hold an account or profile for you, there is nothing else to request or delete. If you have a question about your data, write to us and we'll help.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2 class="about-card-title">
+                <span class="material-icons about-card-icon">mail</span>
+                Changes and contact
+            </h2>
+            <p class="about-body">
+                If Nimazi starts collecting or sharing anything new, for example to show ads, this page will be updated before that happens and the date at the top will change.
+            </p>
+            <p class="about-body">
+                Questions: <a class="about-credit-link" href="mailto:hello@sazzad.me">hello@sazzad.me</a>. Nimazi is made by Sazzad Hossain.
+            </p>
+        </div>
+
+    </div><!-- /.about-sections -->
+
+</div><!-- /.container -->
+
+<!-- Desktop Side Navigation -->
+<nav class="desktop-side-nav">
+    <a href="index.html" class="side-nav-item" aria-label="Prayer Times" data-i18n-aria="nav.prayerTimes">
+        <span class="material-icons">accessibility_new</span>
+        <span class="side-nav-tooltip" data-i18n="nav.prayer">Prayer</span>
+    </a>
+    <a href="guide.html" class="side-nav-item" aria-label="Guide" data-i18n-aria="nav.guide">
+        <span class="material-icons">menu_book</span>
+        <span class="side-nav-tooltip" data-i18n="nav.guide">Guide</span>
+    </a>
+    <a href="quran.html" class="side-nav-item" aria-label="Quran" data-i18n-aria="nav.quran">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 4.9c2.9-1 6.2-.6 8.75 1.2v8.7C8.8 13.2 5.6 12.8 2.6 13.8z"/><path d="M21.4 4.9c-2.9-1-6.2-.6-8.75 1.2v8.7c2.55-1.6 5.75-2 8.75-1z"/><path d="M5.6 21.6 18.4 15.4M18.4 21.6 5.6 15.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span class="side-nav-tooltip" data-i18n="nav.quran">Quran</span>
+    </a>
+    <a href="qibla.html" class="side-nav-item" aria-label="Qibla Compass" data-i18n-aria="nav.qiblaCompass">
+        <span class="material-icons">explore</span>
+        <span class="side-nav-tooltip" data-i18n="nav.qibla">Qibla</span>
+    </a>
+    <a href="tasbih.html" class="side-nav-item" aria-label="Tasbih" data-i18n-aria="tasbih.title">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.45" cy="15.75" r="1.7"/><circle cx="5.85" cy="13.15" r="1.7"/><circle cx="4.90" cy="9.60" r="1.7"/><circle cx="5.85" cy="6.05" r="1.7"/><circle cx="8.45" cy="3.45" r="1.7"/><circle cx="12.00" cy="2.50" r="1.7"/><circle cx="15.55" cy="3.45" r="1.7"/><circle cx="18.15" cy="6.05" r="1.7"/><circle cx="19.10" cy="9.60" r="1.7"/><circle cx="18.15" cy="13.15" r="1.7"/><circle cx="15.55" cy="15.75" r="1.7"/><circle cx="12" cy="17.1" r="2.1"/><path d="M11.2 18.8h1.6l1 4.2h-3.6z"/></svg>
+        <span class="side-nav-tooltip" data-i18n="tasbih.title">Tasbih</span>
+    </a>
+    <a href="settings.html" class="side-nav-item" aria-label="Settings" data-i18n-aria="nav.settings">
+        <span class="material-icons">settings</span>
+        <span class="side-nav-tooltip" data-i18n="nav.settings">Settings</span>
+    </a>
+    <a href="tools.html" class="side-nav-item" aria-label="More Tools" data-i18n-aria="nav.moreTools">
+        <span class="material-icons">apps</span>
+        <span class="side-nav-tooltip" data-i18n="nav.tools">Tools</span>
+    </a>
+    <a href="about.html" class="side-nav-item active" aria-current="page" aria-label="About" data-i18n-aria="nav.about">
+        <svg class="nav-symbol-img" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M556.41 172.41A339.5 339.5 0 1 0 863.59 479.59A280.5 280.5 0 1 1 556.41 172.41Z"/><g transform="translate(33.02 19.8) scale(0.94)"><path d="M543.68 381.87L557.03 381.87C577.21 423.68 603.37 436.08 640.08 459.25C670.72 480.49 706.63 507.12 723.03 541.5C749.79 597.62 738.51 646.98 681.54 674.62C686.91 652.68 689.19 631.63 684.81 609.44C678.15 575.7 658.34 547.12 631 526.81C622.5 520.49 611.52 513.45 602.53 507.42C582.88 494.36 566.05 482.36 550.36 464.65C534.66 482.36 517.83 494.36 498.18 507.42C489.19 513.45 478.22 520.49 469.71 526.81C442.38 547.12 422.56 575.7 415.9 609.44C411.52 631.63 413.8 652.68 419.17 674.62C362.2 646.98 350.92 597.62 377.68 541.5C394.08 507.12 430 480.49 460.63 459.25C497.35 436.08 523.5 423.68 543.68 381.87Z"/><path d="M543.68 352H557.03V388H543.68Z"/><path d="M534.43 265.75A47.5 47.5 0 1 0 595.92 323.91A42.5 42.5 0 1 1 534.43 265.75Z"/></g><path d="M722.5 252.7L739.84 300.33L790.5 302.11L750.56 333.32L764.53 382.04L722.5 353.7L680.47 382.04L694.44 333.32L654.5 302.11L705.16 300.33Z"/></svg>
+        <span class="side-nav-tooltip" data-i18n="nav.about">About</span>
+    </a>
+</nav>
+
+<!-- Mobile Bottom Navigation -->
+<div class="mobile-bottom-nav">
+    <a href="index.html" class="bottom-nav-item" aria-label="Prayer Times" data-i18n-aria="nav.prayerTimes">
+        <span class="material-icons">accessibility_new</span>
+        <span class="bottom-nav-label" data-i18n="nav.prayer">Prayer</span>
+    </a>
+    <a href="guide.html" class="bottom-nav-item active" aria-current="page" aria-label="Guide" data-i18n-aria="nav.guide">
+        <span class="material-icons">menu_book</span>
+        <span class="bottom-nav-label" data-i18n="nav.guide">Guide</span>
+    </a>
+    <a href="quran.html" class="bottom-nav-item" aria-label="Quran" data-i18n-aria="nav.quran">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 4.9c2.9-1 6.2-.6 8.75 1.2v8.7C8.8 13.2 5.6 12.8 2.6 13.8z"/><path d="M21.4 4.9c-2.9-1-6.2-.6-8.75 1.2v8.7c2.55-1.6 5.75-2 8.75-1z"/><path d="M5.6 21.6 18.4 15.4M18.4 21.6 5.6 15.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span class="bottom-nav-label" data-i18n="nav.quran">Quran</span>
+    </a>
+    <a href="tasbih.html" class="bottom-nav-item" aria-label="Tasbih" data-i18n-aria="tasbih.title">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.45" cy="15.75" r="1.7"/><circle cx="5.85" cy="13.15" r="1.7"/><circle cx="4.90" cy="9.60" r="1.7"/><circle cx="5.85" cy="6.05" r="1.7"/><circle cx="8.45" cy="3.45" r="1.7"/><circle cx="12.00" cy="2.50" r="1.7"/><circle cx="15.55" cy="3.45" r="1.7"/><circle cx="18.15" cy="6.05" r="1.7"/><circle cx="19.10" cy="9.60" r="1.7"/><circle cx="18.15" cy="13.15" r="1.7"/><circle cx="15.55" cy="15.75" r="1.7"/><circle cx="12" cy="17.1" r="2.1"/><path d="M11.2 18.8h1.6l1 4.2h-3.6z"/></svg>
+        <span class="bottom-nav-label" data-i18n="tasbih.title">Tasbih</span>
+    </a>
+    <a href="settings.html" class="bottom-nav-item" aria-label="Settings" data-i18n-aria="nav.settings">
+        <span class="material-icons">settings</span>
+        <span class="bottom-nav-label" data-i18n="nav.settings">Settings</span>
+    </a>
+</div>
+
+<script src="js/utils.js?v=26"></script>
+</body>
+</html>

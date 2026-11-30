@@ -10,7 +10,7 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v27';
+const CACHE_VERSION = 'nimazi-v28';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [
@@ -20,6 +20,7 @@ const APP_SHELL = [
     'qibla.html',
     'settings.html',
     'about.html',
+    'privacy.html',
     'tools.html',
     'tasbih.html',
     'quran.html',
