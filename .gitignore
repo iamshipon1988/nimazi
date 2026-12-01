@@ -32,4 +32,5 @@ android/keystore.properties
 *.jks
 *.keystore
 ios/App/build/
+ios/build/
 ios/DerivedData/

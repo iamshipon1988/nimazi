@@ -5,7 +5,7 @@ Upload in the numbered order (the first three are what people see in search resu
 
 | Folder | Device size in App Store Connect | Pixels |
 |---|---|---|
-| `iphone-6.9/` | iPhone 6.9" display (also used for smaller iPhones) | 1320 × 2868 |
+| `iphone-medium/` | iPhone with Dynamic Island (medium display), the required iPhone size; other iPhones use scaled copies | 1206 × 2622 |
 | `ipad-13/` | iPad 13" display (needed because the app runs on iPad) | 2064 × 2752 |
 
 `app-icon-1024.png` is the 1024 × 1024 App Store icon. It is already in the Xcode project

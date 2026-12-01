@@ -135,7 +135,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for project conventions, how to run local
 
 ## License
 
-Proprietary. Copyright © Sazzad Hossain, all rights reserved. The code may not be copied, modified or distributed without prior written permission. See [LICENSE](LICENSE) for full terms.
+Proprietary. Copyright © Binary Bros LLC, all rights reserved. The code may not be copied, modified or distributed without prior written permission. See [LICENSE](LICENSE) for full terms.
 
 ---
 

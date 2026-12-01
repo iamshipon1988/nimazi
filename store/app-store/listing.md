@@ -8,11 +8,11 @@ Copy each field into App Store Connect. Character counts are checked against App
 |---|---|
 | Name (30) | **Nimazi: Prayer Times & Quran** (28) |
 | Subtitle (30) | **Athan, Qibla, Quran & Tasbih** (28) |
-| Bundle ID | `com.nimazi.app` |
+| Bundle ID | `com.nimazi.ios` (the Android app is `com.nimazi.app`) |
 | Primary category | Lifestyle |
 | Secondary category | Reference |
 | Age rating | 4+ (answer "None" to every content question) |
-| Copyright | © 2026 Sazzad Hossain |
+| Copyright | © 2026 Binary Bros LLC |
 | Support URL | https://nimazi.com/about.html |
 | Marketing URL | https://nimazi.com |
 | Privacy Policy URL | https://nimazi.com/privacy.html — **this page doesn't exist yet; Apple requires it** |
