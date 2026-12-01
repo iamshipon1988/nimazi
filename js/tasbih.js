@@ -65,6 +65,8 @@ function current() {
 }
 
 function vibrate(pattern) {
+    // Store app: real haptics (iPhones have no navigator.vibrate)
+    if (typeof nativeHaptic === 'function' && nativeHaptic(Array.isArray(pattern) ? 'success' : 'light')) return;
     if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} }
 }
 

@@ -9,6 +9,29 @@
 const IS_NATIVE_APP = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
 if (IS_NATIVE_APP) document.documentElement.classList.add('is-native-app');   // CSS: .web-only is hidden
 
+// Store app: no page zoom (double-tap or focusing a small input zoomed in with no way
+// back). Bigger text is in the app: the Quran A−/A+ buttons and the Simple theme.
+if (IS_NATIVE_APP) {
+    const vp = document.querySelector('meta[name="viewport"]');
+    if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');
+}
+
+// Page transitions: slide forward or back depending on where the new tab sits
+// relative to the one we came from (Prayer, Guide, Quran, Tasbih, Settings;
+// pages opened from the Guide count as one step past it). See css "PAGE TRANSITIONS".
+const NAV_ORDER = { 'index': 0, '': 0, 'guide': 1, 'qibla': 1.5, 'about': 1.5, 'tools': 1.5, 'privacy': 1.5, 'quran': 2, 'tasbih': 3, 'settings': 4 };
+function navIndexFor(path) {
+    const page = String(path).split('/').pop().replace(/\.html$/, '');
+    return page in NAV_ORDER ? NAV_ORDER[page] : null;
+}
+(function setNavDirection() {
+    let from = null;
+    try { from = sessionStorage.getItem('nimazi_nav_from'); sessionStorage.removeItem('nimazi_nav_from'); } catch (e) {}
+    const here = navIndexFor(location.pathname);
+    if (from === null || here === null || Number(from) === here) return;
+    document.documentElement.dataset.navDir = here > Number(from) ? 'forward' : 'back';
+})();
+
 const SETTINGS_KEY = 'athanClockSettings';
 
 const DEFAULT_SETTINGS = Object.freeze({

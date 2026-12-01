@@ -341,6 +341,27 @@ initPullToRefresh();
 // are history entries too). On the first screen it sends the app to the
 // background instead of closing it, so a recitation keeps playing.
 
+// Remember which tab we're leaving, so the next page slides the right way (theme.js)
+window.addEventListener('pagehide', () => {
+    try { sessionStorage.setItem('nimazi_nav_from', String(navIndexFor(location.pathname) ?? '')); } catch (e) {}
+});
+
+// ==================== HAPTICS (store app) ====================
+// A light tap on tab presses, like a native tab bar. Returns false outside
+// the app (callers can fall back to navigator.vibrate, which iPhones lack).
+function nativeHaptic(kind = 'light') {
+    const H = IS_NATIVE_APP && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+    if (!H) return false;
+    try {
+        const r = kind === 'success' ? H.notification({ type: 'SUCCESS' }) : H.impact({ style: kind === 'medium' ? 'MEDIUM' : 'LIGHT' });
+        if (r && typeof r.catch === 'function') r.catch(() => {});
+    } catch (e) {}
+    return true;
+}
+document.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('.bottom-nav-item, .side-nav-item')) nativeHaptic('light');
+}, true);
+
 (function handleAndroidBackButton() {
     const App = IS_NATIVE_APP && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
     if (!App) return;

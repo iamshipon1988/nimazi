@@ -8003,3 +8003,83 @@ body .privacy-list { margin: 8px 0 12px; padding-inline-start: 20px; }
 body .privacy-list li { margin: 6px 0; line-height: 1.55; font-size: 15px; }
 body .privacy-meta { font-size: 13px; opacity: 0.75; margin-top: 10px; }
 body.simple-mode .privacy-list li { font-size: 17px; }
+
+/* ============================================================
+   PAGE TRANSITIONS (cross-document view transitions)
+   Moving between tabs animates instead of swapping pages: the
+   content slides in the direction of the tab (html[data-nav-dir],
+   set in theme.js), the tab bar stays put, and the active pill
+   slides to the new tab. Browsers without support just switch.
+   ============================================================ */
+@view-transition { navigation: auto; }
+
+body .mobile-bottom-nav { view-transition-name: bottom-nav; }
+body .desktop-side-nav  { view-transition-name: side-nav; }
+
+/* The active tab's capsule is its own element so it can slide between pages */
+@media (max-width: 768px) {
+    body .bottom-nav-item.bottom-nav-item { position: relative; isolation: isolate; }
+    body .bottom-nav-item.bottom-nav-item.active { background: transparent !important; border-color: transparent; }
+    body .mobile-bottom-nav .nav-pill.nav-pill {
+        position: absolute;
+        inset: -1px;
+        z-index: -1;
+        border-radius: 999px;
+        background: var(--nav-active-bg) !important;
+        border: 1px solid var(--nav-active-border);
+        view-transition-name: nav-pill;
+        pointer-events: none;
+    }
+    /* Pressed tab: a small squeeze, like a native tab bar */
+    body .bottom-nav-item.bottom-nav-item { transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease; }
+    body .bottom-nav-item.bottom-nav-item:active { transform: scale(0.92); }
+}
+body .nav-pill { display: none; }
+@media (max-width: 768px) { body .mobile-bottom-nav .nav-pill.nav-pill { display: block; } }
+
+::view-transition-group(bottom-nav),
+::view-transition-group(side-nav) { animation: none; z-index: 1; }
+::view-transition-old(bottom-nav), ::view-transition-new(bottom-nav),
+::view-transition-old(side-nav),   ::view-transition-new(side-nav) { animation: none; }
+::view-transition-old(bottom-nav) { display: none; }
+::view-transition-old(side-nav)   { display: none; }
+
+::view-transition-group(nav-pill) {
+    z-index: 2;
+    animation-duration: 0.42s;
+    animation-timing-function: cubic-bezier(0.3, 1.25, 0.45, 1);   /* a little overshoot, like iOS */
+}
+
+::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 0.3s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[data-nav-dir="forward"]::view-transition-old(root) { animation-name: nz-out-to-left; }
+html[data-nav-dir="forward"]::view-transition-new(root) { animation-name: nz-in-from-right; }
+html[data-nav-dir="back"]::view-transition-old(root)    { animation-name: nz-out-to-right; }
+html[data-nav-dir="back"]::view-transition-new(root)    { animation-name: nz-in-from-left; }
+/* Right-to-left languages: the tabs run the other way */
+html[dir="rtl"][data-nav-dir="forward"]::view-transition-old(root) { animation-name: nz-out-to-right; }
+html[dir="rtl"][data-nav-dir="forward"]::view-transition-new(root) { animation-name: nz-in-from-left; }
+html[dir="rtl"][data-nav-dir="back"]::view-transition-old(root)    { animation-name: nz-out-to-left; }
+html[dir="rtl"][data-nav-dir="back"]::view-transition-new(root)    { animation-name: nz-in-from-right; }
+
+@keyframes nz-out-to-left   { to   { opacity: 0; transform: translateX(-28px); } }
+@keyframes nz-out-to-right  { to   { opacity: 0; transform: translateX(28px); } }
+@keyframes nz-in-from-right { from { opacity: 0; transform: translateX(28px); } }
+@keyframes nz-in-from-left  { from { opacity: 0; transform: translateX(-28px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+}
+
+/* ============================================================
+   STORE APP: native feel — no page zoom (text size is in the app),
+   no long-press link previews or text selection on controls
+   ============================================================ */
+html.is-native-app { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+html.is-native-app :is(.mobile-bottom-nav, .desktop-side-nav, button, .quran-btn, .home-link, .prayer-card) {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}

@@ -1178,9 +1178,8 @@ function checkPrayerTime() {
     const windowStartMs = Math.max(lastPrayerCheckAt, nowMs - MISSED_PRAYER_GRACE_MS);
     lastPrayerCheckAt = nowMs;
 
-    // Store app with alerts on: the notification plays the Athan (tap it for
-    // the full one), so don't start a second one over it
-    if (usesNativeAlerts() && settings.nativeAlerts) return;
+    // Store app: if Nimazi is open at prayer time, the full Athan plays here and
+    // native-alerts.js cancels that prayer's notification so the two don't overlap.
 
     // Only check the 5 main prayers
     const mainPrayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];

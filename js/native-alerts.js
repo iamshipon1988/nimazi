@@ -80,7 +80,7 @@ const NativeAlerts = (() => {
         const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
         const months = [[now.getFullYear(), now.getMonth() + 1], [next.getFullYear(), next.getMonth() + 1]];
         const days = (await Promise.all(months.map(([y, m]) => fetchMonth(s, y, m)))).flat();
-        const from = now.getTime() + 30 * 1000;
+        const from = now.getTime() + 3 * 1000;   // a prayer handed to the open app may be seconds away
         const until = now.getTime() + DAYS * 24 * 60 * 60 * 1000;
         const out = [];
         for (const day of days) {
@@ -188,7 +188,36 @@ const NativeAlerts = (() => {
         return schedule(loadSettingsFromStorage(), opts).catch(err => { console.warn('Athan alerts:', err); return null; });
     }
 
+    // ---------- Nimazi open at prayer time: play the full Athan in the app ----------
+    // A notification can only play a 30-second clip (iOS limit), and while Nimazi is
+    // open it would play on top of the app. So shortly before an alert is due, if
+    // Nimazi is on screen, cancel that alert and let the app play the full Athan:
+    // the Prayer screen does it itself (app.js); other pages open it at prayer time.
+    let handedOver = false;
+    async function handOver() {
+        if (!plugin || document.visibilityState !== 'visible' || !loadSettingsFromStorage().nativeAlerts) return;
+        let pending = [];
+        try { pending = (await plugin.getPending()).notifications || []; } catch (e) { return; }
+        const now = Date.now();
+        for (const n of pending) {
+            const at = (n.extra && Number(n.extra.at)) || Date.parse(n.schedule && n.schedule.at);
+            const prayer = n.extra && n.extra.prayer;
+            if (!Number.isFinite(at) || !PRAYERS.includes(prayer) || at - now > 20000 || at - now < -5000) continue;
+            try { await plugin.cancel({ notifications: [{ id: n.id }] }); } catch (e) { continue; }
+            handedOver = true;
+            if (!document.getElementById('prayerGrid')) {
+                setTimeout(() => { location.href = `index.html?athan=${prayer}`; }, Math.max(0, at - Date.now()));
+            }
+        }
+    }
+
     if (plugin) {
+        setInterval(handOver, 10000);
+        // Leaving the app after an alert was handed over: put it back if it's still ahead
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden' && handedOver) { handedOver = false; refresh({ force: true }); }
+        });
+
         // Tapping an alert: Prayer screen, which plays the full Athan (see handleAthanDeepLink in app.js)
         plugin.addListener('localNotificationActionPerformed', (event) => {
             const prayer = event && event.notification && event.notification.extra && event.notification.extra.prayer;
