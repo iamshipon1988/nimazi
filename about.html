@@ -15,7 +15,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=28" rel="stylesheet">
+<link href="css/styles.css?v=29" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/png" href="assets/favicon/favicon-32x32.png" sizes="32x32" />
@@ -24,13 +24,14 @@
 <link rel="shortcut icon" href="assets/favicon/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-title" content="Nimazi" />
+<meta name="apple-itunes-app" content="app-id=6841256765">
 <link rel="manifest" href="assets/favicon/site.webmanifest" />
 </head>
 
 <body class="aboutPage">
-<script src="js/theme.js?v=28"></script>
-<script src="js/i18n.js?v=28"></script>
-<script src="js/native-alerts.js?v=28"></script>
+<script src="js/theme.js?v=29"></script>
+<script src="js/i18n.js?v=29"></script>
+<script src="js/native-alerts.js?v=29"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -134,22 +135,18 @@
             </div>
         </div>
 
-        <div class="about-card" id="install">
+        <div class="about-card about-card-app web-only" id="install">
             <h2 class="about-card-title">
-                <span class="material-icons about-card-icon">add_to_home_screen</span>
-                Add to Your Home Screen
+                <span class="material-icons about-card-icon">install_mobile</span>
+                Get the App
             </h2>
             <p class="about-body">
-                Nimazi works like a native app — no download required. Add it to your home screen for one-tap access, full-screen display, and the Athan playing at every prayer time.
+                Nimazi is on the App Store for iPhone and iPad. The app sends Athan alerts at prayer time, even when it's closed, and lets you read and listen to the Quran offline.
             </p>
-            <ul class="about-feature-list">
-                <li>
-                    <span class="material-icons about-feature-icon">phone_iphone</span>
-                    <div>
-                        <strong>iPhone &amp; iPad (Safari)</strong>
-                        <p>Open <strong>nimazi.com</strong> in Safari. Tap the <strong>Share</strong> button at the bottom of the screen, then choose <em>Add to Home Screen</em>.</p>
-                    </div>
-                </li>
+            <a href="https://apps.apple.com/app/nimazi-prayer-times-quran/id6841256765" target="_blank" rel="noopener noreferrer" class="app-store-badge">
+                <img src="assets/badges/app-store-badge.svg" alt="Download on the App Store" width="150" height="50">
+            </a>
+            <ul class="about-feature-list about-install-list">
                 <li>
                     <span class="material-icons about-feature-icon">phone_android</span>
                     <div>
@@ -157,10 +154,14 @@
                         <p>Open <strong>nimazi.com</strong> in Chrome. Tap the <strong>three-dot menu</strong> in the top-right corner, then tap <em>Add to Home Screen</em> or <em>Install app</em>. A prompt may also appear automatically at the bottom of the screen.</p>
                     </div>
                 </li>
+                <li>
+                    <span class="material-icons about-feature-icon">public</span>
+                    <div>
+                        <strong>Prefer the web?</strong>
+                        <p>Nimazi also works in any browser. On iPhone, open <strong>nimazi.com</strong> in Safari, tap <strong>Share</strong>, then choose <em>Add to Home Screen</em>.</p>
+                    </div>
+                </li>
             </ul>
-            <p class="about-body" style="margin-top: 16px;">
-                Once added, the app opens full-screen with no browser address bar — just like a native app.
-            </p>
         </div>
 
         <div class="about-card">
@@ -283,6 +284,6 @@
     </a>
 </div>
 
-<script src="js/utils.js?v=28"></script>
+<script src="js/utils.js?v=29"></script>
 </body>
 </html>

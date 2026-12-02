@@ -5143,6 +5143,38 @@ body.simple-mode .about-tool-name {
     justify-content: center;
 }
 
+/* Bold words inside a step's text stay in the sentence */
+.about-feature-list li p strong {
+    display: inline;
+    font-size: inherit;
+    margin: 0;
+}
+
+/* App Store card */
+.about-card-app {
+    border-color: rgba(244, 213, 113, 0.35);
+}
+
+.app-store-badge {
+    display: inline-block;
+    margin: 4px 0 20px;
+    line-height: 0;
+    border-radius: 10px;
+}
+
+.app-store-badge img {
+    width: 150px;
+    height: auto;
+    display: block;
+}
+
+.app-store-badge:hover { opacity: 0.85; }
+
+.app-store-badge:focus-visible {
+    outline: 2px solid #f4d571;
+    outline-offset: 3px;
+}
+
 /* Credits */
 .about-credits {
     display: flex;
@@ -5250,11 +5282,13 @@ body.simple-mode .about-credit-link {
     color: #1d7245;
 }
 
-body.ramadan-mode .about-card-support {
+body.ramadan-mode .about-card-support,
+body.ramadan-mode .about-card-app {
     border-color: rgba(139, 105, 20, 0.35);
 }
 
-body.simple-mode .about-card-support {
+body.simple-mode .about-card-support,
+body.simple-mode .about-card-app {
     border-color: rgba(29, 114, 69, 0.35);
 }
 

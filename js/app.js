@@ -1555,18 +1555,48 @@ function onboardingDetectLocation() {
 }
 
 // ─── Install nudge ────────────────────────────────────────────────────────────
-// Shown once on first mobile visit when the app is not already installed.
+// Shown once on a phone. iPhone: points to the App Store app (Safari already
+// shows Apple's own App Store banner, so only other browsers and the
+// home-screen web app get it). Android: how to add Nimazi to the home screen.
+const APP_STORE_URL = 'https://apps.apple.com/app/nimazi-prayer-times-quran/id6841256765';
+
+function installNudgeKey() {
+    return isIOSDevice() ? 'nimazi_appstore_nudge' : 'nimazi_install_nudge';
+}
+
 function showInstallNudge() {
-    if (IS_NATIVE_APP || window.matchMedia('(display-mode: standalone)').matches) return;
-    if (localStorage.getItem('nimazi_install_nudge')) return;
-    if (window.innerWidth > 768) return;
+    if (IS_NATIVE_APP || window.innerWidth > 768) return;
+    const ios = isIOSDevice();
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    if (ios) {
+        const safari = !standalone && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent);
+        if (safari) return;
+    } else if (standalone) {
+        return;
+    }
+    try { if (localStorage.getItem(installNudgeKey())) return; } catch (e) { return; }
     const nudge = document.getElementById('installNudge');
     if (!nudge) return;
+    if (ios) {
+        const text = document.getElementById('installNudgeText');
+        const link = document.getElementById('installNudgeLink');
+        const icon = nudge.querySelector('.install-nudge-icon');
+        if (text) { text.dataset.i18n = 'nudge.appStore'; text.textContent = t('nudge.appStore'); }
+        if (link) {
+            link.dataset.i18n = 'nudge.get';
+            link.textContent = t('nudge.get');
+            link.href = APP_STORE_URL;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.addEventListener('click', dismissInstallNudge);
+        }
+        if (icon) icon.textContent = 'install_mobile';
+    }
     setTimeout(() => nudge.classList.add('show'), 3000);
 }
 
 function dismissInstallNudge() {
-    localStorage.setItem('nimazi_install_nudge', '1');
+    try { localStorage.setItem(installNudgeKey(), '1'); } catch (e) {}
     const nudge = document.getElementById('installNudge');
     if (nudge) nudge.classList.remove('show');
 }

@@ -4,6 +4,7 @@
 A lightweight Islamic prayer time web app. Enter any city, postal code, or address and Nimazi will deliver accurate prayer times, play the Athan at each prayer, and guide you through how to pray — with no account and no tracking.
 
 🌐 **Live at [nimazi.com](https://nimazi.com)**
+📱 **iPhone and iPad: [Nimazi on the App Store](https://apps.apple.com/app/nimazi-prayer-times-quran/id6841256765)**
 
 ![License](https://img.shields.io/badge/license-Proprietary-lightgrey)
 

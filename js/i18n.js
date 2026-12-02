@@ -64,6 +64,7 @@ en: {
     'onboarding.title': 'Welcome to Nimazi', 'onboarding.subtitle': 'Your personal prayer companion. Enter your location to get accurate prayer times.',
     'onboarding.placeholder': 'City, postal code, or address', 'onboarding.detect': 'Detect my location', 'onboarding.start': 'Get Started',
     'nudge.text': 'Add Nimazi to your home screen for the best experience.', 'nudge.how': 'How?',
+    'nudge.appStore': 'Nimazi is now on the App Store.', 'nudge.get': 'Get it',
 
     'settings.title': 'Settings', 'settings.location': 'Location', 'settings.yourCity': 'Your City',
     'settings.prayerTimes': 'Prayer Times', 'settings.method': 'Calculation Method', 'settings.methodAuto': 'Automatic (by location)',
@@ -186,6 +187,7 @@ bn: {
     'onboarding.title': 'নিমাজিতে স্বাগতম', 'onboarding.subtitle': 'আপনার ব্যক্তিগত নামাজের সঙ্গী। সঠিক নামাজের সময় পেতে আপনার অবস্থান লিখুন।',
     'onboarding.placeholder': 'শহর, পোস্ট কোড বা ঠিকানা', 'onboarding.detect': 'আমার অবস্থান খুঁজুন', 'onboarding.start': 'শুরু করুন',
     'nudge.text': 'সবচেয়ে ভালো অভিজ্ঞতার জন্য নিমাজি হোম স্ক্রিনে যোগ করুন।', 'nudge.how': 'কীভাবে?',
+    'nudge.appStore': 'নিমাজি এখন অ্যাপ স্টোরে।', 'nudge.get': 'ডাউনলোড',
 
     'settings.title': 'সেটিংস', 'settings.location': 'অবস্থান', 'settings.yourCity': 'আপনার শহর',
     'settings.prayerTimes': 'নামাজের সময়', 'settings.method': 'হিসাবের পদ্ধতি', 'settings.methodAuto': 'স্বয়ংক্রিয় (অবস্থান অনুযায়ী)',
@@ -308,6 +310,7 @@ ur: {
     'onboarding.title': 'نمازی میں خوش آمدید', 'onboarding.subtitle': 'آپ کا ذاتی نماز کا ساتھی۔ درست اوقاتِ نماز کے لیے اپنا مقام درج کریں۔',
     'onboarding.placeholder': 'شہر، پوسٹل کوڈ یا پتہ', 'onboarding.detect': 'میرا مقام معلوم کریں', 'onboarding.start': 'شروع کریں',
     'nudge.text': 'بہترین تجربے کے لیے نمازی کو ہوم اسکرین پر شامل کریں۔', 'nudge.how': 'کیسے؟',
+    'nudge.appStore': 'نمازی اب ایپ اسٹور پر دستیاب ہے۔', 'nudge.get': 'حاصل کریں',
 
     'settings.title': 'ترتیبات', 'settings.location': 'مقام', 'settings.yourCity': 'آپ کا شہر',
     'settings.prayerTimes': 'نماز کے اوقات', 'settings.method': 'حساب کا طریقہ', 'settings.methodAuto': 'خودکار (مقام کے مطابق)',
@@ -430,6 +433,7 @@ ar: {
     'onboarding.title': 'مرحبًا بك في نمازي', 'onboarding.subtitle': 'رفيقك الشخصي في الصلاة. أدخل موقعك لتحصل على أوقات صلاة دقيقة.',
     'onboarding.placeholder': 'المدينة أو الرمز البريدي أو العنوان', 'onboarding.detect': 'تحديد موقعي', 'onboarding.start': 'ابدأ',
     'nudge.text': 'أضف نمازي إلى الشاشة الرئيسية للحصول على أفضل تجربة.', 'nudge.how': 'كيف؟',
+    'nudge.appStore': 'نمازي متوفر الآن على App Store.', 'nudge.get': 'تنزيل',
 
     'settings.title': 'الإعدادات', 'settings.location': 'الموقع', 'settings.yourCity': 'مدينتك',
     'settings.prayerTimes': 'أوقات الصلاة', 'settings.method': 'طريقة الحساب', 'settings.methodAuto': 'تلقائي (حسب الموقع)',
@@ -552,6 +556,7 @@ id: {
     'onboarding.title': 'Selamat datang di Nimazi', 'onboarding.subtitle': 'Teman salat pribadi Anda. Masukkan lokasi Anda untuk mendapatkan waktu salat yang akurat.',
     'onboarding.placeholder': 'Kota, kode pos, atau alamat', 'onboarding.detect': 'Deteksi lokasi saya', 'onboarding.start': 'Mulai',
     'nudge.text': 'Tambahkan Nimazi ke layar utama untuk pengalaman terbaik.', 'nudge.how': 'Caranya?',
+    'nudge.appStore': 'Nimazi kini tersedia di App Store.', 'nudge.get': 'Unduh',
 
     'settings.title': 'Pengaturan', 'settings.location': 'Lokasi', 'settings.yourCity': 'Kota Anda',
     'settings.prayerTimes': 'Waktu Salat', 'settings.method': 'Metode Perhitungan', 'settings.methodAuto': 'Otomatis (sesuai lokasi)',

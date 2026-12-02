@@ -19,6 +19,7 @@ const INCLUDE = [
     'athan',
     'assets/favicon',
     'assets/images',
+    'assets/badges',
     'assets/svg/nimazi-symbol-white.svg',
 ];
 
