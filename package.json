@@ -1,6 +1,6 @@
 {
   "name": "nimazi",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Nimazi prayer companion: the website plus the iOS and Android apps (Capacitor).",
   "scripts": {
