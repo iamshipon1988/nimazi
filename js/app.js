@@ -1180,6 +1180,8 @@ function checkPrayerTime() {
 
     // Store app: if Nimazi is open at prayer time, the full Athan plays here and
     // native-alerts.js cancels that prayer's notification so the two don't overlap.
+    // On Android the phone plays it natively (open or not), so the page stays quiet.
+    if (usesNativeAlerts() && settings.nativeAlerts && NativeAlerts.playsAthanNatively()) return;
 
     // Only check the 5 main prayers
     const mainPrayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];

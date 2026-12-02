@@ -9,10 +9,13 @@ each Athan voice becomes a 29-second clip that fades out:
   iOS:     ios/App/App/Sounds/athan_<voice>.caf        (IMA4, in the app bundle)
   Android: android/app/src/main/res/raw/athan_<voice>.m4a   (AAC)
 
+Android also plays the whole Athan at prayer time (com.nimazi.app.athan), so
+the full recordings are copied too: res/raw/athan_full_<voice>.mp3
+
 Uses macOS's afconvert (no other tools needed). Run from the repo root:
   python3 scripts/make-athan-clips.py
 """
-import array, os, re, subprocess, sys, tempfile, wave
+import array, os, re, shutil, subprocess, sys, tempfile, wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'athan')
@@ -66,7 +69,8 @@ def main():
             secs = make_clip(os.path.join(SRC, name), clip)
             run('afconvert', '-f', 'caff', '-d', 'ima4', clip, os.path.join(IOS_OUT, f'athan_{key}.caf'))
             run('afconvert', '-f', 'm4af', '-d', 'aac', clip, os.path.join(ANDROID_OUT, f'athan_{key}.m4a'))
-        print(f'{name:24} -> athan_{key}  ({secs:.1f} s)')
+        shutil.copyfile(os.path.join(SRC, name), os.path.join(ANDROID_OUT, f'athan_full_{key}.mp3'))
+        print(f'{name:24} -> athan_{key}  ({secs:.1f} s) + athan_full_{key}.mp3')
 
 
 if __name__ == '__main__':

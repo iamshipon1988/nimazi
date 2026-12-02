@@ -1,5 +1,15 @@
 package com.nimazi.app;
 
-import com.getcapacitor.BridgeActivity;
+import android.os.Bundle;
 
-public class MainActivity extends BridgeActivity {}
+import com.getcapacitor.BridgeActivity;
+import com.nimazi.app.athan.AthanPlugin;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        // The app's own plugin (full Athan at prayer time, Android only)
+        registerPlugin(AthanPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+}

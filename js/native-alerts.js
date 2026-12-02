@@ -22,6 +22,10 @@
 const NativeAlerts = (() => {
     const plugin = IS_NATIVE_APP && window.Capacitor.Plugins ? window.Capacitor.Plugins.LocalNotifications : null;
     const isAndroid = IS_NATIVE_APP && window.Capacitor.getPlatform() === 'android';
+    // Android: the app's own plugin (android/…/athan) plays the full Athan at prayer
+    // time even with Nimazi closed, unless the phone is on silent or Do Not Disturb.
+    // Local Notifications are then only used for the permission prompts.
+    const athanAlarm = isAndroid && window.Capacitor.Plugins ? window.Capacitor.Plugins.AthanAlarm || null : null;
     const PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
     const DAYS = 12;
     const MAX_PENDING = 60;
@@ -40,7 +44,7 @@ const NativeAlerts = (() => {
         return JSON.stringify({
             loc: s.location, type: s.locationType, lat: s.lat, lng: s.lng,
             calc: prayerCalcQuery(s), bells: PRAYERS.map(p => athanEnabled(s, p)),
-            voice: voiceKey(s), lang: APP_LANG, clock: CLOCK_24,
+            voice: voiceKey(s), lang: APP_LANG, clock: CLOCK_24, length: s.athanLength,
         });
     }
 
@@ -125,7 +129,7 @@ const NativeAlerts = (() => {
     async function schedule(s, { force = false } = {}) {
         if (!plugin) return null;
         if (!s.nativeAlerts || !s.location) {
-            if (loadState().sig) { await cancelAll(); saveState({}); }
+            if (loadState().sig) { await cancelAll(); if (athanAlarm) await athanAlarm.cancelAll(); saveState({}); }
             return null;
         }
         if ((await permissionState()) !== 'granted') return null;
@@ -136,6 +140,28 @@ const NativeAlerts = (() => {
 
         const list = await upcoming(s);
         const voice = voiceKey(s);
+
+        if (athanAlarm) {
+            await cancelAll();   // notifications scheduled by 1.0.x
+            const alarms = list.map(x => {
+                const name = prayerLabel(x.prayer);
+                return {
+                    id: Math.floor(x.at / 60000),
+                    at: x.at,
+                    prayer: x.prayer,
+                    title: `${name} · ${timeLabel(x.at, x.tz)}`,
+                    body: t('alerts.timeFor', { prayer: name }),
+                    sound: voice.replace(/^athan_/, 'athan_full_'),   // res/raw/athan_full_<voice>.mp3
+                    maxSeconds: s.athanLength === 'short' ? 15 : 0,
+                    stopLabel: t('athan.stop'),
+                };
+            });
+            await athanAlarm.schedule({ alarms });
+            const next = list[0] ? { prayer: list[0].prayer, label: timeLabel(list[0].at, list[0].tz) } : null;
+            saveState({ sig, at: Date.now(), next, count: alarms.length });
+            return next;
+        }
+
         await ensureChannel(voice, s);
         const exact = await exactAllowed();
 
@@ -179,6 +205,7 @@ const NativeAlerts = (() => {
     async function disable() {
         saveSettingsToStorage({ ...loadSettingsFromStorage(), nativeAlerts: false });
         if (plugin) await cancelAll();
+        if (athanAlarm) await athanAlarm.cancelAll();
         saveState({});
     }
 
@@ -195,7 +222,8 @@ const NativeAlerts = (() => {
     // the Prayer screen does it itself (app.js); other pages open it at prayer time.
     let handedOver = false;
     async function handOver() {
-        if (!plugin || document.visibilityState !== 'visible' || !loadSettingsFromStorage().nativeAlerts) return;
+        // Android plays the full Athan natively, app open or not: nothing to hand over
+        if (!plugin || athanAlarm || document.visibilityState !== 'visible' || !loadSettingsFromStorage().nativeAlerts) return;
         let pending = [];
         try { pending = (await plugin.getPending()).notifications || []; } catch (e) { return; }
         const now = Date.now();
@@ -229,5 +257,8 @@ const NativeAlerts = (() => {
         refresh();
     }
 
-    return { available, enable, disable, refresh, permissionState, exactAllowed, isAndroid };
+    /** True when the phone itself plays the full Athan at prayer time (Android). */
+    const playsAthanNatively = () => Boolean(athanAlarm);
+
+    return { available, enable, disable, refresh, permissionState, exactAllowed, isAndroid, playsAthanNatively };
 })();
