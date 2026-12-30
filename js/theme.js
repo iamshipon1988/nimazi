@@ -176,3 +176,31 @@ function applyThemeClass(theme, ramadan) {
 }
 
 applyThemeClass(loadSettingsFromStorage().theme);
+
+// The launcher follows the calendar even if the user prefers Kids or Simple.
+// A manual theme preview never changes the device's home screen.
+async function syncSeasonalIcon(enabled, date = new Date()) {
+    const month = hijriMonth(date);
+    if (enabled && month == null) return;
+    const ramadan = enabled && month === 9;
+    if (IS_NATIVE_APP) {
+        await window.Capacitor.Plugins.SeasonalIcon.apply({ ramadan });
+    } else {
+        const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+        if (icon) icon.href = 'assets/favicon/' + (ramadan ? 'ramadan.svg' : 'favicon.svg');
+    }
+}
+
+let iconTimer;
+function refreshSeasonalIcon() {
+    clearTimeout(iconTimer);
+    if (document.hidden) return;
+    if (!IS_NATIVE_APP || loadSettingsFromStorage().seasonalIcon === true) {
+        syncSeasonalIcon(true).catch(error => console.warn('Seasonal icon:', error));
+    }
+    const midnight = new Date();
+    midnight.setHours(24, 0, 1, 0);
+    iconTimer = setTimeout(refreshSeasonalIcon, midnight - Date.now());
+}
+window.addEventListener('pageshow', refreshSeasonalIcon);
+document.addEventListener('visibilitychange', refreshSeasonalIcon);

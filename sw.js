@@ -10,7 +10,7 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v31';
+const CACHE_VERSION = 'nimazi-v34';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [
@@ -29,6 +29,7 @@ const APP_SHELL = [
     'js/i18n.js',
     'js/utils.js',
     'js/app.js',
+    'js/ramadan.js',
     'js/guide.js',
     'js/settings.js',
     'js/qibla.js',
@@ -47,6 +48,7 @@ const APP_SHELL = [
     'assets/images/bg-kids.jpg',
     'assets/svg/nimazi-symbol-white.svg',
     'assets/favicon/favicon.svg',
+    'assets/favicon/ramadan.svg',
     'assets/favicon/favicon-96x96.png',
     'assets/favicon/apple-touch-icon.png',
     'assets/favicon/web-app-manifest-192x192.png',

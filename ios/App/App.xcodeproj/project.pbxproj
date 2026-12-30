@@ -19,6 +19,8 @@
 		A7A000000000000000000002 /* athan_al_hussaini.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000001 /* athan_al_hussaini.caf */; };
 		A7A000000000000000000102 /* athan_alaqsa.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000101 /* athan_alaqsa.caf */; };
 		A7A000000000000000000202 /* athan_default.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000201 /* athan_default.caf */; };
+		A7A000000000000000000B02 /* ramadan_suhoor.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000B01 /* ramadan_suhoor.caf */; };
+		A7A000000000000000000C02 /* ramadan_iftar.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000C01 /* ramadan_iftar.caf */; };
 		A7A000000000000000000302 /* athan_hafez.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000301 /* athan_hafez.caf */; };
 		A7A000000000000000000402 /* athan_madinah.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000401 /* athan_madinah.caf */; };
 		A7A000000000000000000502 /* athan_makkah.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000501 /* athan_makkah.caf */; };
@@ -43,6 +45,8 @@
 		A7A000000000000000000001 /* athan_al_hussaini.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_al_hussaini.caf; sourceTree = "<group>"; };
 		A7A000000000000000000101 /* athan_alaqsa.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_alaqsa.caf; sourceTree = "<group>"; };
 		A7A000000000000000000201 /* athan_default.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_default.caf; sourceTree = "<group>"; };
+		A7A000000000000000000B01 /* ramadan_suhoor.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ramadan_suhoor.caf; sourceTree = "<group>"; };
+		A7A000000000000000000C01 /* ramadan_iftar.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ramadan_iftar.caf; sourceTree = "<group>"; };
 		A7A000000000000000000301 /* athan_hafez.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_hafez.caf; sourceTree = "<group>"; };
 		A7A000000000000000000401 /* athan_madinah.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_madinah.caf; sourceTree = "<group>"; };
 		A7A000000000000000000501 /* athan_makkah.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_makkah.caf; sourceTree = "<group>"; };
@@ -104,6 +108,8 @@
 				A7A000000000000000000001 /* athan_al_hussaini.caf */,
 				A7A000000000000000000101 /* athan_alaqsa.caf */,
 				A7A000000000000000000201 /* athan_default.caf */,
+				A7A000000000000000000B01 /* ramadan_suhoor.caf */,
+				A7A000000000000000000C01 /* ramadan_iftar.caf */,
 				A7A000000000000000000301 /* athan_hafez.caf */,
 				A7A000000000000000000401 /* athan_madinah.caf */,
 				A7A000000000000000000501 /* athan_makkah.caf */,
@@ -185,6 +191,8 @@
 				A7A000000000000000000002 /* athan_al_hussaini.caf in Resources */,
 				A7A000000000000000000102 /* athan_alaqsa.caf in Resources */,
 				A7A000000000000000000202 /* athan_default.caf in Resources */,
+				A7A000000000000000000B02 /* ramadan_suhoor.caf in Resources */,
+				A7A000000000000000000C02 /* ramadan_iftar.caf in Resources */,
 				A7A000000000000000000302 /* athan_hafez.caf in Resources */,
 				A7A000000000000000000402 /* athan_madinah.caf in Resources */,
 				A7A000000000000000000502 /* athan_makkah.caf in Resources */,
@@ -346,9 +354,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = Ramadan;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 5Y7NBCKHJP;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -356,7 +365,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.1.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.nimazi.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -369,9 +378,10 @@
 		504EC3181FED79650016851F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = Ramadan;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 5Y7NBCKHJP;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -379,7 +389,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nimazi.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";

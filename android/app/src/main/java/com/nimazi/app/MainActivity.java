@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // The app's own plugin (full Athan at prayer time, Android only)
         registerPlugin(AthanPlugin.class);
+        registerPlugin(SeasonalIconPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

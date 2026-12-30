@@ -8117,3 +8117,50 @@ html.is-native-app :is(.mobile-bottom-nav, .desktop-side-nav, button, .quran-btn
     -webkit-user-select: none;
     user-select: none;
 }
+
+/* Ramadan home card */
+.fast-card {
+    margin: 0 0 12px;
+    padding: 14px 18px;
+    border-radius: 20px;
+    color: #fff9ed;
+    background: radial-gradient(ellipse at top right, #494073, transparent 74%), #1b2043;
+    border: 1px solid #ffdf912e;
+    font-size: 15px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+.fast-row { display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
+.fast-heading, .fast-heading a { color: #ffe09a; font-weight: 600; font-size: .91em; }
+.fast-heading a { text-underline-offset: 3px; }
+.fast-main { margin: 5px 0; font-weight: 600; font-size: 1.08em; }
+#fastTimer { font-size: clamp(19px, 5.4vw, 26px); white-space: nowrap; }
+.fast-times { font-size: .9em; color: #dedff7; }
+.fast-times bdi { color: white; font-weight: 600; margin-inline-start: 3px; }
+#fastProgress {
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    border: none;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #ffffff35;
+    margin: 3px 0 8px;
+}
+#fastProgress:not([hidden]) { display: block; }
+#fastProgress::-webkit-progress-bar { background: transparent; }
+#fastProgress::-webkit-progress-value { background: #ffda82; border-radius: 5px; }
+#fastProgress::-moz-progress-bar { background: #ffda82; border-radius: 5px; }
+body.simple-mode .fast-card { font-size: 18px; background: #173f39; }
+body.kids-mode .fast-card { background: #423187; }
+#fastReminders:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -10px -8px;
+    order: 1;
+    text-decoration: none;
+}
+#fastGuide { margin-inline-start: auto; }

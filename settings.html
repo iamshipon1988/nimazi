@@ -29,9 +29,9 @@
 </head>
 
 <body class="settingsPage">
-<script src="js/theme.js?v=29"></script>
-<script src="js/i18n.js?v=29"></script>
-<script src="js/native-alerts.js?v=29"></script>
+<script src="js/theme.js?v=30"></script>
+<script src="js/i18n.js?v=32"></script>
+<script src="js/native-alerts.js?v=30"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -190,6 +190,14 @@
                 </select>
             </div>
 
+            <div class="form-group" id="seasonalIconGroup" style="display:none">
+                <label for="seasonalIconSelect" data-i18n="settings.appIcon">Home screen icon</label>
+                <select id="seasonalIconSelect">
+                    <option value="0" data-i18n="settings.standardIcon">Always use the original icon</option>
+                    <option value="1" data-i18n="settings.seasonalIcon">Automatically switch during Ramadan and back after</option>
+                </select>
+            </div>
+
             <div class="form-group">
                 <label for="athanSelect" data-i18n="settings.athanVoice">Athan Voice</label>
                 <select id="athanSelect">
@@ -231,6 +239,19 @@
                 <div class="settings-help-text"><span class="material-icons inline-icon" aria-hidden="true">notifications_active</span> <span data-i18n="settings.alertsBellsHelp">Choose which prayers with the bell next to each prayer on the Prayer screen.</span></div>
             </div>
 
+            <section id="ramadanReminders" hidden>
+                <h2 class="settings-section-title" data-i18n="ramadan.reminders">Ramadan reminders</h2>
+                <div class="form-group">
+                    <label for="suhoorSelect" data-i18n="ramadan.suhoorBefore">Suhoor wake-up before Fajr</label>
+                    <select id="suhoorSelect" aria-describedby="reminderHelp"></select>
+                </div>
+                <div class="form-group">
+                    <label for="iftarSelect" data-i18n="ramadan.iftarBefore">Iftar reminder before Maghrib</label>
+                    <select id="iftarSelect" aria-describedby="reminderHelp"></select>
+                    <div class="settings-help-text" id="reminderHelp" data-i18n="ramadan.reminderHelp"></div>
+                    <div class="settings-help-text" id="reminderWarning" role="status" hidden></div>
+                </div>
+            </section>
         </div>
 
         <div class="settings-page-actions">
@@ -312,6 +333,6 @@
 
 <script src="js/utils.js?v=29"></script>
 <script src="js/push.js?v=29"></script>
-<script src="js/settings.js?v=29"></script>
+<script src="js/settings.js?v=31"></script>
 </body>
 </html>

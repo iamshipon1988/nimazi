@@ -8,7 +8,7 @@
 //  tapping it opens the Prayer screen and plays the full Athan.
 //
 //  The next 12 days are scheduled (iOS keeps at most 64 pending
-//  notifications: 12 × 5 = 60) from Aladhan's monthly calendar, with the
+//  notifications, so take the first 60 including Ramadan reminders) with the
 //  same calculation settings as the Prayer screen. The schedule is redone
 //  when settings or bells change, and at most once a day otherwise, each
 //  time the app is opened.
@@ -24,10 +24,15 @@ const NativeAlerts = (() => {
     const isAndroid = IS_NATIVE_APP && window.Capacitor.getPlatform() === 'android';
     // Android: the app's own plugin (android/…/athan) plays the full Athan at prayer
     // time even with Nimazi closed, unless the phone is on silent or Do Not Disturb.
-    // Local Notifications are then only used for the permission prompts.
+    // Ramadan reminders use Local Notifications on both platforms.
     const athanAlarm = isAndroid && window.Capacitor.Plugins ? window.Capacitor.Plugins.AthanAlarm || null : null;
     const PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
     const DAYS = 12;
+    const REMINDERS = {
+        suhoor: { prayer: 'Fajr', minutes: [15, 30, 45, 60, 90, 120], base: 100000000 },
+        iftar: { prayer: 'Maghrib', minutes: [5, 10, 15, 30, 45, 60], base: 200000000 },
+    };
+    const hasReminders = s => Object.keys(REMINDERS).some(k => REMINDERS[k].minutes.includes(s[k]));
     const MAX_PENDING = 60;
     const STATE_KEY = 'nimazi_native_alerts';
     const REFRESH_MS = 24 * 60 * 60 * 1000;
@@ -42,6 +47,7 @@ const NativeAlerts = (() => {
     /** Everything that changes what gets scheduled. */
     function signature(s) {
         return JSON.stringify({
+            athan: Boolean(s.nativeAlerts), suhoor: s.suhoor, iftar: s.iftar,
             loc: s.location, type: s.locationType, lat: s.lat, lng: s.lng,
             calc: prayerCalcQuery(s), bells: PRAYERS.map(p => athanEnabled(s, p)),
             voice: voiceKey(s), lang: APP_LANG, clock: CLOCK_24, length: s.athanLength,
@@ -71,41 +77,64 @@ const NativeAlerts = (() => {
         const base = (s.locationType === 'coords' && s.lat && s.lng)
             ? `https://api.aladhan.com/v1/calendar/${year}/${month}?latitude=${s.lat}&longitude=${s.lng}`
             : `https://api.aladhan.com/v1/calendarByAddress/${year}/${month}?address=${encodeURIComponent(s.location)}`;
-        const res = await fetch(`${base}&iso8601=true${prayerCalcQuery(s)}`);
-        if (!res.ok) throw new Error('Aladhan HTTP ' + res.status);
-        const data = await res.json();
-        if (data.code !== 200 || !Array.isArray(data.data)) throw new Error('Aladhan: bad response');
-        return data.data;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        try {
+            const res = await fetch(`${base}&iso8601=true${prayerCalcQuery(s)}`, { signal: controller.signal });
+            if (!res.ok) throw new Error('Aladhan HTTP ' + res.status);
+            const data = await res.json();
+            if (data.code !== 200 || !Array.isArray(data.data)) throw new Error('Aladhan: bad response');
+            return data.data;
+        } finally {
+            clearTimeout(timeout);
+        }
     }
 
-    /** Upcoming prayers with the bell on, soonest first: [{ prayer, at (ms), tz }] */
+    // Compute offsets from the adjusted ISO instant, including across midnight and DST.
     async function upcoming(s) {
         const now = new Date();
-        const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-        const months = [[now.getFullYear(), now.getMonth() + 1], [next.getFullYear(), next.getMonth() + 1]];
+        // Include adjacent months only at boundaries. A selected city can
+        // already be on a different date from the phone.
+        const months = [[now.getFullYear(), now.getMonth() + 1]];
+        for (const offset of [-2, DAYS + 2]) {
+            const edge = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+            if (edge.getMonth() !== now.getMonth()) months.push([edge.getFullYear(), edge.getMonth() + 1]);
+        }
         const days = (await Promise.all(months.map(([y, m]) => fetchMonth(s, y, m)))).flat();
         const from = now.getTime() + 3 * 1000;   // a prayer handed to the open app may be seconds away
         const until = now.getTime() + DAYS * 24 * 60 * 60 * 1000;
         const out = [];
         for (const day of days) {
+            const tz = day.meta?.timezone;
+            if (Number(day.date?.hijri?.month?.number) === 9) {
+                for (const [kind, rule] of Object.entries(REMINDERS)) {
+                    if (!rule.minutes.includes(s[kind])) continue;
+                    const event = Date.parse(day.timings?.[rule.prayer]);
+                    const at = event - s[kind] * 60000;
+                    if (at > from && at <= until) out.push({ kind, event, at, tz });
+                }
+            }
+            if (!s.nativeAlerts) continue;
             for (const prayer of PRAYERS) {
                 if (!athanEnabled(s, prayer)) continue;
                 const at = Date.parse(day.timings && day.timings[prayer]);
-                if (Number.isFinite(at) && at > from && at <= until) out.push({ prayer, at, tz: day.meta && day.meta.timezone });
+                if (Number.isFinite(at) && at > from && at <= until) out.push({ prayer, at, tz });
             }
         }
-        return out.sort((a, b) => a.at - b.at).slice(0, MAX_PENDING);
+        out.sort((a, b) => a.at - b.at);
+        // Android Athan alarms have a separate queue. On iOS keep the nearest
+        // events of both types within the existing notification budget.
+        return athanAlarm ? out : out.slice(0, MAX_PENDING);
     }
 
     function timeLabel(at, tz) {
         try { return formatClock(new Date(at), { timeZone: tz || undefined }); } catch (e) { return formatClock(new Date(at)); }
     }
 
-    async function cancelAll() {
+    async function cancelLocal(matches = () => true) {
         const { notifications } = await plugin.getPending();
-        if (notifications && notifications.length) {
-            await plugin.cancel({ notifications: notifications.map(n => ({ id: n.id })) });
-        }
+        const ids = (notifications || []).filter(n => matches(Number(n.id))).map(n => ({ id: n.id }));
+        if (ids.length) await plugin.cancel({ notifications: ids });
     }
 
     /** Android 8+: the sound belongs to a channel, one per voice (a channel's sound can't change). */
@@ -122,28 +151,58 @@ const NativeAlerts = (() => {
         });
     }
 
-    /**
-     * Bring the phone's schedule in line with the settings. Cheap when nothing
-     * changed (no network). Returns the next alert { prayer, label } or null.
-     */
+    function reminderNotification(x, exact) {
+        const rule = REMINDERS[x.kind];
+        return {
+            id: rule.base + Math.floor(x.event / 60000),
+            title: t('ramadan.' + x.kind + 'Alert'),
+            body: prayerLabel(rule.prayer) + ' · ' + timeLabel(x.event, x.tz),
+            schedule: { at: new Date(x.at), allowWhileIdle: true },
+            sound: 'ramadan_' + x.kind + (isAndroid ? '.m4a' : '.caf'),
+            channelId: 'ramadan_' + x.kind,
+            isExactNotification: exact,
+            autoCancel: true,
+            extra: { reminder: x.kind, at: x.at },
+        };
+    }
+
+    // A slow calendar fetch from app startup must not overwrite a newer Save.
+    let revision = 0;
     async function schedule(s, { force = false } = {}) {
         if (!plugin) return null;
-        if (!s.nativeAlerts || !s.location) {
-            if (loadState().sig) { await cancelAll(); if (athanAlarm) await athanAlarm.cancelAll(); saveState({}); }
+        const state = loadState();
+        if ((!s.nativeAlerts && !hasReminders(s)) || !s.location) {
+            ++revision;
+            if (state.sig || force) {
+                await cancelLocal();
+                if (athanAlarm) await athanAlarm.cancelAll();
+                saveState({});
+            }
             return null;
         }
-        if ((await permissionState()) !== 'granted') return null;
-
         const sig = signature(s);
-        const state = loadState();
         if (!force && state.sig === sig && Date.now() - (state.at || 0) < REFRESH_MS) return state.next || null;
-
+        const current = ++revision;
+        if ((await permissionState()) !== 'granted') return null;
         const list = await upcoming(s);
+        if (current !== revision) return null;
+        const prayers = list.filter(x => x.prayer);
+        const reminders = list.filter(x => x.kind);
+        const exact = await exactAllowed();
+        const notifications = reminders.map(x => reminderNotification(x, exact));
+        if (isAndroid) {
+            for (const kind of new Set(reminders.map(x => x.kind))) {
+                await plugin.createChannel({
+                    id: 'ramadan_' + kind, name: t('ramadan.' + kind + 'Alert'),
+                    sound: 'ramadan_' + kind + '.m4a', importance: 5, vibration: true, visibility: 1,
+                });
+            }
+        }
+        if (current !== revision) return null;
         const voice = voiceKey(s);
 
         if (athanAlarm) {
-            await cancelAll();   // notifications scheduled by 1.0.x
-            const alarms = list.map(x => {
+            const alarms = prayers.map(x => {
                 const name = prayerLabel(x.prayer);
                 return {
                     id: Math.floor(x.at / 60000),
@@ -157,38 +216,35 @@ const NativeAlerts = (() => {
                 };
             });
             await athanAlarm.schedule({ alarms });
-            const next = list[0] ? { prayer: list[0].prayer, label: timeLabel(list[0].at, list[0].tz) } : null;
-            saveState({ sig, at: Date.now(), next, count: alarms.length });
-            return next;
+        } else if (prayers.length) {
+            await ensureChannel(voice, s);
+            for (const x of prayers) {
+                const name = prayerLabel(x.prayer);
+                notifications.push({
+                    id: Math.floor(x.at / 60000),
+                    title: `${name} · ${timeLabel(x.at, x.tz)}`,
+                    body: t('alerts.body', { prayer: name }),
+                    schedule: { at: new Date(x.at), allowWhileIdle: true },
+                    sound: isAndroid ? `${voice}.m4a` : `${voice}.caf`,
+                    channelId: voice, isExactNotification: exact, autoCancel: true,
+                    extra: { prayer: x.prayer, at: x.at },
+                });
+            }
         }
-
-        await ensureChannel(voice, s);
-        const exact = await exactAllowed();
-
-        await cancelAll();
-        const notifications = list.map(x => {
-            const name = prayerLabel(x.prayer);
-            return {
-                id: Math.floor(x.at / 60000),   // minutes since 1970: unique per prayer, fits in 32 bits
-                title: `${name} · ${timeLabel(x.at, x.tz)}`,
-                body: t('alerts.body', { prayer: name }),
-                schedule: { at: new Date(x.at), allowWhileIdle: true },
-                sound: isAndroid ? `${voice}.m4a` : `${voice}.caf`,
-                channelId: voice,
-                isExactNotification: exact,     // never pop the Alarms screen on a routine refresh
-                autoCancel: true,
-                extra: { prayer: x.prayer, at: x.at },
-            };
-        });
+        if (current !== revision) return null;
+        // Replace matching IDs in place. Only remove obsolete slots first.
+        const keep = new Set(notifications.map(n => n.id));
+        await cancelLocal(id => !keep.has(id));
+        if (current !== revision) return null;
         if (notifications.length) await plugin.schedule({ notifications });
 
-        const next = list[0] ? { prayer: list[0].prayer, label: timeLabel(list[0].at, list[0].tz) } : null;
-        saveState({ sig, at: Date.now(), next, count: notifications.length });
+        const next = prayers[0] ? { prayer: prayers[0].prayer, label: timeLabel(prayers[0].at, prayers[0].tz) } : null;
+        saveState({ sig, at: Date.now(), next, count: list.length });
         return next;
     }
 
     /** Turn alerts on: ask for permission (and on Android, exact alarms), then schedule. */
-    async function enable(s) {
+    async function requestAccess(s) {
         if (!plugin) throw new Error(t('toast.enableFailed'));
         if (!s.location) throw new Error(t('settings.enterCity'));
         let perm = await plugin.checkPermissions();
@@ -197,16 +253,35 @@ const NativeAlerts = (() => {
         if (!(await exactAllowed())) {
             try { await plugin.changeExactNotificationSetting(); } catch (e) {}
         }
+    }
+
+    async function enable(s) {
+        await requestAccess(s);
         const saved = { ...loadSettingsFromStorage(), nativeAlerts: true };
         saveSettingsToStorage(saved);
-        return schedule({ ...s, nativeAlerts: true }, { force: true });
+        return schedule({ ...s, suhoor: saved.suhoor, iftar: saved.iftar, nativeAlerts: true }, { force: true });
     }
 
     async function disable() {
         saveSettingsToStorage({ ...loadSettingsFromStorage(), nativeAlerts: false });
-        if (plugin) await cancelAll();
+        ++revision;
+        if (plugin) await cancelLocal(id => id < REMINDERS.suhoor.base);
         if (athanAlarm) await athanAlarm.cancelAll();
         saveState({});
+    }
+
+    // Removing a reminder works offline and leaves all other alarms intact.
+    async function saveReminders(previous, next) {
+        const removedOnly = Object.keys(REMINDERS).every(k => !next[k] || previous[k] === next[k]);
+        if (removedOnly) {
+            ++revision;
+            await cancelLocal(id => (!next.suhoor && id >= REMINDERS.suhoor.base && id < REMINDERS.iftar.base)
+                || (!next.iftar && id >= REMINDERS.iftar.base));
+            saveState({});
+            return;
+        }
+        await requestAccess(next);
+        await schedule(next, { force: true });
     }
 
     /** Re-check the schedule from saved settings (page load, return to the app, settings change). */
@@ -241,6 +316,10 @@ const NativeAlerts = (() => {
 
     if (plugin) {
         setInterval(handOver, 10000);
+        // A tablet can stay on the Prayer screen for days without resuming.
+        setInterval(() => {
+            if (document.visibilityState === 'visible') refresh();
+        }, 3600000);
         // Leaving the app after an alert was handed over: put it back if it's still ahead
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'hidden' && handedOver) { handedOver = false; refresh({ force: true }); }
@@ -249,7 +328,8 @@ const NativeAlerts = (() => {
         // Tapping an alert: Prayer screen, which plays the full Athan (see handleAthanDeepLink in app.js)
         plugin.addListener('localNotificationActionPerformed', (event) => {
             const prayer = event && event.notification && event.notification.extra && event.notification.extra.prayer;
-            if (PRAYERS.includes(prayer)) location.href = `index.html?athan=${prayer}`;
+            if (event?.notification?.extra?.reminder) location.href = 'index.html';
+            else if (PRAYERS.includes(prayer)) location.href = `index.html?athan=${prayer}`;
         });
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') refresh();
@@ -260,5 +340,5 @@ const NativeAlerts = (() => {
     /** True when the phone itself plays the full Athan at prayer time (Android). */
     const playsAthanNatively = () => Boolean(athanAlarm);
 
-    return { available, enable, disable, refresh, permissionState, exactAllowed, isAndroid, playsAthanNatively };
+    return { available, enable, disable, refresh, REMINDERS, hasReminders, saveReminders, permissionState, exactAllowed, isAndroid, playsAthanNatively };
 })();

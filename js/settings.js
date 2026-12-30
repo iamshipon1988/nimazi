@@ -16,11 +16,30 @@ let pendingAdjustments = {};   // edited copy of settings.adjustments, saved on 
     }
 
     document.getElementById('themeSelect').value = s.theme;
+    if (IS_NATIVE_APP && window.Capacitor.Plugins.SeasonalIcon) {
+        document.getElementById('seasonalIconGroup').style.removeProperty('display');
+        document.getElementById('seasonalIconSelect').value = s.seasonalIcon ? '1' : '0';
+    }
     document.getElementById('athanSelect').value = s.athan;
     document.getElementById('athanLengthSelect').value = s.athanLength;
     document.getElementById('keepScreenOnSelect').value = s.keepScreenOn ? '1' : '0';
     document.getElementById('languageSelect').value = LANGUAGES[s.language] ? s.language : 'auto';
     document.getElementById('clockSelect').value = ['12', '24'].includes(s.clock) ? s.clock : 'auto';
+
+    if (usesNativeAlertsHere()) {
+        document.getElementById('ramadanReminders').hidden = false;
+        for (const [kind, rule] of Object.entries(NativeAlerts.REMINDERS)) {
+            const select = document.getElementById(kind + 'Select');
+            select.add(new Option(t('settings.off'), '0'));
+            for (const n of rule.minutes) {
+                select.add(new Option(t('settings.minutes', { n: formatNumber(n) }), String(n)));
+            }
+            select.value = String(s[kind] || 0);
+        }
+        if (location.hash === '#ramadanReminders') {
+            requestAnimationFrame(() => document.getElementById('ramadanReminders').scrollIntoView());
+        }
+    }
 
     // Prayer names + button labels on the adjustment rows
     document.querySelectorAll('.adjust-row').forEach(row => {
@@ -99,6 +118,9 @@ function readSettingsForm() {
         lat:          input.dataset.lat ? parseFloat(input.dataset.lat) : null,
         lng:          input.dataset.lng ? parseFloat(input.dataset.lng) : null,
         locationType: input.dataset.locationType || 'address',
+        suhoor: Number(document.getElementById('suhoorSelect').value),
+        iftar: Number(document.getElementById('iftarSelect').value),
+        seasonalIcon: document.getElementById('seasonalIconSelect').value === '1',
         theme:        document.getElementById('themeSelect').value,
         athan:        document.getElementById('athanSelect').value,
         athanLength:  document.getElementById('athanLengthSelect').value,
@@ -119,10 +141,36 @@ async function saveSettings() {
         return;
     }
 
+    const previous = loadSettingsFromStorage();
+    const changed = usesNativeAlertsHere() && Object.keys(NativeAlerts.REMINDERS)
+        .some(k => (previous[k] || 0) !== next[k]);
+    if (changed) {
+        const btn = document.querySelector('.settings-save-button');
+        btn.disabled = true;
+        btn.textContent = t('common.saving');
+        try {
+            await NativeAlerts.saveReminders(previous, next);
+        } catch (error) {
+            console.warn('Ramadan reminders:', error);
+            btn.disabled = false;
+            btn.textContent = t('common.save');
+            alert(t(await NativeAlerts.permissionState() === 'granted' ? 'ramadan.reminderError' : 'settings.alertsBlockedApp'));
+            return;
+        }
+    }
+    if (IS_NATIVE_APP && next.seasonalIcon !== Boolean(previous.seasonalIcon)) {
+        try {
+            await syncSeasonalIcon(next.seasonalIcon);
+        } catch (error) {
+            console.warn('Seasonal icon:', error);
+            next.seasonalIcon = Boolean(previous.seasonalIcon);
+            alert(t('settings.iconError'));
+        }
+    }
     saveSettingsToStorage(next);
 
     // Store app: reschedule the phone's alerts for the new location / settings / voice
-    if (next.nativeAlerts && usesNativeAlertsHere()) {
+    if (!changed && usesNativeAlertsHere() && (next.nativeAlerts || NativeAlerts.hasReminders(next))) {
         const btn = document.querySelector('.settings-save-button');
         if (btn) { btn.disabled = true; btn.textContent = t('common.saving'); }
         await Promise.race([NativeAlerts.refresh({ force: true }), new Promise(resolve => setTimeout(resolve, 8000))]);
@@ -206,6 +254,12 @@ async function updateNativeAlertsUI(message) {
     const status = document.getElementById('notificationStatus');
     const s = loadSettingsFromStorage();
     const perm = await NativeAlerts.permissionState();
+    const warning = document.getElementById('reminderWarning');
+    warning.hidden = true;
+    if (NativeAlerts.hasReminders(s) && (perm !== 'granted' || !(await NativeAlerts.exactAllowed()))) {
+        warning.textContent = t(perm !== 'granted' ? 'settings.alertsBlockedApp' : 'settings.alertsExactHelp');
+        warning.hidden = false;
+    }
     button.disabled = false;
 
     if (perm === 'denied') {

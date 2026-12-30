@@ -278,7 +278,6 @@ function updateSundialIcon() {
 // Update clock every second
 function updateClock() {
     const now = new Date();
-    const tzOpts = locationTimezone ? { timeZone: locationTimezone } : {};
     document.getElementById('clock').textContent = formatClock(now, { timeZone: locationTimezone || undefined, pad: true });
 
     // On mobile, also update the sundial time
@@ -312,8 +311,7 @@ updateGregorianDate();
 
 // Update Gregorian date to show currently viewed date
 function updateGregorianDateForViewed() {
-    const tzOpts = locationTimezone ? { timeZone: locationTimezone } : {};
-    document.getElementById('gregorianDate').textContent = formatHeaderDate(currentViewedDate, tzOpts);
+    document.getElementById('gregorianDate').textContent = formatHeaderDate(currentViewedDate, {});
 }
 
 // Update Hijri date from API data or cache
@@ -443,10 +441,11 @@ function showErrorState(icon, title, msg) {
 
 // Initialize and prefetch prayer times (called on page load)
 async function initializePrayerTimes() {
-    todayDate = new Date();
-    currentViewedDate = new Date(todayDate);
-
     loadPrayerCache();
+    todayDate = cityDate();
+    currentViewedDate = new Date(todayDate);
+    prayerTimesData = nextPrayerInfo = fastView = null;
+    updateFastView();
 
     // Validate location
     if (!settings.location || settings.location.trim() === '') {
@@ -465,14 +464,18 @@ async function initializePrayerTimes() {
 
     try {
         // Fetch today first (blocking)
-        const todayData = await fetchPrayerTimesForDate(todayDate);
+        let todayData = await fetchPrayerTimesForDate(todayDate);
+        const localDate = cityDate();
+        if (!isSameDay(todayDate, localDate)) {
+            todayDate = currentViewedDate = localDate;
+            todayData = await fetchPrayerTimesForDate(todayDate);
+        }
         prayerTimesData = todayData.timings;
         currentHijriData = todayData.hijriData;
 
         clearTimeout(loadingTimeout);
 
         // Update UI with today's data
-        displayPrayerTimes();
         updateNextPrayer();
         updateHijriDate(todayData.hijriData);
         checkRamadanMode();
@@ -485,7 +488,9 @@ async function initializePrayerTimes() {
             const date = addDays(todayDate, i);
             if (!getCachedPrayerTimes(date)) {
                 prefetchPromises.push(
-                    fetchPrayerTimesForDate(date).catch(err => {
+                    fetchPrayerTimesForDate(date).then(() => {
+                        if (i === 1 && prayerTimesData && isSameDay(currentViewedDate, todayDate)) prepareFastView();
+                    }).catch(err => {
                         console.warn(`Failed to prefetch ${formatDateKey(date)}:`, err);
                     })
                 );
@@ -510,11 +515,14 @@ async function initializePrayerTimes() {
 
 // Load and display prayer times for currently viewed date
 async function loadPrayerTimesForCurrentView() {
+    const requested = currentViewedDate;
+    fastView = nextPrayerInfo = prayerTimesData = null;
+    updateFastView();
     try {
-        const data = await fetchPrayerTimesForDate(currentViewedDate);
+        const data = await fetchPrayerTimesForDate(requested);
+        if (requested !== currentViewedDate) return;
         prayerTimesData = data.timings;
         currentHijriData = data.hijriData; // Store for use in updateNextPrayer
-        displayPrayerTimes();
         updateNextPrayer();
         updateHijriDate(data.hijriData);
         checkRamadanMode();
@@ -528,10 +536,13 @@ async function loadPrayerTimesForCurrentView() {
             fetchPrayerTimesForDate(prevDate).catch(() => {});
         }
         if (!getCachedPrayerTimes(nextDate)) {
-            fetchPrayerTimesForDate(nextDate).catch(() => {});
+            fetchPrayerTimesForDate(nextDate).then(() => {
+                if (requested === currentViewedDate) prepareFastView();
+            }).catch(() => {});
         }
 
     } catch (error) {
+        if (requested !== currentViewedDate) return;
         console.error('Error loading prayer times:', error);
         document.getElementById('prayerGrid').innerHTML =
             `<div class="loading">${t('error.failedShort')}</div>`;
@@ -543,16 +554,15 @@ async function loadPrayerTimesForCurrentView() {
 function displayPrayerTimes() {
     // All prayer times to display (excluding Imsak for mobile)
     let prayerList = [
-        { key: 'Imsak', name: 'Sehri', label: 'Stop Eating (Suhoor)', isRamadanSpecial: true },
-        { key: 'Fajr', name: 'Fajr', label: 'Dawn Prayer' },
+        { key: 'Imsak', name: 'Imsak', label: 'Imsak' },
+        { key: 'Fajr', name: 'Fajr', label: 'Dawn Prayer', isRamadanSpecial: true },
         { key: 'Dhuhr', name: 'Dhuhr', label: 'Noon Prayer' },
         { key: 'Asr', name: 'Asr', label: 'Afternoon Prayer' },
         { key: 'Maghrib', name: 'Maghrib', label: 'Sunset Prayer', isRamadanSpecial: true },
         { key: 'Isha', name: 'Isha', label: 'Night Prayer' }
     ];
 
-    // On mobile, exclude Imsak from main list (shown in Ramadan banner instead).
-    // The Simple theme only lists Sehri (Imsak) during Ramadan, to keep the list short.
+    // The compact list shows only the five prayers. Imsak is separate from Fajr.
     const simpleOutsideRamadan = document.body.classList.contains('simple-mode') && !isRamadan;
     if (isMobileViewport() || simpleOutsideRamadan) {
         prayerList = prayerList.filter(p => p.key !== 'Imsak');
@@ -593,17 +603,6 @@ function displayPrayerTimes() {
             card.classList.add('passed');
         }
 
-        let ramadanLabel = '';
-        if (isRamadan && prayer.isRamadanSpecial) {
-            if (prayer.key === 'Imsak') {
-                ramadanLabel = `<div class="prayer-label">${t('ramadan.seheriLabel')}</div>`;
-            } else if (prayer.key === 'Maghrib') {
-                ramadanLabel = '';
-            }
-        }
-
-        // No tomorrow label needed (replaced by date badge)
-
         // Get rakats info (show only required rakats)
         const prayerInfo = PRAYER_INFO[prayer.key];
         const requiredRakats = prayerInfo ? prayerInfo.rakats.filter(r => r.required).reduce((sum, r) => sum + r.count, 0) : 0;
@@ -612,7 +611,6 @@ function displayPrayerTimes() {
         card.innerHTML = `
             ${canTick ? checkMarkup(prayer.key) : ''}
             <div>
-                ${ramadanLabel}
                 <div class="prayer-name">${prayerLabel(prayer.key)}</div>
                 ${rakatsText ? `<div class="prayer-rakats">${rakatsText}</div>` : ''}
             </div>
@@ -642,39 +640,22 @@ function displayPrayerTimes() {
         <span class="material-icons home-link-chevron" aria-hidden="true">chevron_right</span>`;
     grid.appendChild(qibla);
 
-    // Add Ramadan banner at the bottom on mobile
-    if (isMobileViewport() && isRamadan) {
-        const ramadanBanner = document.createElement('div');
-        ramadanBanner.className = 'ramadan-banner-mobile';
+}
 
-        const imsakTime = prayerTimesData['Imsak'] ? prayerTimesData['Imsak'].split(' ')[0] : '--:--';
-        const maghribTime = prayerTimesData['Maghrib'] ? prayerTimesData['Maghrib'].split(' ')[0] : '--:--';
-
-        ramadanBanner.innerHTML = `
-            <div class="ramadan-banner-title">
-                <span class="moon-icon">🌙</span>
-                <span class="ramadan-text">${t('ramadan.mubarak')}</span>
-            </div>
-            <div class="ramadan-times-row">
-                <div class="ramadan-time-box">
-                    <div class="ramadan-time-label">${t('ramadan.suhoorEnds')}</div>
-                    <div class="ramadan-time-value">${formatTime(imsakTime)}</div>
-                </div>
-                <div class="ramadan-time-box">
-                    <div class="ramadan-time-label">${t('ramadan.iftar')}</div>
-                    <div class="ramadan-time-value">${formatTime(maghribTime)}</div>
-                </div>
-            </div>
-        `;
-
-        grid.appendChild(ramadanBanner);
-    }
+// A date used as a calendar key, independent of the device's time zone.
+function cityDate(now = new Date()) {
+    if (!locationTimezone) return now;
+    const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: locationTimezone, year: 'numeric', month: 'numeric', day: 'numeric'
+    }).formatToParts(now);
+    const part = type => Number(parts.find(p => p.type === type).value);
+    return new Date(part('year'), part('month') - 1, part('day'), 12);
 }
 
 // Parse time string to Date object anchored to the location's timezone.
 // e.g. "05:43" in "Europe/London" returns the UTC moment when London's clock reads 05:43.
 function parseTimeString(timeString, forDate = null) {
-    const baseDate = forDate ? new Date(forDate) : new Date();
+    const baseDate = forDate ? new Date(forDate) : cityDate();
     const [h, m] = timeString.split(':').map(Number);
 
     if (!locationTimezone) {
@@ -684,30 +665,22 @@ function parseTimeString(timeString, forDate = null) {
         return d;
     }
 
-    const y  = baseDate.getFullYear();
-    const mo = String(baseDate.getMonth() + 1).padStart(2, '0');
-    const d  = String(baseDate.getDate()).padStart(2, '0');
-
-    // Treat the prayer time naively as UTC to get a rough anchor
-    const roughUTC = new Date(`${y}-${mo}-${d}T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00Z`);
-
-    // Find what the target timezone's clock reads at that UTC moment
-    const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: locationTimezone,
-        hour: 'numeric',
-        minute: 'numeric',
-        hour12: false
-    }).formatToParts(roughUTC);
-
-    const localH = parseInt(parts.find(p => p.type === 'hour').value) % 24;
-    const localM = parseInt(parts.find(p => p.type === 'minute').value);
-
-    // Compute the UTC offset in minutes and correct the timestamp
-    let offsetMins = (localH - h) * 60 + (localM - m);
-    if (offsetMins >  720) offsetMins -= 1440;  // handle day-boundary wraparound
-    if (offsetMins < -720) offsetMins += 1440;
-
-    return new Date(roughUTC.getTime() - offsetMins * 60000);
+    // Correct against the full civil date, including offsets beyond UTC+12.
+    // Recheck at the target instant in case a DST change intervened.
+    const wall = Date.UTC(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), h, m);
+    const fmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: locationTimezone, year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
+    });
+    let instant = wall;
+    for (let i = 0; i < 3; i++) {
+        const parts = fmt.formatToParts(instant);
+        const part = type => Number(parts.find(p => p.type === type).value);
+        const local = Date.UTC(part('year'), part('month') - 1, part('day'), part('hour') % 24, part('minute'));
+        if (local === wall) break;
+        instant += wall - local;
+    }
+    return new Date(instant);
 }
 
 // Format time to 12-hour format
@@ -879,11 +852,18 @@ function updateNextPrayer() {
         countdownEls.forEach(el => el.style.display = 'block');
         nextPrayerInfo = nextPrayer;
         showingTomorrow = false;
+        renderPrayerCountdown(nextPrayer.time - now);
     }
+}
+
+function renderPrayerCountdown(diff) {
+    document.getElementById('countdown').textContent = t('home.remaining', { time: formatDuration(diff) });
 }
 
 // Update countdown
 function updateCountdown() {
+    refreshCityDay();
+    if (fastView) updateFastView();
     if (!nextPrayerInfo || !nextPrayerInfo.time) {
         return;
     }
@@ -893,23 +873,20 @@ function updateCountdown() {
 
     if (diff <= 0) {
         // Prayer time has arrived, refresh data
-        fetchPrayerTimes();
-        return;
+        updateNextPrayer();
+        displayPrayerTimes();
+    } else {
+        renderPrayerCountdown(diff);
     }
-
-    const hours = Math.floor(diff / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-    document.getElementById('countdown').textContent = t('home.remaining', { time: formatDuration(diff) });
 }
 
 setInterval(updateCountdown, 1000);
 
 // Check if we're in Ramadan and show special times
-// Ramadan is detected from the Islamic calendar in theme.js (isCurrentlyRamadan).
+// Match the displayed Hijri date when browsing the timetable.
 function checkRamadanMode() {
-    isRamadan = RAMADAN_TEST_MODE || isCurrentlyRamadan();
+    isRamadan = RAMADAN_TEST_MODE || Number(currentHijriData.month.number) === 9;
+    prepareFastView();
 
     // Apply theme based on user preference
     applyTheme();
@@ -920,7 +897,7 @@ function checkRamadanMode() {
 
 // Apply theme based on settings and Ramadan status
 function applyTheme() {
-    applyThemeClass(settings.theme, isRamadan);
+    applyThemeClass(settings.theme, RAMADAN_TEST_MODE || isCurrentlyRamadan(todayDate));
 }
 
 // ==================== DATE NAVIGATION FUNCTIONS ====================
@@ -1002,7 +979,7 @@ function updateDateNavigationUI() {
         badge.style.display = 'none'; // Hide badge when viewing today
         prayerSection.classList.remove('viewing-different-date'); // Back to 3 columns
     } else {
-        const dayDiff = Math.floor((currentViewedDate - todayDate) / (1000 * 60 * 60 * 24));
+        const dayDiff = Math.round((currentViewedDate - todayDate) / (1000 * 60 * 60 * 24));
 
         if (dayDiff === 1) {
             label.textContent = t('home.tomorrow');
@@ -1029,7 +1006,7 @@ function updateNavigationButtons() {
     const nextButton = document.getElementById('dateNavNext');
 
     // Can navigate back 1 day, forward 30 days
-    const daysSinceToday = Math.floor((currentViewedDate - todayDate) / (1000 * 60 * 60 * 24));
+    const daysSinceToday = Math.round((currentViewedDate - todayDate) / (1000 * 60 * 60 * 24));
 
     prevButton.disabled = daysSinceToday <= -1;
     nextButton.disabled = daysSinceToday >= 30;
@@ -1132,6 +1109,7 @@ document.addEventListener('keydown', () => {
 
 document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
+        updateCountdown();
         checkPrayerTime();
         // The browser drops the wake lock when the page is hidden; take it back.
         requestWakeLock();
@@ -1148,19 +1126,17 @@ initializePrayerTimes();
 // Set initial athan audio source
 updateAthanAudioSource();
 
-// Refresh prayer times at midnight
-setInterval(() => {
-    const now = new Date();
-    if (now.getHours() === 0 && now.getMinutes() === 0) {
-        // Reset dates and reinitialize
-        todayDate = new Date();
-        currentViewedDate = new Date(todayDate);
-        cleanExpiredEntries();
-        savePrayerCache();
-        initializePrayerTimes();
-        lastAnnouncedPrayer = null; // Reset announced prayer at midnight
-    }
-}, 60000); // Check every minute
+// Catch midnight in the selected city even if the app slept through it.
+let lastCityMinute;
+function refreshCityDay() {
+    if (!todayDate || !prayerTimesData) return;
+    const minute = Math.floor(Date.now() / 60000);
+    if (lastCityMinute === minute) return;
+    lastCityMinute = minute;
+    if (isSameDay(todayDate, cityDate())) return;
+    lastAnnouncedPrayer = null;
+    initializePrayerTimes();
+}
 
 // Check for prayer time and play athan
 function checkPrayerTime() {
@@ -1195,7 +1171,7 @@ function checkPrayerTime() {
         // Validate prayer time format before comparing
         if (!prayerTimeString || prayerTimeString.length < 4) continue;
         // In the location's time zone, like the list and countdown (the phone may be set to another zone)
-        const prayerDate = parseTimeString(prayerTimeString, now);
+        const prayerDate = parseTimeString(prayerTimeString, todayDate);
         if (!prayerDate) continue;
 
         // Allow a short catch-up window in case iOS briefly suspends timers.
@@ -1768,7 +1744,7 @@ renderAlertsHint();
         if (prayerTimesData && prayerTimesData[prayer]) {
             clearInterval(timer);
             const time = prayerTimesData[prayer].split(' ')[0];
-            const at = parseTimeString(time, new Date());
+            const at = parseTimeString(time, todayDate);
             // Only if the prayer started within the last 30 minutes
             if (at && Date.now() >= at.getTime() - 60 * 1000 && Date.now() - at.getTime() < 30 * 60 * 1000) {
                 lastAnnouncedPrayer = prayer;
