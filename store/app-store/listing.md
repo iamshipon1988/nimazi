@@ -1,4 +1,4 @@
-# App Store listing — Nimazi 1.0
+# App Store listing — Nimazi 1.1.0
 
 Copy each field into App Store Connect. Character counts are checked against Apple's limits.
 
@@ -15,7 +15,7 @@ Copy each field into App Store Connect. Character counts are checked against App
 | Copyright | © 2026 Binary Bros LLC |
 | Support URL | https://nimazi.com/about.html |
 | Marketing URL | https://nimazi.com |
-| Privacy Policy URL | https://nimazi.com/privacy.html — **this page doesn't exist yet; Apple requires it** |
+| Privacy Policy URL | https://nimazi.com/privacy.html |
 
 ## Promotional text (170)
 
@@ -35,7 +35,7 @@ namaz,salah,salat,azan,adhan,muslim,islam,ramadan,hijri,dua,dhikr,surah,kaaba,ma
 
 ## Description (4000)
 
-(2,479)
+(2,881)
 
 ```
 Nimazi is a prayer companion for every day: accurate prayer times, the Athan at each prayer, the Quran to read and listen to, a Qibla compass and a step-by-step guide to prayer, all in one calm, simple app.
@@ -55,8 +55,15 @@ THE QURAN
 • Listen to whole surahs from ten reciters, including Mishary Alafasy, Abdul Basit, Al-Minshawi and Al-Husary, or Alafasy with the English translation
 • Download surahs to listen without internet, on the commute or when travelling. Recitations keep playing with the screen off, with controls on the lock screen and headphones
 
-QIBLA, GUIDE AND TASBIH
+RAMADAN AND SPECIAL DAYS
+• Countdowns to the end of Suhoor and to Iftar, with optional reminders for both
+• A Ramadan calendar for your city to share with family, and a fasting journal
+• A guide to the last ten nights, and a plan to finish the Quran in Ramadan
+• Animated greetings for Jumu’ah, Ramadan, Laylatul Qadr and Eid
+
+QIBLA, MOSQUES, GUIDE AND TASBIH
 • A Qibla compass that points you towards the Kaaba, corrected for magnetic north, with the distance to Makkah
+• Nearby mosques, nearest first, with directions in your maps app
 • A guide to prayer, step by step: Wudu, Salah, essential recitations with transliteration and meaning, dhikr after prayer, Jumu’ah, Tarawih, Eid, travelling and missed prayers
 • A tasbih counter with gentle vibration, including the dhikr after prayer: SubhanAllah, Alhamdulillah and Allahu Akbar 33 times each
 
@@ -73,7 +80,7 @@ May Allah accept your prayers.
 
 Sign-in required: **No**. Contact: your name, phone and email.
 
-Notes (about 1,100 / 4000):
+Notes (1,074 / 4000):
 
 ```
 Thank you for reviewing Nimazi.
@@ -114,6 +121,42 @@ so the safe answer is:
 The push server's stored location (rounded to about 1 km) is used only by the website's web
 push alerts, not by the iOS app, which schedules notifications on the device.
 
-## What's New
+## What's New (4000)
 
-Not shown for version 1.0. For later versions, list the changes in a few short lines.
+Version 1.1.0 (build 6). The App Store still has 1.0.1, so this covers everything since then.
+
+```
+Ready for Ramadan, and a new way to find a mosque.
+
+NEARBY MOSQUES
+• See the mosques near you, nearest first, and get directions in Apple Maps. Find it in Guide → Tools
+
+SPECIAL DAYS
+• Animated greetings for Jumu’ah, the first day of Ramadan, the odd nights of the last ten, and both Eids
+
+RAMADAN
+• A live countdown to the end of Suhoor and to Iftar on the Prayer screen
+• Reminders for Suhoor, Iftar, and Tarawih and Tahajjud in the last ten nights
+• A Ramadan calendar for your city, ready to share as an image
+• Home Screen and Lock Screen widgets, and Iftar as a Live Activity
+• A guide to the last ten nights, a fasting journal, and a plan to finish the Quran
+• Set the start of Ramadan to match your local moon sighting
+• An optional Ramadan app icon
+
+Jazakum Allahu khayran for using Nimazi.
+```
+
+## Google Play release notes (500)
+
+Version 1.1.0 (version code 6).
+
+```
+Ready for Ramadan, and a new way to find a mosque.
+
+• Nearby mosques, nearest first, with directions
+• Animated greetings for Jumu’ah, Ramadan, Laylatul Qadr and Eid
+• Suhoor and Iftar countdowns, reminders and a home screen widget
+• A Ramadan calendar to share, a fasting journal and a Quran reading plan
+• A guide to the last ten nights
+• The full Athan at prayer time, even when Nimazi is closed
+```
