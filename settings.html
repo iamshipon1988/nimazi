@@ -29,9 +29,9 @@
 </head>
 
 <body class="settingsPage">
-<script src="js/theme.js?v=30"></script>
-<script src="js/i18n.js?v=32"></script>
-<script src="js/native-alerts.js?v=30"></script>
+<script src="js/theme.js?v=31"></script>
+<script src="js/i18n.js?v=35"></script>
+<script src="js/native-alerts.js?v=31"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -239,6 +239,10 @@
                 <div class="settings-help-text"><span class="material-icons inline-icon" aria-hidden="true">notifications_active</span> <span data-i18n="settings.alertsBellsHelp">Choose which prayers with the bell next to each prayer on the Prayer screen.</span></div>
             </div>
 
+            <div class="form-group"><label for="moonOffset" data-i18n="season.moon"></label>
+                <select id="moonOffset"><option value="0" data-i18n="season.standard"></option>
+                <option value="-1" data-i18n="season.early"></option><option value="1" data-i18n="season.late"></option></select>
+            </div>
             <section id="ramadanReminders" hidden>
                 <h2 class="settings-section-title" data-i18n="ramadan.reminders">Ramadan reminders</h2>
                 <div class="form-group">
@@ -246,6 +250,8 @@
                     <select id="suhoorSelect" aria-describedby="reminderHelp"></select>
                 </div>
                 <div class="form-group">
+                    <label for="tarawihSelect" data-i18n="season.tarawih"></label><select id="tarawihSelect"></select>
+                    <label for="tahajjudSelect" data-i18n="season.tahajjud"></label><select id="tahajjudSelect"></select>
                     <label for="iftarSelect" data-i18n="ramadan.iftarBefore">Iftar reminder before Maghrib</label>
                     <select id="iftarSelect" aria-describedby="reminderHelp"></select>
                     <div class="settings-help-text" id="reminderHelp" data-i18n="ramadan.reminderHelp"></div>
@@ -333,6 +339,6 @@
 
 <script src="js/utils.js?v=29"></script>
 <script src="js/push.js?v=29"></script>
-<script src="js/settings.js?v=31"></script>
+<script src="js/settings.js?v=32"></script>
 </body>
 </html>

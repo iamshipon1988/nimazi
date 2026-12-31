@@ -11,6 +11,8 @@ public class MainActivity extends BridgeActivity {
         // The app's own plugin (full Athan at prayer time, Android only)
         registerPlugin(AthanPlugin.class);
         registerPlugin(SeasonalIconPlugin.class);
+        registerPlugin(CalendarSharePlugin.class);
+        registerPlugin(FastWidgetPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

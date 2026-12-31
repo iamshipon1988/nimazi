@@ -15,7 +15,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Inter:wght@300..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=31" rel="stylesheet">
+<link href="css/styles.css?v=33" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/png" href="assets/favicon/favicon-32x32.png" sizes="32x32" />
@@ -39,9 +39,9 @@
 </head>
 
 <body>
-<script src="js/theme.js?v=30"></script>
-<script src="js/i18n.js?v=32"></script>
-<script src="js/native-alerts.js?v=30"></script>
+<script src="js/theme.js?v=31"></script>
+<script src="js/i18n.js?v=35"></script>
+<script src="js/native-alerts.js?v=31"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
@@ -94,7 +94,10 @@
 
     <section id="fastCard" class="fast-card" aria-labelledby="fastDay" hidden>
         <div class="fast-row fast-heading">
-            <span id="fastDay"></span>
+            <a id="fastCalendar" href="calendar.html" data-i18n-aria="calendar.title">
+                <span class="material-icons" aria-hidden="true">calendar_month</span>
+                <span id="fastDay"></span>
+            </a>
             <a id="fastReminders" href="settings.html#ramadanReminders" data-i18n-aria="ramadan.reminders" hidden><span class="material-icons" aria-hidden="true">notifications_none</span></a>
             <a id="fastGuide" href="guide.html#tarawih" data-i18n="ramadan.tarawih" hidden>Tarawih guide</a>
         </div>
@@ -102,6 +105,9 @@
             <span id="fastTitle"></span>
             <strong id="fastTimer" role="timer"></strong>
         </div>
+        <button type="button" id="liveIftar" data-i18n="season.live" hidden></button>
+        <a class="journal-shortcut" href="calendar.html#journal" data-i18n="season.journal"></a>
+        <a id="nightShortcut" href="calendar.html#nights" data-i18n="season.nights" hidden></a>
         <progress id="fastProgress" max="1" aria-labelledby="fastDay fastTitle" hidden></progress>
         <div class="fast-row fast-times">
             <span><span data-i18n="prayer.Fajr">Fajr</span> <bdi id="fastStart"></bdi></span>
@@ -257,10 +263,12 @@
 <script src="js/utils.js?v=29"></script>
 <script src="js/push.js?v=29"></script>
 <script src="js/prayerlog.js?v=29"></script>
-<script src="js/ramadan.js?v=2"></script>
-<script src="js/app.js?v=30"></script>
+<script src="js/calendar.js?v=2"></script>
+<script src="js/ramadan.js?v=3"></script>
+<script src="js/app.js?v=31"></script>
 <script src="js/quran-data.js?v=29"></script>
-<script src="js/quran-core.js?v=29"></script>
+<script src="js/quran-core.js?v=30"></script>
+<script src="js/quran-plan.js?v=2"></script>
 <script src="js/quran-home.js?v=29"></script>
 
 </body>

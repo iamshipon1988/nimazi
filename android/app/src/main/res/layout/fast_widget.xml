@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:orientation="vertical" android:gravity="center_vertical" android:padding="14dp" android:background="#212241" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:id="@+id/widget_name" android:text="Nimazi" android:textColor="#FFDF93" android:textSize="16sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <Chronometer android:id="@+id/widget_timer" android:textColor="#FFFFFF" android:textSize="24sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:id="@+id/widget_time" android:textColor="#FFFFFF" android:textSize="14sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+</LinearLayout>

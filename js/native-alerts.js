@@ -29,6 +29,8 @@ const NativeAlerts = (() => {
     const PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
     const DAYS = 12;
     const REMINDERS = {
+        tarawih: { prayer: 'Isha', minutes: [5, 10, 15, 30], base: 300000000 },
+        tahajjud: { prayer: 'Fajr', minutes: [30, 45, 60, 90], base: 400000000 },
         suhoor: { prayer: 'Fajr', minutes: [15, 30, 45, 60, 90, 120], base: 100000000 },
         iftar: { prayer: 'Maghrib', minutes: [5, 10, 15, 30, 45, 60], base: 200000000 },
     };
@@ -47,6 +49,7 @@ const NativeAlerts = (() => {
     /** Everything that changes what gets scheduled. */
     function signature(s) {
         return JSON.stringify({
+            moon: s.moonOffset, tarawih: s.tarawih, tahajjud: s.tahajjud,
             athan: Boolean(s.nativeAlerts), suhoor: s.suhoor, iftar: s.iftar,
             loc: s.location, type: s.locationType, lat: s.lat, lng: s.lng,
             calc: prayerCalcQuery(s), bells: PRAYERS.map(p => athanEnabled(s, p)),
@@ -104,13 +107,16 @@ const NativeAlerts = (() => {
         const from = now.getTime() + 3 * 1000;   // a prayer handed to the open app may be seconds away
         const until = now.getTime() + DAYS * 24 * 60 * 60 * 1000;
         const out = [];
-        for (const day of days) {
+        for (const [index, day] of days.entries()) {
             const tz = day.meta?.timezone;
-            if (Number(day.date?.hijri?.month?.number) === 9) {
+            {
                 for (const [kind, rule] of Object.entries(REMINDERS)) {
+                    const reference = days[index - (s.moonOffset || 0) + (kind === 'tarawih' ? 1 : 0)]?.date?.hijri;
+                    if (Number(reference?.month?.number) !== 9) continue;
+                    if ((kind === 'tahajjud' || kind === 'tarawih') && Number(reference.day) < 21) continue;
                     if (!rule.minutes.includes(s[kind])) continue;
                     const event = Date.parse(day.timings?.[rule.prayer]);
-                    const at = event - s[kind] * 60000;
+                    const at = event + (kind === 'tarawih' ? 1 : -1) * s[kind] * 60000;
                     if (at > from && at <= until) out.push({ kind, event, at, tz });
                 }
             }
@@ -158,7 +164,7 @@ const NativeAlerts = (() => {
             title: t('ramadan.' + x.kind + 'Alert'),
             body: prayerLabel(rule.prayer) + ' · ' + timeLabel(x.event, x.tz),
             schedule: { at: new Date(x.at), allowWhileIdle: true },
-            sound: 'ramadan_' + x.kind + (isAndroid ? '.m4a' : '.caf'),
+            sound: 'ramadan_' + (x.kind === 'suhoor' ? 'suhoor' : 'iftar') + (isAndroid ? '.m4a' : '.caf'),
             channelId: 'ramadan_' + x.kind,
             isExactNotification: exact,
             autoCancel: true,
@@ -194,7 +200,7 @@ const NativeAlerts = (() => {
             for (const kind of new Set(reminders.map(x => x.kind))) {
                 await plugin.createChannel({
                     id: 'ramadan_' + kind, name: t('ramadan.' + kind + 'Alert'),
-                    sound: 'ramadan_' + kind + '.m4a', importance: 5, vibration: true, visibility: 1,
+                    sound: 'ramadan_' + (kind === 'suhoor' ? 'suhoor' : 'iftar') + '.m4a', importance: 5, vibration: true, visibility: 1,
                 });
             }
         }
@@ -275,8 +281,8 @@ const NativeAlerts = (() => {
         const removedOnly = Object.keys(REMINDERS).every(k => !next[k] || previous[k] === next[k]);
         if (removedOnly) {
             ++revision;
-            await cancelLocal(id => (!next.suhoor && id >= REMINDERS.suhoor.base && id < REMINDERS.iftar.base)
-                || (!next.iftar && id >= REMINDERS.iftar.base));
+            await cancelLocal(id => Object.entries(REMINDERS).some(([kind, rule]) =>
+                !next[kind] && id >= rule.base && id < rule.base + 100000000));
             saveState({});
             return;
         }

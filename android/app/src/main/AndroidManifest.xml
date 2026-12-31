@@ -35,6 +35,10 @@
         </activity-alias>
 
 
+        <receiver android:name=".FastWidget" android:label="Nimazi · Ramadan" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/fast_widget"/>
+        </receiver>
         <!-- Full Athan at prayer time (js/native-alerts.js → com.nimazi.app.athan) -->
         <receiver android:name=".athan.AthanReceiver" android:exported="false" />
         <receiver android:name=".athan.AthanBootReceiver" android:exported="true">

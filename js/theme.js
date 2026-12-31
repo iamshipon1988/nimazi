@@ -64,6 +64,18 @@ const ADJUSTABLE_PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 // Sehri/Iftar times appear.
 //
 function hijriMonth(date = new Date()) {
+    date = new Date(date);
+    const settings = loadSettingsFromStorage();
+    try {
+        const cache = JSON.parse(localStorage.getItem('athanClockPrayerCache'));
+        if (cache?.timezone && cache.location === settings.location) {
+            const key = new Intl.DateTimeFormat('sv-SE', { timeZone: cache.timezone }).format(date);
+            const entry = cache.dates?.[key];
+            if (entry?.hijriMonthNumber && (cache.moonOffset || 0) === (settings.moonOffset || 0)) return Number(entry.hijriMonthNumber);
+            date = new Date(key + 'T12:00:00');
+        }
+    } catch { /* Fall back to the device calendar before the first location lookup. */ }
+    date.setDate(date.getDate() - (settings.moonOffset || 0));
     for (const calendar of ['islamic-umalqura', 'islamic']) {
         try {
             const fmt = new Intl.DateTimeFormat('en-u-ca-' + calendar, { month: 'numeric' });

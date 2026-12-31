@@ -8164,3 +8164,15 @@ body.kids-mode .fast-card { background: #423187; }
     text-decoration: none;
 }
 #fastGuide { margin-inline-start: auto; }
+#fastCalendar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    margin-block: -9px;
+    text-decoration: none;
+}
+#fastCalendar .material-icons { font-size: 18px; }
+#nightShortcut, #liveIftar { color: #ffdf93; font: inherit; }
+#liveIftar { background: transparent; border: 1px solid currentColor; border-radius: 10px; padding: 7px; }
+.journal-shortcut { color: #ffdf93; font-size: .9em; margin-inline-end: 10px; }

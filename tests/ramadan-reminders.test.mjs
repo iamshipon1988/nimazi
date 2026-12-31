@@ -94,3 +94,14 @@ test('permission refusal and failed downloads leave existing notifications in pl
     await assert.rejects(api.saveReminders(settings, { ...settings, suhoor: 30 }), /BlockedApp/);
     assert.equal(pending.size, 12);
 });
+
+test('a later local start moves night 21 to the preceding evening and the following dawn', async () => {
+    const { api, settings, pending, days } = fixture();
+    days.forEach((day, index) => { day.date.hijri.day = 19 + index; });
+    const next = { ...settings, moonOffset: 1, tarawih: 10, tahajjud: 45 };
+    await api.saveReminders(settings, next);
+    const events = [...pending.values()];
+    const first = kind => events.find(e => e.extra.reminder === kind).schedule.at.getTime();
+    assert.equal(first('tarawih'), Date.parse(days[2].timings.Isha) + 10 * minute);
+    assert.equal(first('tahajjud'), Date.parse(days[3].timings.Fajr) - 45 * minute);
+});

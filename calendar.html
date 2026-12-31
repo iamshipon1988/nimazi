@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- No apple-mobile-web-app-status-bar-style on purpose: since iOS 26.1,
+     "black-translucent" makes iOS draw a gradient over the top of the app.
+     With the default style the status bar takes the page/theme colour
+     (set per theme in js/theme.js). -->
+<meta name="theme-color" content="#545d3c">
+
+<title data-i18n="calendar.title">Ramadan calendar</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="css/calendar.css?v=2">
+</head>
+<body>
+<script src="js/theme.js?v=31"></script>
+<script src="js/i18n.js?v=35"></script>
+<script src="js/native-alerts.js?v=31"></script>
+<main>
+    <header>
+        <nav>
+            <a href="index.html" data-i18n="nav.prayer">Prayer</a>
+            <a href="guide.html" data-i18n="nav.guide">Guide</a>
+        </nav>
+        <div class="identity">
+            <img src="assets/favicon/ramadan.svg" width="54" height="54" alt="">
+            <div>
+                <h1 data-i18n="calendar.title">Ramadan calendar</h1>
+                <p id="season"></p>
+            </div>
+        </div>
+        <a href="settings.html" id="place" dir="auto"></a>
+        <p id="note" data-i18n="calendar.note"></p>
+        <div class="actions">
+            <button id="today" data-i18n="home.today" hidden>Today</button>
+            <button id="preview" data-i18n="calendar.share" hidden>Share calendar</button>
+        </div>
+    </header>
+    <p id="status" role="status" data-i18n="common.loading">Loading…</p>
+    <button id="retry" data-i18n="common.retry" hidden>Retry</button>
+    <details id="nights" class="practice">
+        <summary data-i18n="season.nights"></summary>
+        <p data-i18n="season.seek"></p>
+        <p lang="ar" dir="rtl" class="dua">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p>
+        <p lang="en">Allāhumma innaka ʿafuwwun tuḥibbul-ʿafwa faʿfu ʿannī.</p>
+        <p data-i18n="season.meaning"></p>
+        <small><a href="https://sunnah.com/ibnmajah:3850">Ibn Majah 3850</a> · <a href="https://sunnah.com/bukhari:2017">Bukhari 2017</a></small>
+        <ol id="nightTimes"></ol>
+        <a href="quran.html" data-i18n="nav.quran"></a> · <a href="tasbih.html" data-i18n="tasbih.title"></a>
+    </details>
+    <details id="journal" class="practice">
+        <summary data-i18n="season.journal"></summary>
+        <label for="journalYear" data-i18n="season.year"></label> <select id="journalYear"></select>
+        <p id="journalTotals" role="status"></p>
+        <div id="journalDays"></div>
+    </details>
+    <table hidden aria-labelledby="season" aria-describedby="note">
+        <thead><tr></tr></thead>
+        <tbody></tbody>
+    </table>
+    <p id="calculation" dir="auto"></p>
+</main>
+<dialog id="export" aria-labelledby="exportTitle">
+    <form method="dialog"><h2 id="exportTitle" data-i18n="calendar.share"></h2>
+        <button data-i18n-aria="common.dismiss">×</button>
+    </form>
+    <label for="city" data-i18n="calendar.city"></label>
+    <input id="city" dir="auto" maxlength="55" autocomplete="off">
+    <canvas aria-hidden="true"></canvas>
+    <p id="exportError" role="alert" hidden data-i18n="calendar.shareError"></p>
+    <div class="actions">
+        <button id="download" data-i18n="calendar.save" hidden></button>
+        <button id="send" data-i18n="calendar.send" hidden></button>
+    </div>
+</dialog>
+<script src="js/utils.js?v=29"></script>
+<script src="js/practice.js?v=1"></script>
+<script src="js/calendar.js?v=2"></script>
+</body>
+</html>

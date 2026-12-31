@@ -53,6 +53,14 @@ function updateFastView(now = Date.now()) {
     const card = document.getElementById('fastCard');
     const state = fastView && now >= fastView.opens &&
         fastPhase(now, fastView.today, fastView.tomorrow, fastView.live);
+    const live = document.getElementById('liveIftar');
+    const available = typeof IS_NATIVE_APP !== 'undefined' && IS_NATIVE_APP && window.Capacitor.getPlatform() === 'ios';
+    live.hidden = !(available && state?.phase === 'iftar' && state.target - now <= 3600000);
+    if (!live.hidden) live.onclick = async () => {
+        try { await window.Capacitor.Plugins.FastWidget.live({ end: state.target, label: t('ramadan.iftar') }); }
+        catch { alert(t('season.liveError')); }
+    };
+    document.getElementById('nightShortcut').hidden = !(state?.schedule?.day >= 21);
     if (!state) {
         card.hidden = true;
         return;

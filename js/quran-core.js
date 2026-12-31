@@ -113,6 +113,7 @@ function juzOf(pos) {
 
 /** Move the reading place. Finishing An-Nas completes a khatm and starts over. */
 function setReadingPlace(pos) {
+    prepareReadingPlan();
     const before = { read: qState.read, khatms: qState.khatms };
     if (pos && globalIndex(pos) >= TOTAL_AYAHS) {
         qState.read = null;

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
+		3983A215071C060F65078460 /* RamadanWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = EAA06E07595BABE903C9F6C5 /* RamadanWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
@@ -15,12 +16,11 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		7572AE8772A9BE74B1F9EDFF /* IftarAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5D1A711B19C26D7F64F505 /* IftarAttributes.swift */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		A7A000000000000000000002 /* athan_al_hussaini.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000001 /* athan_al_hussaini.caf */; };
 		A7A000000000000000000102 /* athan_alaqsa.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000101 /* athan_alaqsa.caf */; };
 		A7A000000000000000000202 /* athan_default.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000201 /* athan_default.caf */; };
-		A7A000000000000000000B02 /* ramadan_suhoor.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000B01 /* ramadan_suhoor.caf */; };
-		A7A000000000000000000C02 /* ramadan_iftar.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000C01 /* ramadan_iftar.caf */; };
 		A7A000000000000000000302 /* athan_hafez.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000301 /* athan_hafez.caf */; };
 		A7A000000000000000000402 /* athan_madinah.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000401 /* athan_madinah.caf */; };
 		A7A000000000000000000502 /* athan_makkah.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000501 /* athan_makkah.caf */; };
@@ -28,9 +28,39 @@
 		A7A000000000000000000702 /* athan_naghshbandi.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000701 /* athan_naghshbandi.caf */; };
 		A7A000000000000000000802 /* athan_saber.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000801 /* athan_saber.caf */; };
 		A7A000000000000000000902 /* athan_sharif.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000901 /* athan_sharif.caf */; };
+		A7A000000000000000000B02 /* ramadan_suhoor.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000B01 /* ramadan_suhoor.caf */; };
+		A7A000000000000000000C02 /* ramadan_iftar.caf in Resources */ = {isa = PBXBuildFile; fileRef = A7A000000000000000000C01 /* ramadan_iftar.caf */; };
+		AEA03DAE73E5A24EB240B40A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A84D923F339E6664901A9E1D /* Foundation.framework */; };
+		B8C0D33403B25DAEEC022BBD /* Widget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B386242F14EBE43FBC1C408 /* Widget.swift */; };
+		DCC5B736E3B77CDF491104A2 /* IftarAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5D1A711B19C26D7F64F505 /* IftarAttributes.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		2F746B4125FCAFAB25485D7A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B9AF74D308C310C366E86326;
+			remoteInfo = RamadanWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		911D027AFFF134F50FA23FA8 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3983A215071C060F65078460 /* RamadanWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		1B386242F14EBE43FBC1C408 /* Widget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Widget.swift; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -42,11 +72,10 @@
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		9D5D1A711B19C26D7F64F505 /* IftarAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IftarAttributes.swift; sourceTree = "<group>"; };
 		A7A000000000000000000001 /* athan_al_hussaini.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_al_hussaini.caf; sourceTree = "<group>"; };
 		A7A000000000000000000101 /* athan_alaqsa.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_alaqsa.caf; sourceTree = "<group>"; };
 		A7A000000000000000000201 /* athan_default.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_default.caf; sourceTree = "<group>"; };
-		A7A000000000000000000B01 /* ramadan_suhoor.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ramadan_suhoor.caf; sourceTree = "<group>"; };
-		A7A000000000000000000C01 /* ramadan_iftar.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ramadan_iftar.caf; sourceTree = "<group>"; };
 		A7A000000000000000000301 /* athan_hafez.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_hafez.caf; sourceTree = "<group>"; };
 		A7A000000000000000000401 /* athan_madinah.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_madinah.caf; sourceTree = "<group>"; };
 		A7A000000000000000000501 /* athan_makkah.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_makkah.caf; sourceTree = "<group>"; };
@@ -54,6 +83,10 @@
 		A7A000000000000000000701 /* athan_naghshbandi.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_naghshbandi.caf; sourceTree = "<group>"; };
 		A7A000000000000000000801 /* athan_saber.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_saber.caf; sourceTree = "<group>"; };
 		A7A000000000000000000901 /* athan_sharif.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = athan_sharif.caf; sourceTree = "<group>"; };
+		A7A000000000000000000B01 /* ramadan_suhoor.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ramadan_suhoor.caf; sourceTree = "<group>"; };
+		A7A000000000000000000C01 /* ramadan_iftar.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ramadan_iftar.caf; sourceTree = "<group>"; };
+		A84D923F339E6664901A9E1D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		EAA06E07595BABE903C9F6C5 /* RamadanWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RamadanWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -65,15 +98,43 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E05F06E073FBEB5EBECBF656 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AEA03DAE73E5A24EB240B40A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		206231D97B38C30381A85F8A /* RamadanWidget */ = {
+			isa = PBXGroup;
+			children = (
+				9D5D1A711B19C26D7F64F505 /* IftarAttributes.swift */,
+				1B386242F14EBE43FBC1C408 /* Widget.swift */,
+			);
+			name = RamadanWidget;
+			path = RamadanWidget;
+			sourceTree = "<group>";
+		};
+		4824AF79F9385EE64C558F80 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CB1B79E42B5154676AEF1AD6 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		504EC2FB1FED79650016851F = {
 			isa = PBXGroup;
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
 				504EC3051FED79650016851F /* Products */,
+				4824AF79F9385EE64C558F80 /* Frameworks */,
+				206231D97B38C30381A85F8A /* RamadanWidget */,
 			);
 			sourceTree = "<group>";
 		};
@@ -81,6 +142,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				EAA06E07595BABE903C9F6C5 /* RamadanWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -121,6 +183,14 @@
 			path = Sounds;
 			sourceTree = "<group>";
 		};
+		CB1B79E42B5154676AEF1AD6 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				A84D923F339E6664901A9E1D /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -131,10 +201,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				911D027AFFF134F50FA23FA8 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				CEACE07009D2CD3C6D80049D /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -143,6 +215,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B9AF74D308C310C366E86326 /* RamadanWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4DB705899BDB44A476E01EB9 /* Build configuration list for PBXNativeTarget "RamadanWidget" */;
+			buildPhases = (
+				19C1CBF79A27CAC7657A6A27 /* Sources */,
+				E05F06E073FBEB5EBECBF656 /* Frameworks */,
+				DAF31C5D9FBFABD15D997C94 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RamadanWidget;
+			productName = RamadanWidget;
+			productReference = EAA06E07595BABE903C9F6C5 /* RamadanWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -177,6 +266,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				B9AF74D308C310C366E86326 /* RamadanWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -207,19 +297,45 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DAF31C5D9FBFABD15D997C94 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		19C1CBF79A27CAC7657A6A27 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7572AE8772A9BE74B1F9EDFF /* IftarAttributes.swift in Sources */,
+				B8C0D33403B25DAEEC022BBD /* Widget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3001FED79650016851F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
+				DCC5B736E3B77CDF491104A2 /* IftarAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CEACE07009D2CD3C6D80049D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = RamadanWidget;
+			target = B9AF74D308C310C366E86326 /* RamadanWidget */;
+			targetProxy = 2F746B4125FCAFAB25485D7A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC30B1FED79650016851F /* Main.storyboard */ = {
@@ -241,6 +357,47 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		193A7EC3CE0A91247B8173F7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = RamadanWidget/Widget.entitlements;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = 5Y7NBCKHJP;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RamadanWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nimazi.ios.RamadanWidget;
+                PRODUCT_NAME = RamadanWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		322E42D7278C99A2239B0681 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = RamadanWidget/Widget.entitlements;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = 5Y7NBCKHJP;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RamadanWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nimazi.ios.RamadanWidget;
+                PRODUCT_NAME = RamadanWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		504EC3141FED79650016851F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
@@ -356,8 +513,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = Ramadan;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 5Y7NBCKHJP;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -380,8 +538,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = Ramadan;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 5Y7NBCKHJP;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -401,6 +560,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		4DB705899BDB44A476E01EB9 /* Build configuration list for PBXNativeTarget "RamadanWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				193A7EC3CE0A91247B8173F7 /* Release */,
+				322E42D7278C99A2239B0681 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

@@ -15,6 +15,7 @@ let pendingAdjustments = {};   // edited copy of settings.adjustments, saved on 
         input.dataset.locationType = 'coords';
     }
 
+    document.getElementById('moonOffset').value = String(s.moonOffset || 0);
     document.getElementById('themeSelect').value = s.theme;
     if (IS_NATIVE_APP && window.Capacitor.Plugins.SeasonalIcon) {
         document.getElementById('seasonalIconGroup').style.removeProperty('display');
@@ -118,6 +119,9 @@ function readSettingsForm() {
         lat:          input.dataset.lat ? parseFloat(input.dataset.lat) : null,
         lng:          input.dataset.lng ? parseFloat(input.dataset.lng) : null,
         locationType: input.dataset.locationType || 'address',
+        moonOffset: Number(document.getElementById('moonOffset').value),
+        tarawih: Number(document.getElementById('tarawihSelect').value),
+        tahajjud: Number(document.getElementById('tahajjudSelect').value),
         suhoor: Number(document.getElementById('suhoorSelect').value),
         iftar: Number(document.getElementById('iftarSelect').value),
         seasonalIcon: document.getElementById('seasonalIconSelect').value === '1',

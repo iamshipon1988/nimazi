@@ -117,7 +117,7 @@ function loadPrayerCache() {
         if (parsed.cacheVersion !== CACHE_VERSION ||
             parsed.location !== settings.location ||
             parsed.locationType !== settings.locationType ||
-            parsed.calc !== prayerCalcQuery(settings)) {
+            (parsed.moonOffset || 0) !== (settings.moonOffset || 0) || parsed.calc !== prayerCalcQuery(settings)) {
             console.log('Cache invalidated: version or settings mismatch');
             prayerCache = createEmptyCache();
             return;
@@ -138,6 +138,7 @@ function createEmptyCache() {
         cacheVersion: CACHE_VERSION,
         location: settings.location,
         locationType: settings.locationType,
+        moonOffset: settings.moonOffset || 0,
         calc: prayerCalcQuery(settings),   // method / Asr school / adjustments used
         methodName: null,                  // e.g. "Muslim World League" (shown in Settings)
         timezone: null,
@@ -322,7 +323,7 @@ function updateHijriDate(hijriData) {
 // Fetch Hijri date
 async function fetchHijriDate() {
     try {
-        const now = new Date();
+        const now = addDays(new Date(), -(settings.moonOffset || 0));
         const day = String(now.getDate()).padStart(2, '0');
         const month = String(now.getMonth() + 1).padStart(2, '0');
         const year = now.getFullYear();
@@ -332,13 +333,13 @@ async function fetchHijriDate() {
         );
         const data = await response.json();
 
-        if (data.code === 200) {
+        if (data.code === 200 && !currentHijriData) {
             const hijri = data.data.hijri;
             document.getElementById('hijriDate').textContent = formatHijri(hijri);
         }
     } catch (error) {
         console.error('Error fetching Hijri date:', error);
-        document.getElementById('hijriDate').textContent = t('home.hijriUnavailable');
+        if (!currentHijriData) document.getElementById('hijriDate').textContent = t('home.hijriUnavailable');
     }
 }
 
@@ -391,7 +392,14 @@ async function fetchPrayerTimesForDate(date) {
 
         if (data.code === 200 && data.data && data.data.timings) {
             const timings = data.data.timings;
-            const hijriData = data.data.date.hijri;
+            let hijriData = data.data.date.hijri;
+            if (settings.moonOffset) {
+                const reference = addDays(date, -settings.moonOffset);
+                const key = formatDateKey(reference).split('-').reverse().join('-');
+                const shifted = await fetchWithTimeout(apiUrl.replace(day + '-' + month + '-' + year, key), 15000);
+                if (!shifted.ok) throw Error('Hijri date unavailable');
+                hijriData = (await shifted.json()).data.date.hijri;
+            }
 
             // Store and cache the location timezone
             if (data.data.meta && data.data.meta.timezone) {
@@ -481,6 +489,7 @@ async function initializePrayerTimes() {
         checkRamadanMode();
         updateDateNavigationUI();
 
+        publishWidgetSchedule(settings, prayerCache).catch(error => console.warn("Widget timetable:", error));
         // Prefetch ±CACHE_DAYS_RANGE days in background
         const prefetchPromises = [];
         for (let i = -CACHE_DAYS_RANGE; i <= CACHE_DAYS_RANGE; i++) {
@@ -897,7 +906,7 @@ function checkRamadanMode() {
 
 // Apply theme based on settings and Ramadan status
 function applyTheme() {
-    applyThemeClass(settings.theme, RAMADAN_TEST_MODE || isCurrentlyRamadan(todayDate));
+    applyThemeClass(settings.theme, RAMADAN_TEST_MODE || isCurrentlyRamadan());
 }
 
 // ==================== DATE NAVIGATION FUNCTIONS ====================

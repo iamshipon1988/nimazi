@@ -245,6 +245,7 @@ function firstVisibleAyah() {
 // ==================== ROUTING ====================
 
 function refreshProgress() {
+    renderReadingPlan();
     if (!qs('quranHome').hidden) {
         renderContinueCard(qs('quranContinue'));
         renderSurahList();
