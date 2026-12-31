@@ -27,7 +27,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Nimazi uses your location to work out prayer times and the Qibla direction where you are.</string>
+	<string>Nimazi uses your location to work out prayer times and the Qibla direction, and to find mosques near you.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Nimazi uses the compass to point you towards the Qibla.</string>
 	<key>NSSupportsLiveActivities</key>

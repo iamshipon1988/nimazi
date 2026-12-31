@@ -74,6 +74,28 @@ async function detectUserLocation(inputEl, buttonEl) {
     }
 }
 
+// Shared by the Qibla compass and the mosque finder
+async function geocodeAddress(text) {
+    const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(text)}&limit=1&lang=en`);
+    if (!res.ok) throw new Error('Geocoding failed');
+    const data = await res.json();
+    const f = data.features && data.features[0];
+    if (!f) throw new Error('Location not found');
+    const [lng, lat] = f.geometry.coordinates;
+    return { lat, lng };
+}
+
+function getGpsPosition() {
+    return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) return reject(new Error('Geolocation is not supported'));
+        navigator.geolocation.getCurrentPosition(
+            (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude }),
+            reject,
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+        );
+    });
+}
+
 // ==================== LOCATION AUTOCOMPLETE ====================
 //
 // A single implementation shared by the settings page and the onboarding modal.

@@ -1142,10 +1142,21 @@ function refreshCityDay() {
     const minute = Math.floor(Date.now() / 60000);
     if (lastCityMinute === minute) return;
     lastCityMinute = minute;
-    if (isSameDay(todayDate, cityDate())) return;
+    if (isSameDay(todayDate, cityDate())) {
+        showGreetingIfDue();   // js/greeting.js
+        return;
+    }
     lastAnnouncedPrayer = null;
     initializePrayerTimes();
 }
+
+// index.html?greeting=jumuah (ramadan, qadr, eidFitr, eidAdha) previews a greeting on any day
+(function previewGreeting() {
+    const kind = new URLSearchParams(location.search).get('greeting');
+    if (!kind) return;
+    history.replaceState(null, '', location.pathname);
+    showGreeting(kind);
+})();
 
 // Check for prayer time and play athan
 function checkPrayerTime() {

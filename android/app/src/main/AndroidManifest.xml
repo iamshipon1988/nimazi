@@ -67,7 +67,7 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Prayer times and Qibla for where you are (asked when you tap "use my location") -->
+    <!-- Prayer times, Qibla and nearby mosques for where you are (asked when you tap "use my location") -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Android 14+: the media plugin's foreground service (recitations with the screen off) -->

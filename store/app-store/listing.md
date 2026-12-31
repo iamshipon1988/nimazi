@@ -73,14 +73,14 @@ May Allah accept your prayers.
 
 Sign-in required: **No**. Contact: your name, phone and email.
 
-Notes (980 / 4000):
+Notes (about 1,100 / 4000):
 
 ```
 Thank you for reviewing Nimazi.
 
 No account or login is needed. On first launch, type a city (for example "London") and tap Get Started, or tap the location button to use the device's location.
 
-• Location (when in use) is only used to calculate prayer times and the Qibla direction. The coordinates are sent to the Aladhan prayer-times API and, to show a place name, to a geocoding service. Nothing is stored on our servers.
+• Location (when in use) is only used to calculate prayer times and the Qibla direction, and to find nearby mosques (rounded to about 1 km, sent to OpenStreetMap's Overpass servers). The coordinates are sent to the Aladhan prayer-times API and, to show a place name, to a geocoding service. Nothing is stored on our servers.
 • Notifications: Settings → Prayer Alerts schedules local notifications at each prayer time on the device (no remote push). Each plays a short Athan clip; tapping it opens the app and plays the full Athan.
 • Background audio: Quran tab → choose a surah → Listen. Recitations continue with the screen locked and can be controlled from the lock screen. Download saves a surah for offline listening.
 • Motion: the Qibla compass uses the device heading (Qibla page → Start compass).
@@ -98,6 +98,7 @@ services only to provide features, and none of it is stored by Nimazi:
 | Aladhan (api.aladhan.com) | Coordinates or the typed place, calculation settings | Prayer times |
 | BigDataCloud (api.bigdatacloud.net) | GPS coordinates | Show the place name |
 | Photon / Komoot (photon.komoot.io) | Text typed in the location search | Place suggestions |
+| Overpass / OpenStreetMap (overpass-api.de, overpass.private.coffee) | Location rounded to about 1 km | Nearby mosques |
 | alquran.cloud, QuranicAudio.com | Which surah is opened or played | Quran text and recitations |
 | Google Fonts | Standard web font requests | Fonts |
 

@@ -1,0 +1,55 @@
+/* Mosque finder (mosques.html). Cards, buttons and colours come from styles.css. */
+body .mosque-layout { display: grid; gap: 14px; max-width: 760px; margin-inline: auto; padding-bottom: 24px; }
+body .mosque-layout [hidden] { display: none; }
+body .mosque-search { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+body .mosque-place { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 650; overflow-wrap: anywhere; }
+body .mosque-place .material-icons { color: var(--ui-accent); }
+body .mosque-search .qibla-button { width: auto; margin: 0; min-height: 48px; font-size: 15px; }
+body .mosque-search .qibla-button * { color: inherit !important; }
+body .mosque-search .qibla-button:disabled { opacity: .6; }
+body .mosque-status { padding-inline: 4px; font-size: 15px; font-weight: 600; color: var(--ui-text); }
+body .mosque-status.is-busy { animation: mosque-busy 1s ease-in-out infinite alternate; }
+@keyframes mosque-busy { to { opacity: .45; } }
+body .mosque-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+body .mosque-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--ui-border);
+    border-radius: 16px;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+}
+body .mosque-text { min-width: 0; }
+body .mosque-row .mosque-name { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.35; color: var(--ui-text); overflow-wrap: anywhere; }
+body .mosque-row .mosque-address { margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: var(--ui-muted); overflow-wrap: anywhere; }
+body .mosque-row .mosque-distance { margin: 3px 0 0; font-size: 14px; font-weight: 650; color: var(--ui-accent); text-align: start; }
+body .mosque-directions {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 74px;
+    min-height: 56px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: var(--ui-surface-2);
+    border: 1px solid var(--ui-border);
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+}
+body .mosque-directions, body .mosque-directions * { color: var(--ui-accent) !important; }
+body .mosque-directions:active { transform: scale(.97); }
+body .mosque-more { justify-self: center; flex-basis: auto; min-height: 44px; }
+body .mosque-note { padding-inline: 4px; font-size: 14px; line-height: 1.55; color: var(--ui-muted); }
+body .mosque-note a { color: var(--ui-accent) !important; }
+body.simple-mode .mosque-row .mosque-name { font-size: 19px; }
+body.simple-mode :is(.mosque-row .mosque-address, .mosque-row .mosque-distance, .mosque-note, .mosque-status) { font-size: 17px; }
+body.simple-mode .mosque-directions { font-size: 15px; }
+@media (max-width: 480px) { body .mosque-search .qibla-button { width: 100%; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { body .mosque-status.is-busy { animation: none; } }

@@ -1,0 +1,184 @@
+/* Full-screen greeting on special days (js/greeting.js). It sits beside <body>,
+   below the Athan pop-up (z-index 1000), so the Athan always comes out on top. */
+.greeting {
+    --sky-top: #06281c; --sky-mid: #0f5138; --sky-low: #d9a94e; --line: #f4d571; --ground: #041a12;
+    position: fixed;
+    inset: 0;
+    z-index: 990;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    text-align: center;
+    font-family: Inter, var(--lang-font, Inter), system-ui, sans-serif;
+    background: linear-gradient(var(--sky-top), var(--sky-mid) 62%, var(--sky-low) 118%);
+    animation: greeting-in .6s ease both;
+}
+.greeting[data-kind="ramadan"] { --sky-top: #0b0e2a; --sky-mid: #2b2560; --sky-low: #a8627f; --ground: #070920; }
+.greeting[data-kind="qadr"]    { --sky-top: #020617; --sky-mid: #0c1f4a; --sky-low: #3c66ad; --line: #cfe0ff; --ground: #01040f; }
+.greeting[data-kind="eidFitr"] { --sky-top: #2a0c3a; --sky-mid: #7a2452; --sky-low: #ffa45c; --ground: #1c0726; }
+.greeting[data-kind="eidAdha"] { --sky-top: #04263a; --sky-mid: #0d5c69; --sky-low: #f1b867; --ground: #031a28; }
+.greeting.is-closing { opacity: 0; transform: scale(1.04); transition: opacity .4s ease, transform .4s ease; pointer-events: none; }
+.greeting * { box-sizing: border-box; margin: 0; }
+.greeting canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.greeting-glow {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 150vmax;
+    height: 150vmax;
+    translate: -50% -50%;
+    background: repeating-conic-gradient(#ffe9a81c 0 5deg, transparent 9deg 19deg, #ffe9a81c 22.5deg);
+    -webkit-mask: radial-gradient(#000, transparent 58%);
+    mask: radial-gradient(#000, transparent 58%);
+    animation: greeting-turn 70s linear infinite;
+}
+/* Laylatul Qadr: one beam from above instead of turning rays */
+.greeting[data-kind="qadr"] .greeting-glow {
+    inset: 0;
+    width: auto;
+    height: auto;
+    translate: none;
+    background: conic-gradient(from 155deg at 50% -12%, transparent, #dce8ff30 9deg, #eef4ffb8 25deg, #dce8ff30 41deg, transparent 50deg);
+    -webkit-mask: linear-gradient(#000, #000a 55%, transparent);
+    mask: linear-gradient(#000, #000a 55%, transparent);
+    transform-origin: top;
+    animation: greeting-beam 2.4s ease-out both, greeting-breathe 4s 2.4s ease-in-out infinite alternate;
+}
+
+.greeting-rosette {
+    position: absolute;
+    width: min(118vw, 76vh, 640px);
+    aspect-ratio: 1;
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+    opacity: .4;
+    animation: greeting-turn 90s linear infinite;
+}
+.greeting-rosette > * { stroke-dasharray: 1; animation: greeting-draw 2.8s cubic-bezier(.6, 0, .2, 1) both; }
+
+.greeting-moon {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 11vh);
+    inset-inline-end: 14vw;
+    width: clamp(52px, 11vmin, 92px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: inset .85em -.4em 0 .1em #fff1c2;
+    font-size: clamp(16px, 3.4vmin, 28px);
+    filter: drop-shadow(0 0 18px #ffe6a0aa);
+    animation: greeting-moon 2s .2s cubic-bezier(.2, .8, .3, 1) both;
+}
+.greeting[data-kind="qadr"] .greeting-moon { display: none; }
+
+.greeting-lanterns { position: absolute; inset: 0; pointer-events: none; }
+.greeting-lanterns svg {
+    position: absolute;
+    top: -10px;
+    width: clamp(44px, 10vmin, 84px);
+    transform-origin: 50% 0;
+    filter: drop-shadow(0 0 16px #ffc35c99);
+    animation: greeting-drop 1.4s cubic-bezier(.2, 1.2, .4, 1) both, greeting-swing 3.6s 1.2s ease-in-out infinite alternate;
+}
+.greeting-lanterns svg:nth-child(1) { left: 5%; }
+.greeting-lanterns svg:nth-child(2) { left: 24%; top: -60px; animation-delay: .2s, 1.5s; }
+.greeting-lanterns svg:nth-child(3) { left: 47%; top: -85px; animation-delay: .35s, 1.3s; }
+.greeting-lanterns svg:nth-child(4) { display: none; }
+.greeting-lanterns .chain, .greeting-lanterns .bars { fill: none; stroke: #e9bd62; stroke-width: 1.6; }
+.greeting-lanterns .metal { fill: #e9bd62; }
+.greeting-lanterns .glass { fill: #ffdc86; animation: greeting-flicker 1.7s ease-in-out infinite alternate; }
+
+.greeting-skyline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(130px, 26vh, 260px);
+    fill: var(--ground);
+    animation: greeting-rise 1.3s .1s cubic-bezier(.2, .8, .2, 1) both;
+}
+.greeting-skyline .far { opacity: .45; }
+
+.greeting-words { position: relative; width: 100%; padding: 0 24px 9vh; text-shadow: 0 2px 18px #0009; }
+.greeting-words > * { animation: greeting-up .8s 1.3s cubic-bezier(.2, .8, .2, 1) both; }
+.greeting-words > .greeting-arabic {
+    padding: .1em .15em .25em;
+    font: 700 clamp(54px, 15vmin, 128px)/1.45 Amiri, serif;
+    color: #ffe39a;
+    text-shadow: none;
+    background: linear-gradient(100deg, #f1c65a 30%, #fffbe6 48%, #f1c65a 66%) 100% 0 / 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 14px #0008);
+    animation: greeting-write 1.7s .5s ease-in-out both, greeting-shine 4s 1.8s ease-in-out infinite;
+}
+.greeting-words h2 { font-size: clamp(25px, 6vmin, 46px); line-height: 1.3; font-weight: 750; }
+html[lang="ar"] .greeting-words h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#greetingText { max-width: 32ch; margin: 6px auto 0; font-size: clamp(16px, 2.6vmin, 21px); line-height: 1.5; text-wrap: balance; animation-delay: 1.5s; }
+.greeting-words .greeting-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 22px;
+    padding: 10px 24px;
+    border-radius: 99px;
+    background: #ffe09a;
+    color: #241c06;
+    font-weight: 700;
+    text-decoration: none;
+    text-shadow: none;
+    animation-delay: 1.7s;
+}
+.greeting-close {
+    position: absolute;
+    z-index: 1;
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    inset-inline-end: 14px;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: #0005;
+    color: #fff;
+    cursor: pointer;
+}
+/* The dialog itself takes focus when it opens; only its controls show a ring */
+.greeting:focus { outline: none; }
+.greeting :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-height: 480px) {
+    .greeting-words { padding-bottom: 2vh; }
+    .greeting-words .greeting-action { margin-top: 10px; }
+    .greeting-skyline { opacity: .55; }
+}
+@media (min-width: 760px) {
+    .greeting-lanterns svg:nth-child(1) { left: 8%; }
+    .greeting-lanterns svg:nth-child(2) { left: 22%; }
+    .greeting-lanterns svg:nth-child(3) { left: 66%; }
+    .greeting-lanterns svg:nth-child(4) { display: block; left: 90%; top: -30px; animation-delay: .5s, 1.6s; }
+}
+
+@keyframes greeting-in { from { opacity: 0; } }
+@keyframes greeting-turn { to { rotate: 360deg; } }
+@keyframes greeting-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes greeting-beam { from { opacity: 0; transform: scaleY(0); } }
+@keyframes greeting-breathe { to { opacity: .65; } }
+@keyframes greeting-moon { from { opacity: 0; transform: translateY(38vh) rotate(-35deg); } }
+@keyframes greeting-drop { from { translate: 0 -260px; } }
+@keyframes greeting-swing { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes greeting-flicker { to { fill: #ffb94a; } }
+@keyframes greeting-rise { from { transform: translateY(100%); } }
+@keyframes greeting-up { from { opacity: 0; transform: translateY(24px); } }
+/* Arabic is written from the right */
+@keyframes greeting-write { from { clip-path: inset(-20% 0 -20% 100%); } to { clip-path: inset(-20% 0 -20% 0); } }
+@keyframes greeting-shine { from { background-position: 100% 0; } 60%, to { background-position: 0 0; } }
+
+/* Less motion: the same scene, already drawn, with a simple fade */
+@media (prefers-reduced-motion: reduce) {
+    .greeting *, .greeting-words > .greeting-arabic { animation: none !important; }
+}

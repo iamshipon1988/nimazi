@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- No apple-mobile-web-app-status-bar-style on purpose: since iOS 26.1,
+     "black-translucent" makes iOS draw a gradient over the top of the app.
+     With the default style the status bar takes the page/theme colour
+     (set per theme in js/theme.js). -->
+<meta name="theme-color" content="#545d3c">
+
+<title data-i18n="title.mosques">Nearby mosques - Nimazi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="css/styles.css?v=29" rel="stylesheet">
+<link href="css/mosques.css?v=1" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/png" href="assets/favicon/favicon-32x32.png" sizes="32x32" />
+<link rel="icon" type="image/png" href="assets/favicon/favicon-16x16.png" sizes="16x16" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
+<link rel="shortcut icon" href="assets/favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Nimazi" />
+<meta name="apple-itunes-app" content="app-id=6841256765">
+<link rel="manifest" href="assets/favicon/site.webmanifest" />
+</head>
+
+<body class="mosquePage">
+<script src="js/theme.js?v=32"></script>
+<script src="js/i18n.js?v=37"></script>
+<script src="js/native-alerts.js?v=31"></script>
+<div class="pattern-overlay"></div>
+<div class="geometric-pattern"></div>
+
+
+<div class="container">
+    <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+
+    <div class="guide-page-header">
+        <div class="guide-page-title-area">
+            <h1 class="guide-page-title" data-i18n="mosque.title">Nearby mosques</h1>
+        </div>
+    </div>
+
+    <main class="mosque-layout">
+        <section class="qibla-card mosque-search">
+            <p class="mosque-place"><span class="material-icons" aria-hidden="true">place</span><span id="mosquePlace" dir="auto" data-i18n="common.loading">Loading…</span></p>
+            <button type="button" class="qibla-button" id="mosqueGps">
+                <span class="material-icons" aria-hidden="true">my_location</span>
+                <span data-i18n="qibla.useLocation">Use my current location</span>
+            </button>
+        </section>
+        <p class="mosque-status" id="mosqueStatus" role="status" data-i18n="common.loading">Loading…</p>
+        <button type="button" class="qibla-link-button mosque-more" id="mosqueRetry" data-i18n="common.retry" hidden>Retry</button>
+        <ul class="mosque-list" id="mosqueList"></ul>
+        <button type="button" class="qibla-link-button mosque-more" id="mosqueMore" data-i18n="mosque.more" hidden>Show more</button>
+        <p class="mosque-note">
+            <span data-i18n="mosque.check">Distances are in a straight line. Check prayer times with the mosque before you go.</span>
+            <span data-i18n="mosque.missing">Some mosques may be missing or out of date.</span>
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" data-i18n="mosque.source">Map data © OpenStreetMap contributors</a>
+        </p>
+    </main>
+</div>
+
+<!-- Desktop Side Navigation -->
+<nav class="desktop-side-nav">
+    <a href="index.html" class="side-nav-item" aria-label="Prayer Times" data-i18n-aria="nav.prayerTimes">
+        <span class="material-icons">accessibility_new</span>
+        <span class="side-nav-tooltip" data-i18n="nav.prayer">Prayer</span>
+    </a>
+    <a href="guide.html" class="side-nav-item active" aria-label="Guide" data-i18n-aria="nav.guide">
+        <span class="material-icons">menu_book</span>
+        <span class="side-nav-tooltip" data-i18n="nav.guide">Guide</span>
+    </a>
+    <a href="quran.html" class="side-nav-item" aria-label="Quran" data-i18n-aria="nav.quran">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 4.9c2.9-1 6.2-.6 8.75 1.2v8.7C8.8 13.2 5.6 12.8 2.6 13.8z"/><path d="M21.4 4.9c-2.9-1-6.2-.6-8.75 1.2v8.7c2.55-1.6 5.75-2 8.75-1z"/><path d="M5.6 21.6 18.4 15.4M18.4 21.6 5.6 15.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span class="side-nav-tooltip" data-i18n="nav.quran">Quran</span>
+    </a>
+    <a href="qibla.html" class="side-nav-item" aria-label="Qibla Compass" data-i18n-aria="nav.qiblaCompass">
+        <span class="material-icons">explore</span>
+        <span class="side-nav-tooltip" data-i18n="nav.qibla">Qibla</span>
+    </a>
+    <a href="tasbih.html" class="side-nav-item" aria-label="Tasbih" data-i18n-aria="tasbih.title">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.45" cy="15.75" r="1.7"/><circle cx="5.85" cy="13.15" r="1.7"/><circle cx="4.90" cy="9.60" r="1.7"/><circle cx="5.85" cy="6.05" r="1.7"/><circle cx="8.45" cy="3.45" r="1.7"/><circle cx="12.00" cy="2.50" r="1.7"/><circle cx="15.55" cy="3.45" r="1.7"/><circle cx="18.15" cy="6.05" r="1.7"/><circle cx="19.10" cy="9.60" r="1.7"/><circle cx="18.15" cy="13.15" r="1.7"/><circle cx="15.55" cy="15.75" r="1.7"/><circle cx="12" cy="17.1" r="2.1"/><path d="M11.2 18.8h1.6l1 4.2h-3.6z"/></svg>
+        <span class="side-nav-tooltip" data-i18n="tasbih.title">Tasbih</span>
+    </a>
+    <a href="settings.html" class="side-nav-item" aria-label="Settings" data-i18n-aria="nav.settings">
+        <span class="material-icons">settings</span>
+        <span class="side-nav-tooltip" data-i18n="nav.settings">Settings</span>
+    </a>
+    <a href="tools.html" class="side-nav-item" aria-label="More Tools" data-i18n-aria="nav.moreTools">
+        <span class="material-icons">apps</span>
+        <span class="side-nav-tooltip" data-i18n="nav.tools">Tools</span>
+    </a>
+    <a href="about.html" class="side-nav-item" aria-label="About" data-i18n-aria="nav.about">
+        <svg class="nav-symbol-img" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M556.41 172.41A339.5 339.5 0 1 0 863.59 479.59A280.5 280.5 0 1 1 556.41 172.41Z"/><g transform="translate(33.02 19.8) scale(0.94)"><path d="M543.68 381.87L557.03 381.87C577.21 423.68 603.37 436.08 640.08 459.25C670.72 480.49 706.63 507.12 723.03 541.5C749.79 597.62 738.51 646.98 681.54 674.62C686.91 652.68 689.19 631.63 684.81 609.44C678.15 575.7 658.34 547.12 631 526.81C622.5 520.49 611.52 513.45 602.53 507.42C582.88 494.36 566.05 482.36 550.36 464.65C534.66 482.36 517.83 494.36 498.18 507.42C489.19 513.45 478.22 520.49 469.71 526.81C442.38 547.12 422.56 575.7 415.9 609.44C411.52 631.63 413.8 652.68 419.17 674.62C362.2 646.98 350.92 597.62 377.68 541.5C394.08 507.12 430 480.49 460.63 459.25C497.35 436.08 523.5 423.68 543.68 381.87Z"/><path d="M543.68 352H557.03V388H543.68Z"/><path d="M534.43 265.75A47.5 47.5 0 1 0 595.92 323.91A42.5 42.5 0 1 1 534.43 265.75Z"/></g><path d="M722.5 252.7L739.84 300.33L790.5 302.11L750.56 333.32L764.53 382.04L722.5 353.7L680.47 382.04L694.44 333.32L654.5 302.11L705.16 300.33Z"/></svg>
+        <span class="side-nav-tooltip" data-i18n="nav.about">About</span>
+    </a>
+</nav>
+
+<!-- Mobile Bottom Navigation -->
+<div class="mobile-bottom-nav">
+    <a href="index.html" class="bottom-nav-item" aria-label="Prayer Times" data-i18n-aria="nav.prayerTimes">
+        <span class="material-icons">accessibility_new</span>
+        <span class="bottom-nav-label" data-i18n="nav.prayer">Prayer</span>
+    </a>
+    <a href="guide.html" class="bottom-nav-item active" aria-current="page" aria-label="Guide" data-i18n-aria="nav.guide">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <span class="material-icons">menu_book</span>
+        <span class="bottom-nav-label" data-i18n="nav.guide">Guide</span>
+    </a>
+    <a href="quran.html" class="bottom-nav-item" aria-label="Quran" data-i18n-aria="nav.quran">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 4.9c2.9-1 6.2-.6 8.75 1.2v8.7C8.8 13.2 5.6 12.8 2.6 13.8z"/><path d="M21.4 4.9c-2.9-1-6.2-.6-8.75 1.2v8.7c2.55-1.6 5.75-2 8.75-1z"/><path d="M5.6 21.6 18.4 15.4M18.4 21.6 5.6 15.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span class="bottom-nav-label" data-i18n="nav.quran">Quran</span>
+    </a>
+    <a href="tasbih.html" class="bottom-nav-item" aria-label="Tasbih" data-i18n-aria="tasbih.title">
+        <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.45" cy="15.75" r="1.7"/><circle cx="5.85" cy="13.15" r="1.7"/><circle cx="4.90" cy="9.60" r="1.7"/><circle cx="5.85" cy="6.05" r="1.7"/><circle cx="8.45" cy="3.45" r="1.7"/><circle cx="12.00" cy="2.50" r="1.7"/><circle cx="15.55" cy="3.45" r="1.7"/><circle cx="18.15" cy="6.05" r="1.7"/><circle cx="19.10" cy="9.60" r="1.7"/><circle cx="18.15" cy="13.15" r="1.7"/><circle cx="15.55" cy="15.75" r="1.7"/><circle cx="12" cy="17.1" r="2.1"/><path d="M11.2 18.8h1.6l1 4.2h-3.6z"/></svg>
+        <span class="bottom-nav-label" data-i18n="tasbih.title">Tasbih</span>
+    </a>
+    <a href="settings.html" class="bottom-nav-item" aria-label="Settings" data-i18n-aria="nav.settings">
+        <span class="material-icons">settings</span>
+        <span class="bottom-nav-label" data-i18n="nav.settings">Settings</span>
+    </a>
+</div>
+
+
+<script src="js/utils.js?v=30"></script>
+<script src="js/mosques.js?v=1"></script>
+</body>
+</html>

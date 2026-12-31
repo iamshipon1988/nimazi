@@ -19,7 +19,7 @@ if (IS_NATIVE_APP) {
 // Page transitions: slide forward or back depending on where the new tab sits
 // relative to the one we came from (Prayer, Guide, Quran, Tasbih, Settings;
 // pages opened from the Guide count as one step past it). See css "PAGE TRANSITIONS".
-const NAV_ORDER = { 'index': 0, '': 0, 'guide': 1, 'qibla': 1.5, 'about': 1.5, 'tools': 1.5, 'privacy': 1.5, 'quran': 2, 'tasbih': 3, 'settings': 4 };
+const NAV_ORDER = { 'index': 0, '': 0, 'guide': 1, 'qibla': 1.5, 'mosques': 1.5, 'about': 1.5, 'tools': 1.5, 'privacy': 1.5, 'quran': 2, 'tasbih': 3, 'settings': 4 };
 function navIndexFor(path) {
     const page = String(path).split('/').pop().replace(/\.html$/, '');
     return page in NAV_ORDER ? NAV_ORDER[page] : null;

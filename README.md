@@ -22,6 +22,8 @@ A lightweight Islamic prayer time web app. Enter any city, postal code, or addre
 - **Quran** — all 114 surahs with Arabic (Uthmani script), English transliteration and a translation in the app language (Saheeh International, Muhiuddin Khan, Jalandhry, Tafsir al-Muyassar or Kemenag); turn each on or off and change the text size. *Continue reading* shows the next two ayahs after your place, on the Prayer screen (hide it with ×) and at the top of the Quran tab; tick an ayah to mark everything up to it as read, and see how far through the Quran you are. *Listen* plays whole surahs from a choice of ten reciters (including Alafasy with the English translation) and carries on into the next surah, with lock-screen and headphone controls; leave the Quran tab and the player comes back paused where you stopped. *Download* saves a surah's recitation on the phone to listen without internet (offline, the player moves on to the next downloaded surah); the Quran tab shows what is downloaded and how much space it uses. Each surah's text is saved on the phone the first time it's opened, so it reads offline. Progress stays on the phone. Text from [Tanzil](https://tanzil.net) via [alquran.cloud](https://alquran.cloud); recitations from [QuranicAudio.com](https://quranicaudio.com)
 - **Guide** — the prayer guide, Tasbih, Qibla, Zakat, Mirath and your prayer log in one tab. The guide is a menu of topics, each on its own screen: step-by-step Wudu and Salah, essential recitations (Arabic, transliteration, meaning), dhikr after prayer, Jumu'ah, travel and missed prayers, Sujood as-Sahw, Tarawih, and Eid — plus quick links to the Zakat and Mirath calculators
 - **Qibla Compass** — points to the Kaaba using your phone's compass, corrected from magnetic to true north with the World Magnetic Model (WMM2025); shows the bearing and distance to Makkah, and works as a north-up dial on devices without a compass
+- **Nearby Mosques** — mosques near your saved city or current location, nearest first, with directions in Apple Maps or Google Maps. Data from [OpenStreetMap](https://www.openstreetmap.org/copyright)
+- **Special-day greetings** — a full-screen animation for Jumu'ah, the first day of Ramadan, the odd nights of the last ten (Laylatul Qadr) and both Eids, shown once each. Preview with `index.html?greeting=jumuah` (or `ramadan`, `qadr`, `eidFitr`, `eidAdha`)
 - **Five Languages** — English, বাংলা, اردو, العربية and Bahasa Indonesia, with right-to-left layout for Urdu and Arabic, native digits, and localised dates and Hijri months (the Guide's topic pages are English for now)
 - **12- or 24-hour clock** — follows the phone, or choose in Settings
 - **Tasbih Counter** — large tap target with gentle vibration; *After Prayer* mode runs SubhanAllah ×33, Alhamdulillah ×33, Allahu Akbar ×33 and completes 100
@@ -71,6 +73,7 @@ nimazi/
 ├── settings.html       # Location, theme, and athan settings
 ├── guide.html          # Guide tab: prayer log, guide topics (guide.html#wudu, …), tools
 ├── qibla.html          # Qibla compass
+├── mosques.html        # Nearby mosques with directions
 ├── tasbih.html         # Tasbih counter
 ├── about.html          # About, credits, and support
 │
