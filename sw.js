@@ -10,7 +10,7 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v37';
+const CACHE_VERSION = 'nimazi-v39';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [
@@ -52,6 +52,7 @@ const APP_SHELL = [
     'assets/images/bg-ramadan.jpg',
     'assets/images/bg-kids.jpg',
     'assets/svg/nimazi-symbol-white.svg',
+    'assets/svg/nimazi-logo.svg',
     'assets/favicon/favicon.svg',
     'assets/favicon/ramadan.svg',
     'assets/favicon/favicon-96x96.png',

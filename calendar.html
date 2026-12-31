@@ -14,34 +14,39 @@
 <title data-i18n="calendar.title">Ramadan calendar</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="css/calendar.css?v=2">
+<link rel="stylesheet" href="css/calendar.css?v=4">
 </head>
 <body>
 <script src="js/theme.js?v=31"></script>
-<script src="js/i18n.js?v=35"></script>
+<script src="js/i18n.js?v=36"></script>
 <script src="js/native-alerts.js?v=31"></script>
+<nav class="masthead">
+    <a class="wordmark" href="index.html"><img src="assets/favicon/ramadan.svg" width="34" height="34" alt="">Nimazi</a>
+    <div><a href="index.html" data-i18n="nav.prayer">Prayer</a><a href="guide.html" data-i18n="nav.guide">Guide</a></div>
+</nav>
 <main>
+    <div class="overview">
     <header>
-        <nav>
-            <a href="index.html" data-i18n="nav.prayer">Prayer</a>
-            <a href="guide.html" data-i18n="nav.guide">Guide</a>
-        </nav>
+        <a class="print-brand" href="https://nimazi.com/">
+            <img src="assets/svg/nimazi-logo.svg" alt="Nimazi" width="95" height="30">
+            <bdi>nimazi.com</bdi>
+        </a>
         <div class="identity">
-            <img src="assets/favicon/ramadan.svg" width="54" height="54" alt="">
+
             <div>
-                <h1 data-i18n="calendar.title">Ramadan calendar</h1>
                 <p id="season"></p>
+                <h1 data-i18n="calendar.title">Ramadan calendar</h1>
+
             </div>
         </div>
         <a href="settings.html" id="place" dir="auto"></a>
         <p id="note" data-i18n="calendar.note"></p>
         <div class="actions">
             <button id="today" data-i18n="home.today" hidden>Today</button>
+            <button id="printCalendar" data-i18n="calendar.print" hidden>Print</button>
             <button id="preview" data-i18n="calendar.share" hidden>Share calendar</button>
         </div>
     </header>
-    <p id="status" role="status" data-i18n="common.loading">Loading…</p>
-    <button id="retry" data-i18n="common.retry" hidden>Retry</button>
     <details id="nights" class="practice">
         <summary data-i18n="season.nights"></summary>
         <p data-i18n="season.seek"></p>
@@ -58,11 +63,16 @@
         <p id="journalTotals" role="status"></p>
         <div id="journalDays"></div>
     </details>
+    </div>
+    <div class="schedule">
+    <p id="status" role="status" data-i18n="common.loading">Loading…</p>
+    <button id="retry" data-i18n="common.retry" hidden>Retry</button>
     <table hidden aria-labelledby="season" aria-describedby="note">
         <thead><tr></tr></thead>
         <tbody></tbody>
     </table>
     <p id="calculation" dir="auto"></p>
+    </div>
 </main>
 <dialog id="export" aria-labelledby="exportTitle">
     <form method="dialog"><h2 id="exportTitle" data-i18n="calendar.share"></h2>
@@ -79,6 +89,6 @@
 </dialog>
 <script src="js/utils.js?v=29"></script>
 <script src="js/practice.js?v=1"></script>
-<script src="js/calendar.js?v=2"></script>
+<script src="js/calendar.js?v=3"></script>
 </body>
 </html>

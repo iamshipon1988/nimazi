@@ -130,6 +130,9 @@ async function calendarPage() {
         for (const value of row.slice(1)) tr.insertCell().textContent = value;
     }
     table.hidden = false;
+    const print = byId('printCalendar');
+    print.hidden = IS_NATIVE_APP || typeof window.print !== 'function';
+    print.onclick = () => window.print();
     const today = byId('today');
     const local = new Intl.DateTimeFormat('sv-SE', { timeZone: zone });
     function markToday() {

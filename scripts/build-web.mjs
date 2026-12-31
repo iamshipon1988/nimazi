@@ -21,6 +21,7 @@ const INCLUDE = [
     'assets/images',
     'assets/badges',
     'assets/svg/nimazi-symbol-white.svg',
+    'assets/svg/nimazi-logo.svg',
 ];
 
 rmSync(out, { recursive: true, force: true });
