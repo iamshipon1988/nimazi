@@ -28,7 +28,9 @@ nimazi/
 │   └── utils.js      # Shared utilities (location detection, autocomplete, notifications)
 │
 ├── css/
-│   └── styles.css    # All styles — themes at the bottom, design tokens at the top
+│   ├── styles.css    # Main styles — design tokens at the top
+│   ├── themes.css    # Ramadan card, theme artwork, and each theme's Ramadan look (loaded after styles.css)
+│   └── layout-scene.css  # Scene layout for tablets and desktops (body.layout-scene; colours are --sc-* variables per theme)
 │
 ├── athan/            # Athan audio files (MP3)
 └── assets/           # Images, favicon, branding
@@ -66,7 +68,7 @@ python -m http.server 8080
 
 ## Ramadan Detection
 
-There's nothing to update each year. `isCurrentlyRamadan()` in `theme.js` reads the Islamic month (Ramadan is month 9) from the browser's built-in Umm al-Qura calendar (`Intl.DateTimeFormat` with `islamic-umalqura`). Local moon sighting can differ by a day; that only shifts when the Ramadan theme and Sehri/Iftar times appear. Set `RAMADAN_TEST_MODE = true` in `app.js` to preview Ramadan mode on any date.
+There's nothing to update each year. `isCurrentlyRamadan()` in `theme.js` reads the Islamic month (Ramadan is month 9) from the browser's built-in Umm al-Qura calendar (`Intl.DateTimeFormat` with `islamic-umalqura`). Local moon sighting can differ by a day; that only shifts when the Ramadan look (`body.is-ramadan`) and Sehri/Iftar times appear. Set `RAMADAN_TEST_MODE = true` in `app.js` to preview Ramadan mode on any date.
 
 ---
 
@@ -128,10 +130,10 @@ The Qibla compass corrects phone compass readings (magnetic north) to true north
 ## Adding a New Theme
 
 1. Add a new option to the `<select id="themeSelect">` in `settings.html`.
-2. Add a CSS class (e.g. `body.my-theme`) in `styles.css`, following the Ramadan and Kids patterns.
-3. Map the setting value to the CSS class in `resolveThemeClass()` in `theme.js`. Every page picks it up from there.
+2. Add a CSS class (e.g. `body.my-theme`) in `styles.css`, following the Light and Kids patterns. Add its Ramadan look (`body.my-theme.is-ramadan`) in `themes.css`.
+3. Map the setting value to the CSS class in `THEME_CLASSES` in `theme.js`, and its status bar colour in `themeTopColor()`. Every page picks it up from there.
 
-**About the Simple theme:** its colour rules (`body.simple-mode …`) sit right after each matching `body.ramadan-mode …` rule. They started as copies of the Ramadan rules with the gold palette swapped for green. The **SIMPLE THEME** block at the end of `styles.css` then removes decoration (photos, blur, glows) and enlarges text. When you change a Ramadan rule, check whether the `simple-mode` rule after it needs the same change. The default theme's phone rules exclude other themes with `body:not(.ramadan-mode):not(.kids-mode, .simple-mode)`. Add a new theme's class inside the second `:not(…)` list so the rules keep the same specificity.
+**About the Simple theme:** its colour rules (`body.simple-mode …`) sit right after each matching `body.light-mode …` rule. They started as copies of the Light rules with the gold palette swapped for green. The **SIMPLE THEME** block at the end of `styles.css` then removes decoration (photos, blur, glows) and enlarges text. When you change a Light rule, check whether the `simple-mode` rule after it needs the same change. The default theme's phone rules exclude other themes with `body:not(.light-mode):not(.kids-mode, .simple-mode)`. Add a new theme's class inside the second `:not(…)` list so the rules keep the same specificity.
 
 ---
 

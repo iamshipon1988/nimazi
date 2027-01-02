@@ -15,7 +15,9 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Inter:wght@300..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=33" rel="stylesheet">
+<link href="css/styles.css?v=37" rel="stylesheet">
+<link href="css/themes.css?v=2" rel="stylesheet">
+<link href="css/layout-scene.css?v=2" rel="stylesheet">
 <link href="css/greeting.css?v=1" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
@@ -39,9 +41,9 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body>
-<script src="js/theme.js?v=32"></script>
-<script src="js/i18n.js?v=37"></script>
+<body class="homePage">
+<script src="js/theme.js?v=35"></script>
+<script src="js/i18n.js?v=40"></script>
 <script src="js/native-alerts.js?v=31"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
@@ -73,6 +75,8 @@
         </div>
     </div>
 
+    <!-- .home-main / .home-side are the two columns of the Scene layout; elsewhere they add no box -->
+    <div class="home-main">
     <div class="next-prayer-section">
 
         <div class="next-prayer-info">
@@ -102,20 +106,25 @@
             <a id="fastReminders" href="settings.html#ramadanReminders" data-i18n-aria="ramadan.reminders" hidden><span class="material-icons" aria-hidden="true">notifications_none</span></a>
             <a id="fastGuide" href="guide.html#tarawih" data-i18n="ramadan.tarawih" hidden>Tarawih guide</a>
         </div>
-        <div class="fast-row fast-main">
+        <div class="fast-main">
             <span id="fastTitle"></span>
             <strong id="fastTimer" role="timer"></strong>
         </div>
-        <button type="button" id="liveIftar" data-i18n="season.live" hidden></button>
-        <a class="journal-shortcut" href="calendar.html#journal" data-i18n="season.journal"></a>
-        <a id="nightShortcut" href="calendar.html#nights" data-i18n="season.nights" hidden></a>
         <progress id="fastProgress" max="1" aria-labelledby="fastDay fastTitle" hidden></progress>
-        <div class="fast-row fast-times">
-            <span><span data-i18n="prayer.Fajr">Fajr</span> <bdi id="fastStart"></bdi></span>
-            <span><span data-i18n="ramadan.iftar">Iftar</span> <bdi id="fastEnd"></bdi></span>
+        <div class="fast-times">
+            <div><img src="assets/images/theme/suhoor.svg" width="36" height="36" alt=""><span><span data-i18n="season.suhoor">Suhoor ends</span> <bdi id="fastStart"></bdi></span></div>
+            <div><img src="assets/images/theme/iftar.svg" width="36" height="36" alt=""><span><span data-i18n="ramadan.iftar">Iftar</span> <bdi id="fastEnd"></bdi></span></div>
+        </div>
+        <div class="fast-links">
+            <button type="button" id="liveIftar" data-i18n="season.live" hidden></button>
+            <a class="journal-shortcut" href="calendar.html#journal" data-i18n="season.journal"></a>
+            <a id="nightShortcut" href="calendar.html#nights" data-i18n="season.nights" hidden></a>
         </div>
     </section>
 
+    </div><!-- /.home-main -->
+
+    <div class="home-side">
     <!-- Shown only while prayer alerts aren't set up (bells then work only while Nimazi is open) -->
     <div class="alerts-hint" id="alertsHint" hidden>
         <span class="material-icons alerts-hint-icon">notifications_active</span>
@@ -129,6 +138,8 @@
     <div class="prayer-grid" id="prayerGrid">
         <div class="loading" data-i18n="home.loadingTimes">Loading prayer times</div>
     </div>
+
+    </div><!-- /.home-side -->
 
     <!-- Quran: next two ayahs after your place (js/quran-home.js) -->
     <section class="quran-card quran-continue home-quran" id="homeQuran" hidden></section>
@@ -261,13 +272,13 @@
     </button>
 </div>
 
-<script src="js/utils.js?v=30"></script>
+<script src="js/utils.js?v=31"></script>
 <script src="js/push.js?v=29"></script>
 <script src="js/prayerlog.js?v=29"></script>
 <script src="js/calendar.js?v=3"></script>
 <script src="js/ramadan.js?v=3"></script>
 <script src="js/greeting.js?v=1"></script>
-<script src="js/app.js?v=32"></script>
+<script src="js/app.js?v=33"></script>
 <script src="js/quran-data.js?v=29"></script>
 <script src="js/quran-core.js?v=30"></script>
 <script src="js/quran-plan.js?v=2"></script>

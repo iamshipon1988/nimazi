@@ -358,6 +358,87 @@ function initPullToRefresh() {
 
 initPullToRefresh();
 
+// ==================== SWIPE BACK (store app) ====================
+// On a screen with a back button (a Guide topic, a surah), pull from left to
+// right anywhere to go back; right to left in Arabic and Urdu. It presses the
+// page's own back button. Browsers already have their own swipe back.
+
+function initSwipeBack() {
+    if (!IS_NATIVE_APP || !document.querySelector('.guide-back')) return;
+
+    const LOCK = 10;       // px moved before deciding between swipe and scroll
+    const COMMIT = 90;     // px pulled to go back
+    const FLICK = 40;      // px is enough when the swipe is quick
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let swipe = null;      // { back, view, x, y, time, dx, locked }
+
+    const scrollsSideways = (target) => {
+        for (let n = target; n && n !== document.body; n = n.parentElement) {
+            if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true;
+        }
+        return false;
+    };
+    const direction = () => (document.documentElement.dir === 'rtl' ? -1 : 1);
+    const move = (view, px, ms) => {
+        view.style.transition = ms ? `transform ${ms}ms ease-out` : 'none';
+        view.style.transform = px && !calm.matches ? `translateX(${px * direction()}px)` : '';
+    };
+    const clear = (view) => { view.style.transition = ''; view.style.transform = ''; };
+
+    const cancel = () => {
+        if (swipe && swipe.locked) {
+            const { view } = swipe;
+            move(view, 0, 180);
+            setTimeout(() => { if (!swipe || swipe.view !== view) clear(view); }, 200);
+        }
+        swipe = null;
+    };
+
+    document.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) { cancel(); return; }
+        const back = [...document.querySelectorAll('.guide-back')].find(b => b.offsetParent);
+        const selection = window.getSelection();
+        if (!back || e.target.closest('input, select, textarea, .quran-player, .mobile-bottom-nav') ||
+            (selection && !selection.isCollapsed) || document.querySelector('[class*="modal"].show') ||
+            scrollsSideways(e.target)) { swipe = null; return; }
+        const { clientX: x, clientY: y } = e.touches[0];
+        swipe = { back, view: back.parentElement, x, y, time: Date.now(), dx: 0, locked: false };
+    }, { passive: true });
+
+    // Capture phase: once it is a swipe, pull-to-refresh must not see the move
+    document.addEventListener('touchmove', (e) => {
+        if (!swipe) return;
+        const dx = (e.touches[0].clientX - swipe.x) * direction();
+        const dy = Math.abs(e.touches[0].clientY - swipe.y);
+        if (!swipe.locked) {
+            if (Math.max(Math.abs(dx), dy) < LOCK) return;
+            if (dx < dy * 2 || !e.cancelable) { swipe = null; return; }   // scrolling, or the other way
+            swipe.locked = true;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        swipe.dx = Math.max(dx, 0);
+        move(swipe.view, swipe.dx, 0);
+    }, { passive: false, capture: true });
+
+    document.addEventListener('touchend', () => {
+        if (!swipe || !swipe.locked) { swipe = null; return; }
+        const quick = Date.now() - swipe.time < 250;
+        if (swipe.dx < (quick ? FLICK : COMMIT)) { cancel(); return; }
+        const { back, view } = swipe;
+        swipe = null;
+        nativeHaptic('light');
+        move(view, window.innerWidth, 160);
+        setTimeout(() => {
+            back.click();
+            setTimeout(() => clear(view), 150);   // hidden by now; ready for next time
+        }, calm.matches ? 0 : 160);
+    }, { passive: true });
+    document.addEventListener('touchcancel', cancel, { passive: true });
+}
+
+initSwipeBack();
+
 // ==================== ANDROID BACK BUTTON (store app) ====================
 // Back goes to the previous page or view (Guide and Quran use #links, which
 // are history entries too). On the first screen it sends the app to the

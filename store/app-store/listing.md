@@ -69,7 +69,7 @@ QIBLA, MOSQUES, GUIDE AND TASBIH
 
 MADE FOR THE WHOLE FAMILY
 • Five languages: English, বাংলা (Bangla), اردو (Urdu), العربية (Arabic) and Bahasa Indonesia, with right-to-left layout for Urdu and Arabic
-• Four themes: green, a golden Ramadan theme that switches on during Ramadan, a colourful Kids theme, and Simple, with larger text that is easier on the eyes
+• Four themes: Green, Light, a colourful Kids theme, and Simple, with larger text that is easier on the eyes. Each one gets a Ramadan look during Ramadan
 • 12- or 24-hour clock
 • No account needed. Your settings, prayer log and reading progress stay on your phone
 

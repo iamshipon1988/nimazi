@@ -10,7 +10,7 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v40';
+const CACHE_VERSION = 'nimazi-v42';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [
@@ -34,6 +34,8 @@ const APP_SHELL = [
     'tasbih.html',
     'quran.html',
     'css/styles.css',
+    'css/themes.css',
+    'css/layout-scene.css',
     'js/theme.js',
     'js/i18n.js',
     'js/utils.js',
@@ -56,6 +58,20 @@ const APP_SHELL = [
     'assets/images/bg-green-mobile.jpg',
     'assets/images/bg-ramadan.jpg',
     'assets/images/bg-kids.jpg',
+    'assets/images/theme/kids-scene.svg',
+    'assets/images/theme/scene-green.svg',
+    'assets/images/theme/scene-light.svg',
+    'assets/images/theme/corner-gold.svg',
+    'assets/images/theme/corner-light.svg',
+    'assets/images/theme/branch-kids.svg',
+    'assets/images/theme/kids-hills.svg',
+    'assets/images/theme/skyline-light.svg',
+    'assets/images/theme/skyline-ramadan.svg',
+    'assets/images/theme/lantern-gold.svg',
+    'assets/images/theme/lantern-bronze.svg',
+    'assets/images/theme/lantern-kids.svg',
+    'assets/images/theme/suhoor.svg',
+    'assets/images/theme/iftar.svg',
     'assets/svg/nimazi-symbol-white.svg',
     'assets/svg/nimazi-logo.svg',
     'assets/favicon/favicon.svg',
