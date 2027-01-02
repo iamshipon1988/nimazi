@@ -1,0 +1,443 @@
+/* ============================================================
+   layout-scene.css — the Scene layout for tablets and desktops
+   (Settings → Prayer Screen Layout). Loaded after themes.css.
+
+   Picture, sun/moon arc and next prayer on the left; the day's
+   prayers as a timeline on the right; the menu along the bottom.
+   js/theme.js sets body.layout-scene unless the Grid layout or the
+   Simple theme is chosen. Phones and short screens ignore it.
+   Keep the media query in step with isSceneLayout() in theme.js.
+   ============================================================ */
+
+.home-main, .home-side { display: contents; }
+/* The setting is only offered where it has an effect */
+@media not all and (min-width: 769px) and (min-height: 561px) { .layout-setting { display: none !important; } }
+
+@media (min-width: 769px) and (min-height: 561px) {
+    /* ---------- Colours ---------- */
+    body.layout-scene {
+        --sc-ink: #0f3d2e;
+        --sc-muted: #5d6a5c;
+        --sc-card: #fdf9ef;
+        --sc-card-line: #e0c98f;
+        --sc-strong: #0f5a41;          /* filled buttons, active tab, ticks */
+        --sc-strong-ink: #ffffff;
+        --sc-pill: #e3edd6;
+        --sc-row: #eef3e0;             /* next prayer */
+        --sc-rule: #e4dcc4;
+        --sc-bell: #9a6b0c;
+        --sc-head: #ffffff;            /* text straight on the background */
+        --sc-head-2: #f2cf7a;
+        --sc-arc: #c79a45;
+        --sc-sun: #f2cf7a;
+        --sc-round: rgba(255, 255, 255, 0.16);
+        --sc-shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
+        --sc-scene: url('../assets/images/theme/scene-green.svg');
+        --sc-ratio: 2.074;             /* picture width / height */
+        --sc-sink: 26px;               /* how far it tucks behind the card */
+        --sc-corner: url('../assets/images/theme/corner-gold.svg');
+        padding-left: 0;
+    }
+    body.layout-scene.light-mode {
+        --sc-ink: #4a3512;
+        --sc-muted: #7a5f2a;
+        --sc-card: #fffdf8;
+        --sc-card-line: #eadbb8;
+        --sc-strong: #8b6210;
+        --sc-pill: #f6ead0;
+        --sc-row: #fbf3e0;
+        --sc-rule: #efe3c8;
+        --sc-bell: #8b6210;
+        --sc-head: #4a3512;
+        --sc-head-2: #8b6210;
+        --sc-arc: #d3b06a;
+        --sc-sun: #c98f1c;
+        --sc-round: #f0e2c2;
+        --sc-shadow: 0 6px 22px rgba(107, 80, 22, 0.12);
+        --sc-scene: url('../assets/images/theme/scene-light.svg');
+        --sc-corner: url('../assets/images/theme/corner-light.svg');
+    }
+    body.layout-scene.kids-mode {
+        --sc-ink: #0c3f54;
+        --sc-muted: #47707f;
+        --sc-card: #fffdf8;
+        --sc-card-line: transparent;
+        --sc-strong: #0b7285;
+        --sc-pill: #ddf1de;
+        --sc-row: #fff3d6;
+        --sc-rule: #dde9e6;
+        --sc-bell: #cf8a0a;
+        --sc-head: #0c3f54;
+        --sc-head-2: #0b6478;
+        --sc-arc: rgba(255, 255, 255, 0.95);
+        --sc-sun: #f5a623;
+        --sc-round: #ffffff;
+        --sc-shadow: 0 6px 22px rgba(12, 63, 84, 0.14);
+        --sc-scene: url('../assets/images/theme/kids-scene.svg');
+        --sc-ratio: 1.955;
+        --sc-sink: 6px;
+        --sc-corner: url('../assets/images/theme/branch-kids.svg');
+        --ui-accent: #0b7285;
+    }
+
+    /* ---------- Background (every page) ---------- */
+    body.layout-scene.green-mode::before {
+        background:
+            radial-gradient(ellipse 60% 70% at 28% 42%, rgba(38, 132, 94, 0.55), transparent),
+            linear-gradient(rgba(6, 62, 47, 0.93), rgba(9, 74, 55, 0.95)),
+            url('../assets/images/bg-green-mobile.jpg') bottom left / auto 100% repeat-x;
+    }
+    body.layout-scene.light-mode::before { background: radial-gradient(ellipse 60% 70% at 28% 45%, #fff3d4, transparent), #f8f6ef; }
+    body.layout-scene.kids-mode::before {
+        background:
+            url('../assets/images/theme/kids-hills.svg') center bottom / 100% 24vh no-repeat,
+            linear-gradient(#b8e6fb, #d8f1f6 50%, #eaf7ee 80%);
+    }
+
+    /* ---------- Menu along the bottom (every page) ---------- */
+    body.layout-scene .desktop-side-nav { display: none; }
+    body.layout-scene .container { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
+    body.layout-scene .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        z-index: 300;
+        left: 0;
+        right: 0;
+        bottom: max(16px, env(safe-area-inset-bottom, 0px));
+        width: min(860px, calc(100% - 64px));
+        height: 76px;
+        margin-inline: auto;
+        padding: 7px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--sc-card-line);
+        background: var(--sc-card);
+        box-shadow: var(--sc-shadow);
+    }
+    body.layout-scene .bottom-nav-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        border-radius: 999px;
+        color: var(--sc-ink);
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+    }
+    body.layout-scene .bottom-nav-item * { color: inherit; }
+    body.layout-scene .bottom-nav-item:hover { background: var(--sc-pill); }
+    body.layout-scene .bottom-nav-item:focus-visible { outline: 2px solid var(--sc-strong); outline-offset: -2px; }
+    body.layout-scene .bottom-nav-item.active { background: var(--sc-strong); color: var(--sc-strong-ink); }
+    body.layout-scene .bottom-nav-item .material-icons { font-size: 26px; }
+    body.layout-scene .bottom-nav-item .nav-svg-icon { width: 26px; height: 26px; }
+    body.layout-scene .bottom-nav-label { font-size: 13px; font-weight: 600; }
+
+    /* Floating bars sit above the menu instead of beside the side bar */
+    body.layout-scene .quran-player,
+    body.layout-scene.settings-dirty .settings-page-actions { left: 16px; bottom: calc(76px + 12px + max(16px, env(safe-area-inset-bottom, 0px))); }
+    body.layout-scene .toast { bottom: calc(76px + 28px + env(safe-area-inset-bottom, 0px)); }
+    body.layout-scene.has-quran-player .container { padding-bottom: 210px !important; }
+    body.layout-scene.has-quran-player .toast { bottom: 196px; }
+    body.layout-scene.settings-dirty .settings-page-body { padding-bottom: 90px; }
+
+    /* ---------- Prayer screen: two columns ---------- */
+    body.layout-scene.homePage .container {
+        --hero: min(clamp(220px, 37vh, 380px), 32vw);
+        --arc: min(calc(var(--hero) - 56px), 20vw, 270px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr auto;
+        column-gap: clamp(20px, 3vw, 44px);
+        align-items: start;
+        max-width: 1320px;
+        padding-inline: clamp(20px, 3.4vw, 48px);
+        min-height: 0;
+    }
+    body.layout-scene.homePage :is(.header, .header-left) { display: contents; }
+    body.layout-scene.homePage .home-main { display: block; grid-area: 3 / 1; min-width: 0; }
+    body.layout-scene.homePage .home-side { display: block; grid-area: 2 / 2 / span 2; min-width: 0; padding-top: 6px; }
+    body.layout-scene.homePage .bismillah {
+        grid-area: 1 / 1 / auto / span 2;
+        margin: 0 0 14px;
+        font-size: 30px;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    /* Corner ornaments */
+    body.layout-scene.homePage .pattern-overlay,
+    body.layout-scene.homePage .geometric-pattern {
+        top: 0;
+        width: 230px;
+        height: 200px;
+        opacity: 1;
+        background: var(--sc-corner) left top / 100% auto no-repeat;
+    }
+    body.layout-scene.homePage .geometric-pattern { left: auto; right: 0; transform: scaleX(-1); }
+    body.layout-scene.homePage.kids-mode :is(.pattern-overlay, .geometric-pattern) { width: 190px; }
+
+    /* Date */
+    body.layout-scene.homePage .date-info { grid-area: 2 / 1; display: flex; align-items: center; justify-content: center; gap: 22px; padding: 0 !important; }
+    body.layout-scene.homePage .date-container { align-items: center; gap: 2px; }
+    body.layout-scene.homePage :is(.gregorian-date, .hijri-date) {
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        text-shadow: none;
+        text-align: center;
+        opacity: 1;
+    }
+    body.layout-scene.homePage .gregorian-date { font-size: clamp(17px, 1.9vw, 23px); font-weight: 700; color: var(--sc-head); }
+    body.layout-scene.homePage .hijri-date { font-size: clamp(14px, 1.45vw, 17px); font-weight: 600; color: var(--sc-head-2); }
+    body.layout-scene.homePage .date-nav-button {
+        position: static;
+        transform: none;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        color: var(--sc-head);
+        background: var(--sc-round);
+        box-shadow: none;
+    }
+    body.layout-scene.homePage .date-nav-button .material-icons { color: inherit; }
+
+    /* Picture, arc and clock, above the next-prayer card */
+    body.layout-scene.homePage .next-prayer-section {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 0;
+        margin: var(--hero) 0 16px;
+        padding: 18px 20px;
+        border-radius: 24px;
+        border: 1px solid var(--sc-card-line);
+        background: var(--sc-card);
+        box-shadow: var(--sc-shadow);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        text-align: center;
+    }
+    body.layout-scene.homePage .next-prayer-section::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + var(--hero) - var(--arc) - 30px);
+        width: calc(var(--arc) * 2);
+        height: var(--arc);
+        box-sizing: border-box;
+        transform: translateX(-50%);
+        border: 3px solid var(--sc-arc);
+        border-bottom: 0;
+        border-radius: var(--arc) var(--arc) 0 0;
+        -webkit-mask-image: linear-gradient(#000 60%, transparent);
+        mask-image: linear-gradient(#000 60%, transparent);
+    }
+    body.layout-scene.homePage .next-prayer-section::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        left: 50%;
+        bottom: calc(100% - var(--sc-sink));
+        width: min(calc(var(--hero) * 0.7 * var(--sc-ratio)), 100%);
+        height: calc(var(--hero) * 0.7);
+        transform: translateX(-50%);
+        background: var(--sc-scene) center bottom / auto 100% no-repeat;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+        pointer-events: none;
+    }
+    body.layout-scene.homePage .sundial-icon { position: absolute; z-index: 3; display: flex; transition: all 0.5s ease-in-out; }
+    body.layout-scene.homePage .sundial-icon .material-icons { font-size: 40px; color: var(--sc-sun); }
+    body.layout-scene.homePage .current-time {
+        grid-area: 3 / 1;
+        z-index: 2;
+        justify-self: center;
+        margin-top: calc(30px + var(--arc) * 0.17);
+        font-size: clamp(26px, 3.1vw, 38px);
+        letter-spacing: 0;
+        line-height: 1.1;
+        color: var(--sc-head);
+        text-shadow: none;
+        -webkit-text-stroke: 0;
+    }
+
+    /* Next-prayer card */
+    body.layout-scene.homePage .next-prayer-section > div:not(.sundial-icon) { align-items: center; min-width: 0; }
+    body.layout-scene.homePage .next-prayer-info { grid-column: 1 / -1; padding-bottom: 12px; border-bottom: 1px solid var(--sc-rule); gap: 0; }
+    body.layout-scene.homePage .countdown-info:not(.all-complete) { border-inline-start: 1px solid var(--sc-rule); }
+    body.layout-scene.homePage :is(.next-prayer-info-label, .next-prayer-time-label, .countdown-label) {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+        text-shadow: none;
+        color: var(--sc-muted);
+    }
+    body.layout-scene.homePage :is(.next-prayer-name, .next-prayer-time, .countdown, .complete-main, .complete-sub, .date-badge-date) { color: var(--sc-ink); text-shadow: none; }
+    body.layout-scene.homePage .next-prayer-name { font-size: clamp(28px, 3vw, 38px); font-weight: 800; line-height: 1.2; }
+    body.layout-scene.homePage .next-prayer-time { font-size: clamp(22px, 2.3vw, 28px); font-weight: 700; }
+    body.layout-scene.homePage .countdown-info:not(.all-complete) .countdown {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: clamp(13px, 1.35vw, 17px);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--sc-ink);
+        background: var(--sc-pill);
+    }
+    body.layout-scene.homePage .countdown-info.all-complete { grid-column: 1 / -1; }
+    body.layout-scene.homePage .date-navigation-badge { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 14px; padding-top: 12px; border-top: 1px solid var(--sc-rule); }
+    body.layout-scene.homePage .back-to-today-button {
+        padding: 9px 18px;
+        border: 0;
+        border-radius: 999px;
+        font-size: 14px;
+        letter-spacing: 0;
+        text-transform: none;
+        text-shadow: none;
+        color: var(--sc-strong-ink);
+        background: var(--sc-strong);
+    }
+
+    /* Alerts hint */
+    body.layout-scene.homePage .alerts-hint { max-width: none; margin: 0 0 14px; padding: 12px 18px; border-radius: 20px; border: 1px solid var(--sc-card-line); background: var(--sc-card) !important; box-shadow: var(--sc-shadow); }
+    body.layout-scene.homePage .alerts-hint :is(.alerts-hint-text, .alerts-hint-dismiss, .alerts-hint-dismiss .material-icons) { color: var(--sc-ink); }
+    body.layout-scene.homePage .alerts-hint-icon { color: var(--sc-bell); }
+    body.layout-scene.homePage .alerts-hint-action { color: var(--sc-strong-ink) !important; background: var(--sc-strong) !important; }
+
+    /* Timeline */
+    body.layout-scene.homePage .prayer-grid {
+        display: block;
+        margin: 0 0 16px;
+        padding: 12px;
+        border-radius: 24px;
+        border: 1px solid var(--sc-card-line);
+        background: var(--sc-card);
+        box-shadow: var(--sc-shadow);
+    }
+    body.layout-scene.homePage .prayer-card {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: clamp(62px, 8.600vh, 84px);
+        margin: 0;
+        padding: 6px 8px 6px 60px;
+        border: 0;
+        border-radius: 18px;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        overflow: visible;
+        transform: none;
+        text-align: start;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    [dir="rtl"] body.layout-scene.homePage .prayer-card { padding: 6px 60px 6px 8px; }
+    body.layout-scene.homePage .prayer-card:hover { background: var(--sc-row); }
+    body.layout-scene.homePage .prayer-card.active { background: var(--sc-row); }
+    body.layout-scene.homePage .prayer-card[data-prayer="Imsak"] { display: none; }
+    body.layout-scene.homePage .prayer-card > div:first-of-type { flex: 1; min-width: 0; text-align: start; }
+    body.layout-scene.homePage .prayer-card .prayer-name { margin: 0; font-size: clamp(18px, 1.9vw, 22px); font-weight: 700; color: var(--sc-ink); text-shadow: none; }
+    body.layout-scene.homePage .prayer-card .prayer-rakats { margin: 0; font-size: clamp(12px, 1.4vw, 14px); white-space: nowrap; color: var(--sc-muted); opacity: 1; text-shadow: none; }
+    body.layout-scene.homePage .prayer-card .prayer-time {
+        margin: 0;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: clamp(16px, 1.650vw, 20px);
+        font-weight: 700;
+        color: var(--sc-ink);
+        background: var(--sc-pill);
+        text-shadow: none;
+    }
+    body.layout-scene.homePage .prayer-card.active .prayer-time { background: var(--sc-card); }
+    /* Circles and the line joining them */
+    body.layout-scene.homePage .prayer-card::before {
+        content: '' !important;
+        display: block;
+        position: absolute;
+        z-index: 2;
+        top: 50%;
+        left: 16px;
+        right: auto;
+        width: 28px;
+        height: 28px;
+        box-sizing: border-box;
+        transform: translateY(-50%);
+        border: 2.500px solid var(--sc-strong);
+        border-radius: 50%;
+        background: var(--sc-card);
+        opacity: 1;
+    }
+    body.layout-scene.homePage .prayer-card.active::before { box-shadow: inset 0 0 0 5px var(--sc-card); background: var(--sc-strong); }
+    body.layout-scene.homePage .prayer-card.has-check::before { display: none; }
+    body.layout-scene.homePage .prayer-card:not([data-prayer="Isha"])::after {
+        content: '';
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 29px;
+        width: 2px;
+        height: 100%;
+        background: var(--sc-strong);
+        opacity: 0.55;
+    }
+    body.layout-scene.homePage .prayer-check {
+        top: 50%;
+        left: 16px;
+        right: auto;
+        width: 28px;
+        height: 28px;
+        margin: -14px 0 0;
+        border: 2.500px solid var(--sc-strong);
+        background: var(--sc-card) !important;
+    }
+    body.layout-scene.homePage .prayer-check.is-done { border-color: var(--sc-strong); background: var(--sc-strong) !important; }
+    body.layout-scene.homePage .prayer-check.is-done .material-icons { color: var(--sc-strong-ink); }
+    [dir="rtl"] body.layout-scene.homePage .prayer-card::before,
+    [dir="rtl"] body.layout-scene.homePage .prayer-check { left: auto; right: 16px; }
+    [dir="rtl"] body.layout-scene.homePage .prayer-card::after { left: auto; right: 29px; }
+    body.layout-scene.homePage .prayer-bell { position: static; margin: 0; margin-inline-start: 8px; color: #a39b88; }
+    body.layout-scene.homePage .prayer-bell.is-on { color: var(--sc-bell); }
+
+    body.layout-scene.homePage .prayer-grid .prayer-qibla { margin: 8px 0 0; padding: 12px 10px 4px 11px; border: 0; border-top: 1px solid var(--sc-rule); border-radius: 0; background: transparent !important; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--sc-ink); }
+    body.layout-scene.homePage .prayer-grid .prayer-qibla :is(.home-link-sub, .home-link-chevron) { color: var(--sc-muted); }
+    body.layout-scene.homePage .prayer-grid .prayer-qibla .home-link-icon { background: var(--sc-strong) !important; color: var(--sc-strong-ink); }
+
+    /* Quran card: across both columns */
+    body.layout-scene.homePage .home-quran { grid-area: 4 / 1 / auto / span 2; margin: 0; }
+
+    /* ---------- Ramadan ---------- */
+    body.layout-scene.homePage.is-ramadan .container { --hero: min(clamp(200px, 29vh, 340px), 32vw); }
+    body.layout-scene.homePage.is-ramadan .home-main { position: relative; }
+    body.layout-scene.homePage.is-ramadan .home-main::before,
+    body.layout-scene.homePage.is-ramadan .home-main::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 2%;
+        width: 40px;
+        height: 104px;
+        background:
+            var(--lantern) center bottom / 40px 68px no-repeat,
+            linear-gradient(var(--chain), var(--chain)) center top / 1px 38px no-repeat;
+        pointer-events: none;
+    }
+    body.layout-scene.homePage.is-ramadan .home-main::after { left: auto; right: 2%; }
+
+    /* ---------- Kids: text that sat on the old photo, other pages ---------- */
+    body.layout-scene.kids-mode :is(.bismillah, .guide-group-title, .page-intro, .tasbih-step, .tasbih-arabic, .tasbih-translit, .tasbih-meaning, .tasbih-hint, .tasbih-today) { color: #0c3f54; text-shadow: none !important; -webkit-text-stroke: 0; }
+    body.layout-scene.kids-mode :is(.settings-page-card, .about-card, .tool-card) { background: #fffdf8; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    body.layout-scene.kids-mode :is(.about-card, .tool-card, .tools-coming-soon),
+    body.layout-scene.kids-mode :is(.about-card, .tool-card, .tools-coming-soon) *:not(.tool-card-watermark) { color: #0c3f54; }
+    body.layout-scene.kids-mode :is(.settings-section-title, .guide-section-title) { color: #0b7285; }
+    body.layout-scene.kids-mode :is(.adjust-name, .adjust-value, .adjust-btn) { color: #0c3f54; }
+    body.layout-scene.kids-mode :is(.adjust-row, .adjust-btn) { border-color: #b9d3da; }
+}

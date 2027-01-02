@@ -21,6 +21,7 @@ let pendingAdjustments = {};   // edited copy of settings.adjustments, saved on 
         document.getElementById('seasonalIconGroup').style.removeProperty('display');
         document.getElementById('seasonalIconSelect').value = s.seasonalIcon ? '1' : '0';
     }
+    document.getElementById('layoutSelect').value = s.layout === 'grid' ? 'grid' : 'scene';
     document.getElementById('athanSelect').value = s.athan;
     document.getElementById('athanLengthSelect').value = s.athanLength;
     document.getElementById('keepScreenOnSelect').value = s.keepScreenOn ? '1' : '0';
@@ -105,6 +106,42 @@ function showDetectedMethod() {
         : t('settings.methodHelpFixed');
 }
 
+// ==================== THEME AND LAYOUT ====================
+
+// The look changes, and is saved, as soon as it is picked. Nothing else in the
+// form is saved here: those changes still wait for Save.
+['themeSelect', 'layoutSelect'].forEach(id => document.getElementById(id).addEventListener('change', () => {
+    const theme = document.getElementById('themeSelect').value;
+    saveSettingsToStorage({ ...loadSettingsFromStorage(), theme, layout: document.getElementById('layoutSelect').value });
+    applyThemeClass(theme);
+}));
+
+// ==================== UNSAVED CHANGES ====================
+
+// Once something differs from what was saved, the Cancel / Save row floats
+// above the bottom menu (body.settings-dirty), so it can't be missed.
+(function watchUnsavedChanges() {
+    const snapshot = () => {
+        // These are saved by their own controls, not by Save
+        const { nativeAlerts, pushAlerts, athanPrayers, theme, layout, ...form } = readSettingsForm();
+        for (const p of ADJUSTABLE_PRAYERS) form.adjustments[p] = Number(form.adjustments[p]) || 0;
+        return JSON.stringify(form);
+    };
+    const initial = snapshot();
+    const update = () => {
+        const dirty = snapshot() !== initial;
+        if (dirty === document.body.classList.contains('settings-dirty')) return;
+        document.body.classList.toggle('settings-dirty', dirty);
+        document.getElementById('settingsUnsaved').textContent = dirty ? t('settings.unsaved') : '';
+    };
+
+    const card = document.querySelector('.settings-page-card');
+    ['input', 'change', 'click'].forEach(type => card.addEventListener(type, update));
+    // "Use my location" and the city suggestions fill the field without an input event
+    new MutationObserver(update).observe(document.getElementById('locationInput'),
+        { attributes: true, attributeFilter: ['data-lat', 'data-lng'] });
+})();
+
 function cancelSettings() {
     history.back();
 }
@@ -126,6 +163,7 @@ function readSettingsForm() {
         iftar: Number(document.getElementById('iftarSelect').value),
         seasonalIcon: document.getElementById('seasonalIconSelect').value === '1',
         theme:        document.getElementById('themeSelect').value,
+        layout:       document.getElementById('layoutSelect').value,
         athan:        document.getElementById('athanSelect').value,
         athanLength:  document.getElementById('athanLengthSelect').value,
         keepScreenOn: document.getElementById('keepScreenOnSelect').value === '1',

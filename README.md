@@ -30,7 +30,7 @@ A lightweight Islamic prayer time web app. Enter any city, postal code, or addre
 - **Prayer Log** — tick each prayer once prayed (on the list or in the prayer's pop-up); see the last 7 days and 4 weeks under Guide → Prayer log. Stored only on the phone
 - **Your Calculation Method** — automatic local authority (or choose from 20+ methods), Standard or Hanafi Asr, and ±minute adjustments to match your mosque
 - **Works Offline** — the app opens without a connection, with ±3 days of prayer times cached on the device
-- **Four Themes** — Default (green), Ramadan (golden), Kids (colorful), and Simple (large text, easy on the eyes); Auto mode switches to Ramadan theme during Ramadan
+- **Four Themes** — Green, Light, Kids, and Simple (large text, easy on the eyes); each one gets a Ramadan look automatically during Ramadan
 - **PWA / Add to Home Screen** — installable on iOS and Android with proper safe-area support for the iPhone home indicator
 - **Onboarding** — friendly first-run modal so new users never have to hunt for the Settings page
 
@@ -54,14 +54,16 @@ On first load, an onboarding modal will ask for your location. Type a city name 
 
 ## Themes
 
-| Theme | When |
-|-------|------|
-| **Default** (green) | Year-round default |
-| **Ramadan** (golden) | Manually selected, or Auto mode during Ramadan |
-| **Kids** (colorful) | Family-friendly high-contrast palette |
-| **Simple** (calm green) | Plain light background, larger text, no photos or effects — easier on the eyes for older readers |
+| Theme | Look | During Ramadan |
+|-------|------|----------------|
+| **Green** (default) | Dark green and white | Emerald, gold and cream, with lanterns |
+| **Light** | Cream and gold, with a soft skyline | Lanterns |
+| **Kids** | A sunny day at the mosque | Lanterns |
+| **Simple** | Plain light background, larger text, no photos or effects — easier on the eyes for older readers | Stays plain |
 
-The `auto` theme switches to Ramadan golden automatically during the Ramadan month and returns to Default after Eid.
+On tablets and desktops, Green, Light and Kids use the **Scene** layout by default: a picture with the sun/moon arc and the next prayer beside a timeline of the day, with the menu along the bottom. **Grid** (prayer cards and a side bar) can be chosen under Settings → Prayer Screen Layout.
+
+Every theme shows the Ramadan card (Suhoor, Iftar and the countdown) during Ramadan. Ramadan is added by date as `body.is-ramadan`, on top of the chosen theme, and removed after Eid. See `css/themes.css`.
 
 ---
 

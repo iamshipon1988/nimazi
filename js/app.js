@@ -223,7 +223,10 @@ function isMobileViewport() {
 
 // Update sundial icon position for mobile
 function updateSundialIcon() {
-    if (!isMobileViewport()) return;
+    if (!isMobileViewport() && !isSceneLayout()) {
+        document.querySelector('.sundial-icon')?.remove();   // e.g. after rotating the device
+        return;
+    }
 
     const nextPrayerSection = document.querySelector('.next-prayer-section');
     if (!nextPrayerSection) return;
@@ -262,11 +265,16 @@ function updateSundialIcon() {
     // Calculate angle (180° to 0°, which is π to 0 radians)
     const angle = Math.PI * (1 - progress);
 
-    // Arc parameters (matching CSS - 280px width, 140px radius)
-    const sectionWidth = nextPrayerSection.offsetWidth;
-    const radius = 140;
-    const centerX = sectionWidth / 2;
-    const centerY = 0 + 140; // top position (0) + radius
+    // The arc is drawn in CSS (.next-prayer-section::before): 140px radius at the
+    // top of the section on phones, and above the card in the Scene layout.
+    let radius = 140;
+    let centerY = radius;
+    if (isSceneLayout()) {
+        const arc = getComputedStyle(nextPrayerSection, '::before');
+        radius = parseFloat(arc.height);
+        centerY = nextPrayerSection.clientHeight - parseFloat(arc.bottom);
+    }
+    const centerX = nextPrayerSection.clientWidth / 2;
 
     // Calculate icon position (icon is 40px, so offset by 20 to center)
     const iconX = centerX + radius * Math.cos(angle) - 20;
@@ -592,6 +600,7 @@ function displayPrayerTimes() {
 
         const card = document.createElement('div');
         card.className = 'prayer-card';
+        card.dataset.prayer = prayer.key;
 
         // Prayer log tick: past days, or today once the prayer's time has started
         const canTick = prayerTickable(prayer.key, timeString);
@@ -866,7 +875,9 @@ function updateNextPrayer() {
 }
 
 function renderPrayerCountdown(diff) {
-    document.getElementById('countdown').textContent = t('home.remaining', { time: formatDuration(diff) });
+    // The Scene layout already labels it "Time Remaining"
+    document.getElementById('countdown').textContent = isSceneLayout()
+        ? formatDuration(diff) : t('home.remaining', { time: formatDuration(diff) });
 }
 
 // Update countdown
@@ -1494,6 +1505,7 @@ window.addEventListener('offline', () => {
 // Handle window resize to reposition sundial icon
 window.addEventListener('resize', () => {
     updateSundialIcon();
+    if (nextPrayerInfo) updateNextPrayer();   // the labels differ between layouts
 });
 
 // ==================== MODAL BACKDROP CLICK HANDLERS ====================

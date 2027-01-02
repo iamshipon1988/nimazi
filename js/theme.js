@@ -39,7 +39,8 @@ const DEFAULT_SETTINGS = Object.freeze({
     lat: null,                // Latitude (GPS detect or autocomplete pick)
     lng: null,                // Longitude
     locationType: 'address',  // 'address' or 'coords'
-    theme: 'auto',            // auto, default, ramadan, kids, simple
+    theme: 'green',           // green, light, kids, simple (Ramadan is added to any of them by date)
+    layout: 'scene',          // tablets and desktops: scene (picture + list) or grid (css/layout-scene.css)
     athan: 'default',         // Athan voice file name (athan/<name>.mp3)
     athanLength: 'full',      // full or short (15 seconds)
     language: 'auto',         // 'auto' = phone language if supported, or en | bn | ur | ar | id (see i18n.js)
@@ -109,6 +110,9 @@ function loadSettingsFromStorage() {
     // getting ISNA. Keep their times unchanged until they pick a method.
     if (saved.location && saved.method === undefined) saved.method = 2;
 
+    // Themes were renamed when Ramadan became part of every theme
+    saved.theme = { auto: 'green', default: 'green', ramadan: 'light' }[saved.theme] || saved.theme || 'green';
+
     // The old home screen "Athan mode" switch kept the screen awake
     if (saved.athanMode === true && saved.keepScreenOn === undefined) saved.keepScreenOn = true;
     delete saved.athanMode;
@@ -153,41 +157,58 @@ function prayerCalcQuery(s) {
 
 // ==================== THEME ====================
 
-function resolveThemeClass(theme, ramadan = isCurrentlyRamadan()) {
-    if (theme === 'ramadan' || (theme === 'auto' && ramadan)) return 'ramadan-mode';
-    if (theme === 'kids') return 'kids-mode';
-    if (theme === 'simple') return 'simple-mode';
-    return null; // default green theme needs no class
+// The theme is only the look. Ramadan is separate: body.is-ramadan is added to
+// whichever theme is chosen, and css/themes.css dresses each one up for it.
+const THEME_CLASSES = { green: 'green-mode', light: 'light-mode', kids: 'kids-mode', simple: 'simple-mode' };
+
+// True while the Scene layout is on screen (keep the sizes in step with css/layout-scene.css)
+function isSceneLayout() {
+    return document.body.classList.contains('layout-scene')
+        && window.matchMedia('(min-width: 769px) and (min-height: 561px)').matches;
 }
 
 // Solid colour at the top of each theme. iOS colours the status bar from the
 // page, so this keeps it matching instead of grey; Android uses theme-color.
-const THEME_TOP_COLORS = {
-    default:       '#545d3c',
-    'ramadan-mode': '#f8f6ef',
-    'kids-mode':    '#2da4ba',
-    'simple-mode':  '#f3f6f4',
-};
+function themeTopColor(theme, ramadan) {
+    // Kids has the new sky on phones and in the Scene layout; the Grid layout keeps the older photo
+    const newSky = window.matchMedia('(max-width: 480px) and (orientation: portrait)').matches || isSceneLayout();
+    if (theme === 'light') return '#f8f6ef';
+    if (theme === 'simple') return '#f3f6f4';
+    if (theme === 'kids') return newSky ? '#b8e6fb' : '#2da4ba';
+    return ramadan || isSceneLayout() ? '#0b4636' : '#545d3c';
+}
 
-function applyThemeClass(theme, ramadan) {
-    const cls = resolveThemeClass(theme, ramadan);
-    document.body.classList.remove('ramadan-mode', 'kids-mode', 'simple-mode');
-    if (cls) document.body.classList.add(cls);
+function applyThemeClass(theme, ramadan = isCurrentlyRamadan()) {
+    if (!THEME_CLASSES[theme]) theme = 'green';
+    document.body.classList.remove(...Object.values(THEME_CLASSES));
+    document.body.classList.add(THEME_CLASSES[theme]);
+    document.body.classList.toggle('is-ramadan', Boolean(ramadan));
+    // Simple keeps its own plain layout
+    document.body.classList.toggle('layout-scene', theme !== 'simple' && loadSettingsFromStorage().layout !== 'grid');
 
-    const top = THEME_TOP_COLORS[cls || 'default'];
+    const top = themeTopColor(theme, ramadan);
     document.documentElement.style.backgroundColor = top;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', top);
 
-    // Store app: status bar icons light on the dark tops (green, kids), dark on the light ones
+    // Store app: status bar icons light on the dark tops, dark on the light ones
     const bars = IS_NATIVE_APP && window.Capacitor.Plugins && window.Capacitor.Plugins.SystemBars;
     if (bars) {
-        const darkTop = !cls || cls === 'kids-mode';
+        const darkTop = ['#0b4636', '#545d3c', '#2da4ba'].includes(top);
         bars.setStyle({ style: darkTop ? 'DARK' : 'LIGHT' }).catch(() => {});
     }
 }
 
 applyThemeClass(loadSettingsFromStorage().theme);
+
+// Pages that were already open when the theme changed: the Back button can bring
+// one back exactly as it was left, and other tabs hear about it from storage.
+window.addEventListener('pageshow', event => {
+    if (event.persisted) applyThemeClass(loadSettingsFromStorage().theme);
+});
+window.addEventListener('storage', event => {
+    if (event.key === SETTINGS_KEY) applyThemeClass(loadSettingsFromStorage().theme);
+});
 
 // The launcher follows the calendar even if the user prefers Kids or Simple.
 // A manual theme preview never changes the device's home screen.

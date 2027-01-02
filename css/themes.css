@@ -1,0 +1,306 @@
+/* ============================================================
+   themes.css — loaded after styles.css.
+   1. Ramadan card on the home screen (every theme)
+   2. Artwork around the sun/moon dial, and lanterns in Ramadan
+   3. Green in Ramadan   4. Light   5. Kids (phones)
+
+   The theme (.green-mode, .light-mode, .kids-mode, .simple-mode) is the
+   look; .is-ramadan is added to any of them by date (js/theme.js).
+   Artwork: assets/images/theme/.
+   ============================================================ */
+
+/* ---------- 1. Ramadan card ---------- */
+.fast-card {
+    --fast-bg: #173f39;
+    --fast-text: #fff9ed;
+    --fast-accent: #ffe09a;
+    --fast-line: rgba(255, 223, 145, 0.3);
+    --fast-track: rgba(255, 255, 255, 0.2);
+    --fast-strip: rgba(255, 255, 255, 0.1);
+    --fast-strip-text: #fff9ed;
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border-radius: 20px;
+    color: var(--fast-text);
+    background: var(--fast-bg);
+    border: 1px solid var(--fast-line);
+    font-size: 15px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+}
+body .fast-card.fast-card { color: var(--fast-text); background: var(--fast-bg) !important; }
+body .fast-card.fast-card :is(div, span, strong, bdi, a, button) { color: inherit; }
+.fast-row { display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
+body .fast-card .fast-heading.fast-heading :is(a, span) { color: var(--fast-accent); font-weight: 600; font-size: 14px; text-underline-offset: 3px; }
+body .fast-card .fast-heading.fast-heading .material-icons { font-size: 18px; }
+.fast-main { margin: 2px 0 8px; text-align: center; font-weight: 600; }
+.fast-main > * { display: block; }
+#fastTimer { font-variant-numeric: lining-nums tabular-nums; font-size: clamp(28px, 8.6vw, 38px); font-weight: 700; line-height: 1.15; white-space: nowrap; }
+#fastProgress {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--fast-track) !important;
+    margin: 0 0 12px;
+}
+#fastProgress:not([hidden]) { display: block; }
+#fastProgress::-webkit-progress-bar { background: transparent; }
+#fastProgress::-webkit-progress-value { background: var(--fast-accent); border-radius: 8px; }
+#fastProgress::-moz-progress-bar { background: var(--fast-accent); border-radius: 8px; }
+body .fast-card .fast-times.fast-times {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 8px 4px;
+    border-radius: 14px;
+    color: var(--fast-strip-text);
+    background: var(--fast-strip) !important;
+}
+.fast-times > div { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 0; padding: 0 6px; color: inherit !important; }
+.fast-times > div + div { border-inline-start: 1px solid var(--fast-line); }
+.fast-times img { flex-shrink: 0; }
+.fast-times span { font-size: 13px; }
+.fast-times bdi { display: block; font-size: 18px; font-weight: 700; white-space: nowrap; }
+.fast-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; margin-top: 8px; }
+body .fast-card .fast-links :is(a, button) { color: var(--fast-accent); font: inherit; font-size: 14px; text-underline-offset: 3px; }
+.fast-links a { padding: 4px 0; }
+#liveIftar { background: transparent; border: 1px solid currentColor; border-radius: 10px; padding: 7px 10px; }
+#fastReminders:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -10px -8px;
+    order: 1;
+    text-decoration: none;
+}
+#fastGuide { margin-inline-start: auto; }
+#fastCalendar { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-block: -6px; text-decoration: none; }
+body.simple-mode .fast-card { font-size: 18px; }
+body.simple-mode .fast-times span { font-size: 16px; }
+body.simple-mode .fast-times bdi { font-size: 20px; }
+
+body.green-mode .fast-card {
+    --fast-bg: linear-gradient(#0a4435, #06342a);
+    --fast-text: #fbeecb;
+    --fast-accent: #f2cf7a;
+    --fast-line: #c79a45;
+    --fast-strip: linear-gradient(#fdf8ec, #f6ecd6);
+    --fast-strip-text: #123c2e;
+}
+body.light-mode .fast-card {
+    --fast-bg: #fffdf8;
+    --fast-text: #4a3512;
+    --fast-accent: #8b6210;
+    --fast-line: rgba(139, 98, 16, 0.25);
+    --fast-track: #efe3c8;
+    --fast-strip: #f8efdc;
+    --fast-strip-text: #4a3512;
+    box-shadow: 0 4px 14px rgba(107, 80, 22, 0.1);
+}
+body.kids-mode .fast-card {
+    --fast-bg: #fffdf8;
+    --fast-text: #0c3f54;
+    --fast-accent: #a65a00;
+    --fast-line: rgba(12, 63, 84, 0.14);
+    --fast-track: #fdeac4;
+    --fast-strip: #e9f5e1;
+    --fast-strip-text: #0c3f54;
+    box-shadow: 0 4px 14px rgba(12, 63, 84, 0.12);
+}
+body.kids-mode #fastProgress::-webkit-progress-value { background: #f5a623; }
+body.kids-mode #fastProgress::-moz-progress-bar { background: #f5a623; }
+/* Serif numerals, as on a printed timetable (Green and Light) */
+body:is(.green-mode, .light-mode) #fastTimer { font-family: ui-serif, 'New York', 'Noto Serif', 'Times New Roman', serif; }
+
+/* Lanterns (phones below; larger screens in layout-scene.css) */
+body.green-mode { --lantern: url('../assets/images/theme/lantern-gold.svg'); --chain: #c79a45; }
+body.light-mode { --lantern: url('../assets/images/theme/lantern-bronze.svg'); --chain: #b08a3e; }
+body.kids-mode  { --lantern: url('../assets/images/theme/lantern-kids.svg'); --chain: #a8641f; }
+
+@media (max-width: 480px) and (orientation: portrait) {
+    /* ---------- 2. Artwork around the dial ---------- */
+    body.homePage .next-prayer-section::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        left: -16px;
+        right: -16px;
+        bottom: 0;
+        pointer-events: none;
+    }
+    body.homePage:is(.light-mode, .green-mode.is-ramadan) .next-prayer-section { padding-bottom: 26px !important; }
+    body.homePage.light-mode .next-prayer-section::after {
+        height: 27.900vw;
+        background: url('../assets/images/theme/skyline-light.svg') center bottom / 100% auto no-repeat;
+        opacity: 0.5;
+    }
+    body.homePage.green-mode.is-ramadan .next-prayer-section::after {
+        height: 27.900vw;
+        background: url('../assets/images/theme/skyline-ramadan.svg') center bottom / 100% auto no-repeat;
+        opacity: 0.75;
+    }
+
+    /* Lanterns hang from the top of the screen, either side of the bismillah */
+    body.homePage.is-ramadan:not(.simple-mode) .header { position: relative; }
+    body.homePage.is-ramadan:not(.simple-mode) .header::before,
+    body.homePage.is-ramadan:not(.simple-mode) .header::after {
+        content: '';
+        position: absolute;
+        top: calc(-12px - env(safe-area-inset-top, 0px));
+        left: 8px;
+        width: 30px;
+        height: calc(12px + env(safe-area-inset-top, 0px) + 46px);
+        background:
+            var(--lantern) center bottom / 29px 50px no-repeat,
+            linear-gradient(var(--chain), var(--chain)) center top / 1px calc(100% - 48px) no-repeat;
+        pointer-events: none;
+    }
+    body.homePage.is-ramadan:not(.simple-mode) .header::after { left: auto; right: 8px; }
+
+    /* ---------- 4. Light ---------- */
+    body.light-mode.homePage .prayer-card.passed :is(.prayer-name, .prayer-time) { color: #7a5f2a; opacity: 1; }
+    body.light-mode.homePage :is(.prayer-rakats, .prayer-card.passed .prayer-rakats, .countdown) { color: #7a5f2a; opacity: 1; }
+
+    /* ---------- 5. Kids: a sunny day at the mosque ---------- */
+    body.kids-mode { --ui-accent: #0b7285; --kids-ink: #0c3f54; }
+    body.kids-mode::before {
+        background:
+            url('../assets/images/theme/kids-hills.svg') center bottom / 100% 170px no-repeat,
+            linear-gradient(#b8e6fb, #d8f1f6 45%, #eaf7ee 75%);
+    }
+    body.kids-mode :is(.bismillah, .gregorian-date, .hijri-date, .next-prayer-name, .next-prayer-time, .countdown,
+        .countdown .complete-main, .countdown .complete-sub, .guide-group-title, .page-intro) { color: var(--kids-ink); opacity: 1; text-shadow: none !important; }
+    body.kids-mode .hijri-date { color: #0b6478; font-size: 14px; margin-top: 0; }
+    body.kids-mode .date-info :is(.gregorian-date, .hijri-date) { padding: 0; letter-spacing: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    body.kids-mode .date-info .gregorian-date { font-weight: 700; }
+    body.kids-mode.homePage .header .date-info { margin-top: 18px; }
+    body.kids-mode.homePage .date-container { align-items: center; gap: 2px; }
+    body.kids-mode .date-nav-button { background: #ffffff !important; border-radius: 50%; box-shadow: 0 2px 8px rgba(12, 63, 84, 0.14); }
+    body.kids-mode .date-nav-button .material-icons { color: #0b7285; }
+    body.kids-mode .next-prayer-section::before { border-color: rgba(255, 255, 255, 0.95); }
+    body.kids-mode .sundial-icon .material-icons { color: #f5a623; }
+    body.homePage.kids-mode .next-prayer-section { padding-bottom: 40vw !important; margin-bottom: 0 !important; }
+    /* The grass runs on behind the card below it */
+    body.homePage.kids-mode :is(.fast-card, .alerts-hint, .prayer-grid) { position: relative; z-index: 11; }
+    body.homePage.kids-mode .next-prayer-section::after {
+        height: 51.200vw;
+        bottom: -14px;
+        background: url('../assets/images/theme/kids-scene.svg') center bottom / 100% auto no-repeat;
+        -webkit-mask-image: linear-gradient(#000 86%, transparent);
+        mask-image: linear-gradient(#000 86%, transparent);
+    }
+    body.kids-mode .back-to-today-mobile,
+    body.kids-mode .back-to-today-mobile .material-icons { color: var(--kids-ink); }
+    body.kids-mode .back-to-today-mobile { background: #ffffff; border-color: #0b7285; }
+
+    body.kids-mode .alerts-hint { background: #fffdf8; border-color: transparent; box-shadow: 0 4px 14px rgba(12, 63, 84, 0.12); }
+    body.kids-mode :is(.alerts-hint-text, .alerts-hint-dismiss .material-icons) { color: var(--kids-ink); }
+    body.kids-mode .alerts-hint-icon { color: #e09a12; }
+    body.kids-mode .alerts-hint-action { background: #0b7285; color: #ffffff; }
+
+    body.kids-mode .prayer-grid { background: #fffdf8; border-color: transparent; box-shadow: 0 4px 14px rgba(12, 63, 84, 0.12); }
+    body.kids-mode :is(.prayer-name, .prayer-rakats, .prayer-time),
+    body.kids-mode .prayer-card.passed :is(.prayer-name, .prayer-rakats, .prayer-time) { color: var(--kids-ink); opacity: 1; }
+    body.kids-mode .prayer-name { font-weight: 800; }
+    body.kids-mode .prayer-rakats { opacity: 0.8; }
+    body.kids-mode .prayer-card .prayer-time { font-size: 16px; padding: 4px 11px; border-radius: 999px; background: #e6f3dc; }
+    body.kids-mode .prayer-card.active .prayer-time { background: #ffe3a6; }
+    body.kids-mode .prayer-card::before { background: #fffdf8; border-color: #0b7285; }
+    body.kids-mode .prayer-card.active::before { content: ''; display: block; background: #f5a623; border: 3px solid #f5a623; }
+    body.kids-mode .prayer-card::after,
+    body.kids-mode .prayer-card.passed::after { background: #5fa9b5; }
+    body.kids-mode .prayer-check { background: #fffdf8; border-color: #0b7285; }
+    body.kids-mode .prayer-check.is-done { background: #3f9a50; border-color: #3f9a50; }
+    body.kids-mode .prayer-check.is-done .material-icons { color: #ffffff; }
+    body.kids-mode :is(.prayer-bell, .prayer-bell .material-icons) { color: #8fa3aa; }
+    body.kids-mode :is(.prayer-bell.is-on, .prayer-bell.is-on .material-icons) { color: #cf8a0a; }
+    body.kids-mode .prayer-grid .prayer-qibla { color: var(--kids-ink); border-top-color: rgba(12, 63, 84, 0.14); }
+    body.kids-mode .prayer-grid .prayer-qibla :is(.home-link-sub, .home-link-chevron) { color: #47707f; }
+    body.kids-mode .prayer-grid .prayer-qibla .home-link-icon { background: #0b7285; color: #ffffff; }
+
+    body.kids-mode .mobile-bottom-nav.mobile-bottom-nav {
+        --nav-bg:            rgba(255, 253, 248, 0.94);
+        --nav-border:        rgba(12, 63, 84, 0.1);
+        --nav-text:          #2c6374;
+        --nav-active-bg:     #cdeedd;
+        --nav-active-border: #a8dcc2;
+        --nav-active-text:   #0c4f5e;
+        --nav-shadow:        0 8px 24px rgba(12, 63, 84, 0.18);
+    }
+
+    /* Kids, other pages: text that sat on the old dark photo */
+    body.kids-mode .settings-page-card { background: #fffdf8; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    body.kids-mode .settings-page-card :is(.settings-section-title, .adjust-name, .adjust-value, .adjust-btn, .detect-location-button .material-icons) { color: var(--kids-ink); }
+    body.kids-mode :is(.adjust-row, .adjust-btn) { border-color: #b9d3da; }
+    body.kids-mode :is(.tasbih-step, .tasbih-arabic, .tasbih-translit, .tasbih-meaning, .tasbih-hint, .tasbih-today, .tasbih-action span:not(.material-icons)) { color: var(--kids-ink); text-shadow: none !important; }
+    body.kids-mode :is(.about-card, .tool-card) { background: #fffdf8; border-color: transparent; box-shadow: 0 4px 14px rgba(12, 63, 84, 0.12); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    body.kids-mode :is(.about-card, .tool-card, .tools-coming-soon),
+    body.kids-mode :is(.about-card, .tool-card, .tools-coming-soon) *:not(.tool-card-watermark) { color: var(--kids-ink); }
+    body.kids-mode .prayer-log-dot { background: #c9dde2; }
+    body.kids-mode .prayer-log-dot.is-done { background: #3f9a50; }
+    body.kids-mode :is(.guide-note, .guide-info, .guide-tip),
+    body.kids-mode :is(.guide-note, .guide-info, .guide-tip) *:not(.material-icons) { color: var(--kids-ink); }
+    body.kids-mode .onboarding-content { background: #0b6478; }
+    body.kids-mode .onboarding-save-btn { background: #ffd05a; color: var(--kids-ink); }
+    body.kids-mode .install-nudge { background: #0b6478; }
+    body.kids-mode :is(.about-card, .tool-card) .material-icons { color: #0b7285; }
+    body.kids-mode :is(.guide-section-title, .guide-section-header h2, .guide-section-header h3) { color: #0b7285; }
+    body.kids-mode .guide-back,
+    body.kids-mode .guide-back * { color: #0b7285; }
+
+    /* ---------- 3. Green in Ramadan: emerald, gold and cream ---------- */
+    body.green-mode.is-ramadan::before {
+        background:
+            radial-gradient(ellipse 80% 42% at 50% 24%, rgba(28, 116, 84, 0.55), transparent),
+            linear-gradient(rgba(9, 70, 54, 0.9), rgba(3, 40, 31, 0.93)),
+            url('../assets/images/bg-green-mobile.jpg') bottom center / cover no-repeat;
+    }
+    body.green-mode.is-ramadan:not(.x) :is(.bismillah, .hijri-date, .sundial-icon .material-icons) { color: #f2cf7a; opacity: 1; }
+    body.green-mode.is-ramadan:not(.x) .date-nav-button { border-radius: 50%; background: rgba(242, 207, 122, 0.14) !important; }
+    body.green-mode.is-ramadan:not(.x) .date-nav-button .material-icons { color: #f2cf7a; }
+    body.green-mode.is-ramadan:not(.x) .next-prayer-section::before { border-color: #c79a45; }
+    body.green-mode.is-ramadan:not(.x) .next-prayer-name { color: #fbeecb; }
+    body.green-mode.is-ramadan:not(.x) .alerts-hint { background: rgba(4, 44, 34, 0.9) !important; border-color: #c79a45; }
+
+    body.green-mode.is-ramadan:not(.x) :is(.onboarding-content, .install-nudge) { background: #06382c !important; border-color: #c79a45; }
+
+    body.green-mode.is-ramadan:not(.x) .prayer-grid { background: linear-gradient(#fdf9ef, #f8f0df) !important; border-color: #e3c98f; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    body.green-mode.is-ramadan:not(.x) :is(.prayer-name, .prayer-time) { color: #0f3d2e; }
+    body.green-mode.is-ramadan:not(.x) .prayer-rakats { color: #6b5a33; opacity: 1; }
+    body.green-mode.is-ramadan:not(.x) .prayer-card.passed :is(.prayer-name, .prayer-time) { color: #47685a; opacity: 1; }
+    body.green-mode.is-ramadan:not(.x) .prayer-card.passed .prayer-rakats { opacity: 1; }
+    body.green-mode.is-ramadan:not(.x) .prayer-card.active .prayer-time { padding: 2px 10px; margin-inline-end: -10px; border-radius: 999px; background: #f7dfa3 !important; }
+    body.green-mode.is-ramadan:not(.x) .prayer-card::before { background: #fdf9ef; border-color: #b79a5e; }
+    body.green-mode.is-ramadan:not(.x) .prayer-card.active::before { background: #a87715; border-color: #a87715; }
+    body.green-mode.is-ramadan:not(.x) :is(.prayer-card, .prayer-card.passed)::after { background: #c9a961; }
+    body.green-mode.is-ramadan:not(.x) .prayer-check { background: #fdf9ef !important; border-color: #a87715; }
+    body.green-mode.is-ramadan:not(.x) .prayer-check.is-done { background: #0f4d3a !important; border-color: #0f4d3a; }
+    body.green-mode.is-ramadan:not(.x) .prayer-check.is-done .material-icons { color: #ffffff; }
+    body.green-mode.is-ramadan:not(.x) .prayer-bell,
+    body.green-mode.is-ramadan:not(.x) .prayer-bell .material-icons { color: #a39878; }
+    body.green-mode.is-ramadan:not(.x) .prayer-bell.is-on,
+    body.green-mode.is-ramadan:not(.x) .prayer-bell.is-on .material-icons { color: #8a6108; }
+    body.green-mode.is-ramadan:not(.x) .prayer-grid .prayer-qibla { border-top-color: #e6d6b0; }
+    body.green-mode.is-ramadan:not(.x) .prayer-grid .prayer-qibla .home-link-title { color: #0f3d2e; }
+    body.green-mode.is-ramadan:not(.x) .prayer-grid .prayer-qibla :is(.home-link-sub, .home-link-chevron) { color: #6b5a33; }
+    body.green-mode.is-ramadan:not(.x) .prayer-grid .prayer-qibla .home-link-icon { background: #0f4d3a !important; color: #ffffff; }
+
+    body.green-mode.is-ramadan .mobile-bottom-nav.mobile-bottom-nav {
+        --nav-bg:            rgba(4, 48, 37, 0.94);
+        --nav-border:        #c79a45;
+        --nav-text:          #f6e7c0;
+        --nav-active-bg:     linear-gradient(#f5da92, #e3b85a);
+        --nav-active-border: #f5da92;
+        --nav-active-text:   #2e2206;
+    }
+    /* The phone layouts of Green and Kids colour every element white; the menu follows its variables */
+    body:is(.kids-mode, .green-mode.is-ramadan):not(.x):not(.y) .mobile-bottom-nav.mobile-bottom-nav { background: var(--nav-bg) !important; }
+    body:is(.kids-mode, .green-mode.is-ramadan):not(.x) .bottom-nav-item { color: var(--nav-text); }
+    body:is(.kids-mode, .green-mode.is-ramadan):not(.x) .bottom-nav-item.active { color: var(--nav-active-text); }
+    body:is(.kids-mode, .green-mode.is-ramadan):not(.x) .bottom-nav-item * { color: inherit; }
+}
