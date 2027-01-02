@@ -8184,3 +8184,4 @@ html.is-computer a:is([href="qibla.html"], [href="/qibla"]) { display: none !imp
 html:not(.is-computer) .computer-only { display: none !important; }   /* nearby mosques, in its place */
 html.is-computer .qibla-tips { display: none; }
 html.is-computer body .qibla-layout { grid-template-columns: minmax(0, 720px); justify-content: center; }
+html.is-computer .prayer-icon { display: none; }   /* shown by the Scene layout */
