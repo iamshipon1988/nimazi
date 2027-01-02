@@ -15,9 +15,9 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Inter:wght@300..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=42" rel="stylesheet">
+<link href="css/styles.css?v=52" rel="stylesheet">
 <link href="css/themes.css?v=2" rel="stylesheet">
-<link href="css/layout-scene.css?v=3" rel="stylesheet">
+<link href="css/layout-scene.css?v=4" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/png" href="assets/favicon/favicon-32x32.png" sizes="32x32" />
@@ -28,6 +28,8 @@
 <meta name="apple-mobile-web-app-title" content="Nimazi" />
 <meta name="apple-itunes-app" content="app-id=6841256765">
 <link rel="manifest" href="assets/favicon/site.webmanifest" />
+<link rel="stylesheet" href="css/reading-layout.css?v=2">
+<link rel="stylesheet" href="css/page-width.css?v=1">
 </head>
 
 <body class="quranPage">
@@ -49,54 +51,65 @@
             </div>
         </div>
 
-        <section class="quran-card quran-continue" id="quranContinue" aria-labelledby="quranContinueTitle"></section>
+        <div class="quran-library-tools">
+            <section class="quran-card quran-continue" id="quranContinue" aria-labelledby="quranContinueTitle"></section>
 
-        <section class="quran-card" id="readingPlan">
-            <label for="readingGoal" class="quran-continue-title" data-i18n="plan.title">Ramadan reading plan</label>
-            <select id="readingGoal" class="quran-btn">
-                <option value="0" data-i18n="settings.off">Off</option>
-                <option value="1" data-i18n="plan.finish"></option>
-                <option value="2" data-i18n="plan.twice"></option>
-            </select>
-            <p id="readingPlanStatus" role="status" hidden></p>
-            <a id="readingPlanLink" class="quran-link-btn" hidden></a>
-        </section>
-        <div class="quran-search">
-            <span class="material-icons" aria-hidden="true">search</span>
-            <input type="search" id="quranSearch" autocomplete="off" data-i18n-placeholder="quran.search" placeholder="Search surah" data-i18n-aria="quran.search" aria-label="Search surah">
+            <section class="quran-card" id="readingPlan">
+                <label for="readingGoal" class="quran-continue-title" data-i18n="plan.title">Ramadan reading plan</label>
+                <select id="readingGoal" class="quran-btn">
+                    <option value="0" data-i18n="settings.off">Off</option>
+                    <option value="1" data-i18n="plan.finish"></option>
+                    <option value="2" data-i18n="plan.twice"></option>
+                </select>
+                <p id="readingPlanStatus" role="status" hidden></p>
+                <a id="readingPlanLink" class="quran-link-btn" hidden></a>
+            </section>
         </div>
-        <ol class="quran-surahs" id="quranSurahs"></ol>
-        <p class="quran-empty" id="quranNoResults" data-i18n="quran.noResults" hidden>No surah found</p>
-        <!-- Downloaded recitations: count, size, Remove all (js/quran-audio.js) -->
-        <div class="quran-downloads" id="quranDownloads" hidden></div>
+
+        <div class="quran-library-list">
+            <div class="quran-search">
+                <span class="material-icons" aria-hidden="true">search</span>
+                <input type="search" id="quranSearch" autocomplete="off" data-i18n-placeholder="quran.search" placeholder="Search surah" data-i18n-aria="quran.search" aria-label="Search surah">
+            </div>
+            <ol class="quran-surahs" id="quranSurahs"></ol>
+            <p class="quran-empty" id="quranNoResults" data-i18n="quran.noResults" hidden>No surah found</p>
+            <!-- Downloaded recitations: count, size, Remove all (js/quran-audio.js) -->
+            <div class="quran-downloads" id="quranDownloads" hidden></div>
+        </div>
+
     </main>
 
     <!-- One surah -->
     <main class="quran" id="quranReader" hidden>
-        <a class="guide-back quran-back" href="quran.html" id="quranBack">
-            <span class="material-icons">arrow_back</span>
-            <span data-i18n="quran.allSurahs">All surahs</span>
-        </a>
+        <div class="quran-reader-tools">
+            <a class="guide-back quran-back" href="quran.html" id="quranBack">
+                <span class="material-icons">arrow_back</span>
+                <span data-i18n="quran.allSurahs">All surahs</span>
+            </a>
 
-        <header class="quran-card quran-surah-head">
-            <div class="quran-size" role="group" data-i18n-aria="quran.textSize" aria-label="Text size">
-                <button type="button" class="quran-icon-btn" id="quranSmaller" data-i18n-aria="quran.smaller" aria-label="Smaller text"><span class="material-icons">text_decrease</span></button>
-                <button type="button" class="quran-icon-btn" id="quranBigger" data-i18n-aria="quran.bigger" aria-label="Larger text"><span class="material-icons">text_increase</span></button>
+            <header class="quran-card quran-surah-head">
+                <div class="quran-size" role="group" data-i18n-aria="quran.textSize" aria-label="Text size">
+                    <button type="button" class="quran-icon-btn" id="quranSmaller" data-i18n-aria="quran.smaller" aria-label="Smaller text"><span class="material-icons">text_decrease</span></button>
+                    <button type="button" class="quran-icon-btn" id="quranBigger" data-i18n-aria="quran.bigger" aria-label="Larger text"><span class="material-icons">text_increase</span></button>
+                </div>
+                <div id="quranSurahHead"></div>
+                <!-- Listen + reciter (js/quran-audio.js) -->
+                <div class="quran-listen" id="quranListen"></div>
+            </header>
+
+            <div class="quran-chips" role="group" data-i18n-aria="quran.show" aria-label="Show">
+                <button type="button" class="quran-chip" data-show="ar" aria-pressed="true" data-i18n="quran.arabic">Arabic</button>
+                <button type="button" class="quran-chip" data-show="tr" aria-pressed="true" data-i18n="quran.translit">Transliteration</button>
+                <button type="button" class="quran-chip" data-show="tl" aria-pressed="true" data-i18n="quran.translation">Translation</button>
             </div>
-            <div id="quranSurahHead"></div>
-            <!-- Listen + reciter (js/quran-audio.js) -->
-            <div class="quran-listen" id="quranListen"></div>
-        </header>
-
-        <div class="quran-chips" role="group" data-i18n-aria="quran.show" aria-label="Show">
-            <button type="button" class="quran-chip" data-show="ar" aria-pressed="true" data-i18n="quran.arabic">Arabic</button>
-            <button type="button" class="quran-chip" data-show="tr" aria-pressed="true" data-i18n="quran.translit">Transliteration</button>
-            <button type="button" class="quran-chip" data-show="tl" aria-pressed="true" data-i18n="quran.translation">Translation</button>
         </div>
 
-        <div class="quran-ayahs" id="quranAyahs" aria-live="polite"></div>
+        <div class="quran-reader-text">
+            <div class="quran-ayahs" id="quranAyahs" aria-live="polite"></div>
 
-        <footer class="quran-reader-foot" id="quranFoot"></footer>
+            <footer class="quran-reader-foot" id="quranFoot"></footer>
+        </div>
+
     </main>
 
     <p class="quran-credit" id="quranCredit"></p>

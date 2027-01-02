@@ -1,0 +1,27 @@
+/* Align the main desktop pages to the same content edges. */
+@media (min-width: 769px) {
+    :root {
+        --page-content-width: 1200px;
+        --page-gutter: clamp(20px, 3vw, 36px);
+    }
+
+    body .container {
+        max-width: calc(var(--page-content-width) + 2 * var(--page-gutter));
+        padding-inline: var(--page-gutter);
+    }
+
+    body :is(.quran, .tasbih, .mosque-layout),
+    body.tasbihPage .guide-page-header {
+        width: 100%;
+        max-width: none;
+    }
+
+    body.calendarPage {
+        padding-inline: max(var(--page-gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+    }
+
+    body.calendarPage > :is(.masthead, main) { max-width: var(--page-content-width); }
+
+    /* Let the card edges align while keeping prose comfortable to read. */
+    body.aboutPage .about-body { max-width: 78ch; }
+}

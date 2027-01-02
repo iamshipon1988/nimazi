@@ -22,7 +22,7 @@ body.green-mode:is([data-palette="Midnight"], [data-palette="Dusk"])::before {
     background: radial-gradient(ellipse at 78% 28%, var(--member-glow), transparent 58%),
                 linear-gradient(155deg, var(--member-sky), var(--member-night)) !important;
 }
-body.green-mode:is([data-palette="Midnight"], [data-palette="Dusk"]) :is(.quran-ayahs, .quran-card, .quran-surahs, .guide-section) {
+body.green-mode:is([data-palette="Midnight"], [data-palette="Dusk"]) :is(.quran-ayahs, .quran-card, .quran-surahs, .guide-section, .settings-page-card) {
     background: color-mix(in srgb, var(--member-night) 75%, transparent) !important;
 }
 #memberPanel[hidden], #memberPanel [hidden], body.kids-mode #memberPanel, .member-badge { display: none !important; }

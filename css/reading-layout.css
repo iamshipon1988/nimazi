@@ -1,0 +1,82 @@
+/* Keep the same document order when the desktop columns collapse. */
+body :is(.quran-library-tools, .quran-library-list, .quran-reader-tools, .quran-reader-text) {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.guide-layout.has-topic #guideHub { display: none; }
+
+@media (min-width: 960px) {
+    body .quran,
+    .guide-layout.has-topic {
+        --reading-gap: clamp(24px, 3vw, 42px);
+        display: grid;
+        grid-template-columns: minmax(285px, 1fr) minmax(0, 2fr);
+        gap: 20px var(--reading-gap);
+        align-items: start;
+    }
+
+    #quranHome .guide-page-header { grid-column: 1 / -1; }
+    .quran-library-tools,
+    .quran-reader-tools { position: sticky; top: 16px; }
+    .quran-library-list .quran-surah { padding: 14px 18px; }
+    .quran-library-list .quran-surah:hover { background: var(--ui-surface-2); }
+    .quran-library-list .quran-surah:focus-visible { outline-offset: -3px; }
+    body .quran-reader-tools .quran-size {
+        position: static;
+        justify-content: flex-end;
+    }
+    body .quran-reader-tools #quranSurahHead { padding-top: 4px; }
+    body .quran-reader-tools .quran-listen .quran-btn { max-width: 100%; }
+    body .quran-reader-text .quran-ayahs { padding-inline: clamp(20px, 3vw, 40px); }
+    body .quran-reader-text .quran-ayah { padding-block: 18px 24px; }
+
+    .guide-groups {
+        columns: 2;
+        column-gap: var(--reading-gap);
+    }
+    .guide-group {
+        break-inside: avoid;
+        padding-block-end: 8px;
+    }
+    .guide-group .guide-group-title { margin-block-start: 0; padding-block-start: 10px; }
+
+    .guide-layout.has-topic > .bismillah { grid-column: 1 / -1; }
+
+    .guide-layout.has-topic #guideHub {
+        display: block;
+        position: sticky;
+        inset-block-start: 16px;
+        max-height: calc(100dvh - 210px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        padding-inline: 2px 8px;
+        min-width: 0;
+    }
+
+    .guide-layout.has-topic .guide-groups { columns: auto; }
+    .guide-layout.has-topic .guide-topic { min-width: 0; }
+    .guide-layout.has-topic .guide-footnote { margin-block-start: 12px; }
+    .guide-layout .guide-link[aria-current="location"] {
+        border-color: var(--ui-accent);
+        box-shadow: inset 3px 0 var(--ui-accent);
+    }
+    [dir="rtl"] .guide-layout .guide-link[aria-current="location"] {
+        box-shadow: inset -3px 0 var(--ui-accent);
+    }
+
+    body .guide-topic-card .guide-section-body-inner {
+        padding-inline: clamp(20px, 3vw, 40px);
+    }
+    body .guide-topic-card .guide-section-body-inner :is(.guide-intro, .guide-step-content p) {
+        font-size: 17px;
+    }
+}
+
+@media (min-width: 960px) and (max-height: 620px) {
+    .quran-library-tools,
+    .quran-reader-tools,
+    .guide-layout.has-topic #guideHub { position: static; }
+}

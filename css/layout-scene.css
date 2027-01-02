@@ -150,8 +150,6 @@
         grid-template-rows: auto auto 1fr auto;
         column-gap: clamp(20px, 3vw, 44px);
         align-items: start;
-        max-width: 1320px;
-        padding-inline: clamp(20px, 3.4vw, 48px);
         min-height: 0;
     }
     body.layout-scene.homePage :is(.header, .header-left) { display: contents; }
@@ -437,7 +435,6 @@
         /* window height, less the heading, date, next-prayer card and menu */
         --hero: clamp(220px, calc(100vh - 462px), min(32vw, 490px));
         --arc: min(calc(var(--hero) - 56px), 20vw, 330px);
-        max-width: 1560px;
         min-height: 100vh;
         align-items: stretch;
         grid-template-rows: auto auto 1fr;

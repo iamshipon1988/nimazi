@@ -15,9 +15,9 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="css/styles.css?v=42" rel="stylesheet">
+<link href="css/styles.css?v=52" rel="stylesheet">
 <link href="css/themes.css?v=2" rel="stylesheet">
-<link href="css/layout-scene.css?v=3" rel="stylesheet">
+<link href="css/layout-scene.css?v=4" rel="stylesheet">
 
 <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/png" href="assets/favicon/favicon-32x32.png" sizes="32x32" />
@@ -29,6 +29,8 @@
 <meta name="apple-itunes-app" content="app-id=6841256765">
 <link rel="manifest" href="assets/favicon/site.webmanifest" />
 <link rel="stylesheet" href="css/ask.css">
+<link rel="stylesheet" href="css/reading-layout.css?v=2">
+<link rel="stylesheet" href="css/page-width.css?v=1">
 </head>
 
 <body class="guidePage">
@@ -38,7 +40,7 @@
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
 
-<div class="container">
+<main class="container guide-layout">
     <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
 
     <div id="guideHub">
@@ -49,261 +51,277 @@
         </div>
         <p class="page-intro guide-lang-note" data-i18n-note="guide.englishNote" hidden></p>
 
-        <h2 class="guide-group-title" data-i18n="guide.yours">Your Prayers</h2>
-        <nav class="guide-sections" aria-label="Your Prayers">
-            <a class="guide-section guide-link" href="#log">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="material-icons guide-section-icon guide-tool-icon">fact_check</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title" data-i18n="log.title">Prayer log</span>
-                            <span class="guide-section-subtitle" data-i18n="log.screenSub">Track the prayers you’ve prayed</span>
+        <div class="guide-groups">
+            <section class="guide-group">
+                <h2 class="guide-group-title" data-i18n="guide.yours">Your Prayers</h2>
+                <nav class="guide-sections" aria-label="Your Prayers">
+                    <a class="guide-section guide-link" href="#log">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="material-icons guide-section-icon guide-tool-icon">fact_check</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title" data-i18n="log.title">Prayer log</span>
+                                    <span class="guide-section-subtitle" data-i18n="log.screenSub">Track the prayers you’ve prayed</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="calendar.html">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="material-icons guide-section-icon guide-tool-icon">calendar_month</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title" data-i18n="calendar.title">Ramadan calendar</span>
-                            <span class="guide-section-subtitle" data-i18n="calendar.sub">Daily Suhoor and Iftar times</span>
+                    </a>
+                    <a class="guide-section guide-link" href="calendar.html">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="material-icons guide-section-icon guide-tool-icon">calendar_month</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title" data-i18n="calendar.title">Ramadan calendar</span>
+                                    <span class="guide-section-subtitle" data-i18n="calendar.sub">Daily Suhoor and Iftar times</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-        </nav>
+                    </a>
+                </nav>
+            </section>
 
-        <h2 class="guide-group-title">Explore Islam</h2>
-        <nav class="guide-sections" aria-label="Explore Islam">
-            <a class="guide-section guide-link" href="#ask">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="material-icons guide-section-icon guide-tool-icon">question_answer</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">Ask Nimazi</span>
-                            <span class="guide-section-subtitle">Search answers or ask AI to find a source</span>
+            <section class="guide-group">
+                <h2 class="guide-group-title">Explore Islam</h2>
+                <nav class="guide-sections" aria-label="Explore Islam">
+                    <a class="guide-section guide-link" href="#ask">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="material-icons guide-section-icon guide-tool-icon">question_answer</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">Ask Nimazi</span>
+                                    <span class="guide-section-subtitle">Search answers or ask AI to find a source</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-        </nav>
+                    </a>
+                </nav>
+            </section>
 
-        <h2 class="guide-group-title" data-i18n="guide.basics">Prayer Basics</h2>
-        <nav class="guide-sections" aria-label="Prayer Basics">
-            <a class="guide-section guide-link" href="#wudu">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="guide-section-icon">💧</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">Wudu</span>
-                            <span class="guide-section-subtitle">Ritual Purification</span>
+            <section class="guide-group">
+                <h2 class="guide-group-title" data-i18n="guide.basics">Prayer Basics</h2>
+                <nav class="guide-sections" aria-label="Prayer Basics">
+                    <a class="guide-section guide-link" href="#wudu">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="guide-section-icon">💧</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">Wudu</span>
+                                    <span class="guide-section-subtitle">Ritual Purification</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="#prayer">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="guide-section-icon">🕌</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">How to Pray</span>
-                            <span class="guide-section-subtitle">Daily Salah</span>
+                    </a>
+                    <a class="guide-section guide-link" href="#prayer">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="guide-section-icon">🕌</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">How to Pray</span>
+                                    <span class="guide-section-subtitle">Daily Salah</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="#recitations">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="guide-section-icon">📖</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">Essential Recitations</span>
-                            <span class="guide-section-subtitle">What to say in Salah</span>
+                    </a>
+                    <a class="guide-section guide-link" href="#recitations">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="guide-section-icon">📖</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">Essential Recitations</span>
+                                    <span class="guide-section-subtitle">What to say in Salah</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="#after-prayer">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="guide-section-icon">📿</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">After Prayer</span>
-                            <span class="guide-section-subtitle">Dhikr &amp; remembrance</span>
+                    </a>
+                    <a class="guide-section guide-link" href="#after-prayer">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="guide-section-icon">📿</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">After Prayer</span>
+                                    <span class="guide-section-subtitle">Dhikr &amp; remembrance</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-        </nav>
+                    </a>
+                </nav>
+            </section>
 
-        <h2 class="guide-group-title" data-i18n="guide.special">Special Prayers</h2>
-        <nav class="guide-sections" aria-label="Special Prayers">
-            <a class="guide-section guide-link" href="#jumuah">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="guide-section-icon">🕌</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">Jumu'ah</span>
-                            <span class="guide-section-subtitle">Friday Congregational Prayer</span>
+            <section class="guide-group">
+                <h2 class="guide-group-title" data-i18n="guide.special">Special Prayers</h2>
+                <nav class="guide-sections" aria-label="Special Prayers">
+                    <a class="guide-section guide-link" href="#jumuah">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="guide-section-icon">🕌</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">Jumu'ah</span>
+                                    <span class="guide-section-subtitle">Friday Congregational Prayer</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="#tarawih">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="guide-section-icon">🌙</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">Tarawih</span>
-                            <span class="guide-section-subtitle">Ramadan Night Prayer</span>
+                    </a>
+                    <a class="guide-section guide-link" href="#tarawih">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="guide-section-icon">🌙</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">Tarawih</span>
+                                    <span class="guide-section-subtitle">Ramadan Night Prayer</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="#eid">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="guide-section-icon">🎉</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">Eid Prayer</span>
-                            <span class="guide-section-subtitle">Eid al-Fitr &amp; Eid al-Adha</span>
+                    </a>
+                    <a class="guide-section guide-link" href="#eid">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="guide-section-icon">🎉</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">Eid Prayer</span>
+                                    <span class="guide-section-subtitle">Eid al-Fitr &amp; Eid al-Adha</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-        </nav>
+                    </a>
+                </nav>
+            </section>
 
-        <h2 class="guide-group-title" data-i18n="guide.situations">Situations</h2>
-        <nav class="guide-sections" aria-label="Situations">
-            <a class="guide-section guide-link" href="#travel">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="guide-section-icon">🧳</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">Travel, Illness &amp; Missed Prayers</span>
-                            <span class="guide-section-subtitle">Allah makes it easy</span>
+            <section class="guide-group">
+                <h2 class="guide-group-title" data-i18n="guide.situations">Situations</h2>
+                <nav class="guide-sections" aria-label="Situations">
+                    <a class="guide-section guide-link" href="#travel">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="guide-section-icon">🧳</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">Travel, Illness &amp; Missed Prayers</span>
+                                    <span class="guide-section-subtitle">Allah makes it easy</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="#sahw">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="guide-section-icon">🤲</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">Made a Mistake?</span>
-                            <span class="guide-section-subtitle">Sujood as-Sahw</span>
+                    </a>
+                    <a class="guide-section guide-link" href="#sahw">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="guide-section-icon">🤲</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">Made a Mistake?</span>
+                                    <span class="guide-section-subtitle">Sujood as-Sahw</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="#forbidden-times">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="guide-section-icon">⏳</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title">When Not to Pray</span>
-                            <span class="guide-section-subtitle">Disliked prayer times</span>
+                    </a>
+                    <a class="guide-section guide-link" href="#forbidden-times">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="guide-section-icon">⏳</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title">When Not to Pray</span>
+                                    <span class="guide-section-subtitle">Disliked prayer times</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-        </nav>
+                    </a>
+                </nav>
+            </section>
 
-        <h2 class="guide-group-title" data-i18n="guide.tools">Tools</h2>
-        <nav class="guide-sections" aria-label="Tools">
-            <a class="guide-section guide-link" href="tasbih.html">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <svg class="guide-section-icon guide-tool-icon guide-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.45" cy="15.75" r="1.7"/><circle cx="5.85" cy="13.15" r="1.7"/><circle cx="4.90" cy="9.60" r="1.7"/><circle cx="5.85" cy="6.05" r="1.7"/><circle cx="8.45" cy="3.45" r="1.7"/><circle cx="12.00" cy="2.50" r="1.7"/><circle cx="15.55" cy="3.45" r="1.7"/><circle cx="18.15" cy="6.05" r="1.7"/><circle cx="19.10" cy="9.60" r="1.7"/><circle cx="18.15" cy="13.15" r="1.7"/><circle cx="15.55" cy="15.75" r="1.7"/><circle cx="12" cy="17.1" r="2.1"/><path d="M11.2 18.8h1.6l1 4.2h-3.6z"/></svg>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title" data-i18n="tasbih.title">Tasbih</span>
-                            <span class="guide-section-subtitle" data-i18n="tasbih.guideSub">Count your dhikr</span>
+            <section class="guide-group">
+                <h2 class="guide-group-title" data-i18n="guide.tools">Tools</h2>
+                <nav class="guide-sections" aria-label="Tools">
+                    <a class="guide-section guide-link" href="tasbih.html">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <svg class="guide-section-icon guide-tool-icon guide-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.45" cy="15.75" r="1.7"/><circle cx="5.85" cy="13.15" r="1.7"/><circle cx="4.90" cy="9.60" r="1.7"/><circle cx="5.85" cy="6.05" r="1.7"/><circle cx="8.45" cy="3.45" r="1.7"/><circle cx="12.00" cy="2.50" r="1.7"/><circle cx="15.55" cy="3.45" r="1.7"/><circle cx="18.15" cy="6.05" r="1.7"/><circle cx="19.10" cy="9.60" r="1.7"/><circle cx="18.15" cy="13.15" r="1.7"/><circle cx="15.55" cy="15.75" r="1.7"/><circle cx="12" cy="17.1" r="2.1"/><path d="M11.2 18.8h1.6l1 4.2h-3.6z"/></svg>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title" data-i18n="tasbih.title">Tasbih</span>
+                                    <span class="guide-section-subtitle" data-i18n="tasbih.guideSub">Count your dhikr</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="mosques.html">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="material-icons guide-section-icon guide-tool-icon">mosque</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title" data-i18n="mosque.title">Nearby mosques</span>
-                            <span class="guide-section-subtitle" data-i18n="mosque.sub">Find a mosque and get directions</span>
+                    </a>
+                    <a class="guide-section guide-link" href="mosques.html">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="material-icons guide-section-icon guide-tool-icon">mosque</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title" data-i18n="mosque.title">Nearby mosques</span>
+                                    <span class="guide-section-subtitle" data-i18n="mosque.sub">Find a mosque and get directions</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="qibla.html">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="material-icons guide-section-icon guide-tool-icon">explore</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title" data-i18n="nav.qibla">Qibla</span>
-                            <span class="guide-section-subtitle" data-i18n="guide.qiblaSub">Find the direction of the Kaaba</span>
+                    </a>
+                    <a class="guide-section guide-link" href="qibla.html">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="material-icons guide-section-icon guide-tool-icon">explore</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title" data-i18n="nav.qibla">Qibla</span>
+                                    <span class="guide-section-subtitle" data-i18n="guide.qiblaSub">Find the direction of the Kaaba</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="https://zakat.nimazi.com/" target="_blank" rel="noopener noreferrer">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="material-icons guide-section-icon guide-tool-icon">volunteer_activism</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title" data-i18n="tools.zakat">Zakat</span>
-                            <span class="guide-section-subtitle" data-i18n="guide.zakatSub">Calculate what you owe</span>
+                    </a>
+                    <a class="guide-section guide-link" href="https://zakat.nimazi.com/" target="_blank" rel="noopener noreferrer">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="material-icons guide-section-icon guide-tool-icon">volunteer_activism</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title" data-i18n="tools.zakat">Zakat</span>
+                                    <span class="guide-section-subtitle" data-i18n="guide.zakatSub">Calculate what you owe</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">open_in_new</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">open_in_new</span>
-                </span>
-            </a>
-            <a class="guide-section guide-link" href="https://mirath.nimazi.com/" target="_blank" rel="noopener noreferrer">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="material-icons guide-section-icon guide-tool-icon">account_tree</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title" data-i18n="tools.mirath">Mirath</span>
-                            <span class="guide-section-subtitle" data-i18n="guide.mirathSub">Split an inheritance by Islamic law</span>
+                    </a>
+                    <a class="guide-section guide-link" href="https://mirath.nimazi.com/" target="_blank" rel="noopener noreferrer">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="material-icons guide-section-icon guide-tool-icon">account_tree</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title" data-i18n="tools.mirath">Mirath</span>
+                                    <span class="guide-section-subtitle" data-i18n="guide.mirathSub">Split an inheritance by Islamic law</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">open_in_new</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">open_in_new</span>
-                </span>
-            </a>
-        </nav>
+                    </a>
+                </nav>
+            </section>
 
-        <h2 class="guide-group-title" data-i18n="guide.more">More</h2>
-        <nav class="guide-sections" aria-label="More">
-            <a class="guide-section guide-link" href="about.html">
-                <span class="guide-section-header">
-                    <span class="guide-section-title-row">
-                        <span class="material-icons guide-section-icon guide-tool-icon">info</span>
-                        <span class="guide-section-title-group">
-                            <span class="guide-section-title" data-i18n="about.title">About</span>
-                            <span class="guide-section-subtitle" data-i18n="guide.aboutSub">About the app and support</span>
+            <section class="guide-group">
+                <h2 class="guide-group-title" data-i18n="guide.more">More</h2>
+                <nav class="guide-sections" aria-label="More">
+                    <a class="guide-section guide-link" href="about.html">
+                        <span class="guide-section-header">
+                            <span class="guide-section-title-row">
+                                <span class="material-icons guide-section-icon guide-tool-icon">info</span>
+                                <span class="guide-section-title-group">
+                                    <span class="guide-section-title" data-i18n="about.title">About</span>
+                                    <span class="guide-section-subtitle" data-i18n="guide.aboutSub">About the app and support</span>
+                                </span>
+                            </span>
+                            <span class="material-icons guide-chevron">chevron_right</span>
                         </span>
-                    </span>
-                    <span class="material-icons guide-chevron">chevron_right</span>
-                </span>
-            </a>
-        </nav>
+                    </a>
+                </nav>
+            </section>
+        </div>
 
         <p class="guide-footnote">
             <span class="material-icons">school</span>
@@ -1181,8 +1199,7 @@
         </div>
     </article>
 
-
-</div><!-- /.container -->
+</main><!-- /.container -->
 
 
 
@@ -1253,7 +1270,7 @@
 
 <script src="js/utils.js?v=31"></script>
 <script src="js/prayerlog.js?v=29"></script>
-<script src="js/guide.js?v=29"></script>
+<script src="js/guide.js?v=30"></script>
 <script type="module" src="js/ask.js"></script>
 </body>
 </html>

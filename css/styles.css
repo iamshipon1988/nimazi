@@ -6899,6 +6899,51 @@ body .tasbih {
     padding-bottom: 16px;
 }
 
+body :is(.tasbih-selection, .tasbih-controls) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+}
+
+@media (min-width: 769px) {
+    body .tasbih {
+        display: grid;
+        grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+        gap: 0;
+        width: 100%;
+        padding-bottom: 0;
+        align-items: stretch;
+        background: var(--ui-surface);
+        border: 1px solid var(--ui-border);
+        border-radius: 18px;
+    }
+
+    body:not(.light-mode, .kids-mode, .simple-mode) .tasbih {
+        background: rgba(10, 30, 18, 0.55);
+        border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    body .tasbih-selection {
+        gap: 0;
+        overflow: hidden;
+        border-inline-end: 1px solid var(--ui-border);
+        background: var(--ui-surface-2);
+        border-start-start-radius: inherit;
+        border-end-start-radius: inherit;
+    }
+
+    body .tasbih-controls {
+        justify-content: center;
+        gap: 12px;
+        padding: 22px clamp(16px, 4vw, 48px);
+    }
+
+    body .tasbih-actions { justify-content: center; flex-wrap: wrap; }
+}
+
 body .tasbih-chips {
     display: flex;
     gap: 8px;
@@ -7003,6 +7048,94 @@ body.simple-mode .tasbih-meaning { font-size: 17px; color: var(--s-text); }
 body.simple-mode .tasbih-count { font-size: 80px; }
 body.simple-mode .tasbih-chip,
 body.simple-mode .tasbih-action { font-size: 17px; }
+
+/* Desktop reading and counting sizes. */
+@media (min-width: 769px) {
+    body.tasbihPage .guide-page-header {
+        margin-inline: auto;
+    }
+
+    body.tasbihPage .tasbih-modes {
+        flex: 1 0 auto;
+        flex-flow: column nowrap;
+        gap: 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    body.tasbihPage .tasbih-modes .tasbih-chip {
+        position: relative;
+        flex: 1 0 auto;
+        min-height: 46px;
+        padding: 10px clamp(16px, 2.4vw, 32px);
+        border: 0;
+        border-radius: 0;
+        background: transparent !important;
+        color: var(--ui-text);
+        font-size: 17px;
+        line-height: 1.4;
+        text-align: start;
+        white-space: normal;
+    }
+
+    body.tasbihPage .tasbih-modes .tasbih-chip + .tasbih-chip {
+        border-block-start: 1px solid var(--ui-border);
+    }
+
+    body.tasbihPage .tasbih-modes .tasbih-chip:hover {
+        background: var(--ui-surface-2) !important;
+    }
+
+    body.tasbihPage .tasbih-modes .tasbih-chip.is-selected {
+        background: color-mix(in srgb, var(--ui-accent) 12%, transparent) !important;
+        color: var(--ui-accent) !important;
+        font-weight: 700;
+    }
+
+    body.tasbihPage .tasbih-modes .tasbih-chip.is-selected::before {
+        content: '';
+        position: absolute;
+        inset-block: 8px;
+        inset-inline-start: 0;
+        width: 3px;
+        border-radius: 2px;
+        background: currentColor;
+    }
+
+    body.tasbihPage .tasbih-modes .tasbih-chip:focus-visible {
+        outline: 2px solid var(--ui-accent);
+        outline-offset: -2px;
+    }
+
+    body.tasbihPage .tasbih-targets { padding: 0 0 4px; }
+    /* Reserve the target row in After Prayer mode without exposing its controls. */
+    body.tasbihPage .tasbih-targets[hidden] {
+        display: flex;
+        visibility: hidden;
+    }
+
+    body.tasbihPage :is(.tasbih-targets .tasbih-chip, .tasbih-action) {
+        font-size: 16px;
+        min-height: 42px;
+    }
+    body.tasbihPage :is(.tasbih-hint, .tasbih-today, .tasbih-step) { font-size: 15px; }
+    body.tasbihPage .tasbih-phrase {
+        --tasbih-arabic-size: clamp(40px, 3.6vw, 52px);
+        min-height: calc(1.5 * var(--tasbih-arabic-size) + 88px);
+        margin-block-end: 2px;
+        max-width: 48ch;
+    }
+    body.tasbihPage .tasbih-arabic { font-size: var(--tasbih-arabic-size); line-height: 1.5; }
+    body.tasbihPage .tasbih-translit { font-size: 21px; line-height: 1.4; }
+    body.tasbihPage :is(.tasbih-meaning, .tasbih-of) { font-size: 18px; }
+    body.tasbihPage .tasbih-counter {
+        width: min(100%, clamp(220px, calc(100dvh - 625px), 320px));
+    }
+    body.tasbihPage .tasbih-count { font-size: clamp(80px, 7vw, 96px); }
+    body.tasbihPage.simple-mode :is(.tasbih-targets .tasbih-chip, .tasbih-action, .tasbih-modes .tasbih-chip) {
+        font-size: 18px;
+    }
+}
 
 /* Guide → After Prayer: link to the counter */
 body .guide-tasbih-link {
@@ -7782,8 +7915,8 @@ body .toast:has(.quran-toast-undo) { display: flex; align-items: center; gap: 14
 body .toast.show:has(.quran-toast-undo) { pointer-events: auto; }
 body .quran-toast-undo { flex-shrink: 0; padding: 4px 2px; font: 700 14px 'Inter', system-ui, sans-serif; color: #f4d571; background: none; border: 0; cursor: pointer; }
 
-/* Green theme: dark glass so text stays readable on the photo (beats the mobile transparent rule) */
-body:not(.light-mode):not(.kids-mode, .simple-mode) :is(.quran-card, .quran-surahs, .quran-ayahs, .guide-section) { background: rgba(10, 30, 18, 0.55) !important; border-color: rgba(255, 255, 255, 0.18); }
+/* Reading and settings panels share the same dark surface in the Green theme. */
+body:not(.light-mode):not(.kids-mode, .simple-mode) :is(.quran-card, .quran-surahs, .quran-ayahs, .guide-section, .settings-page-card) { background: rgba(10, 30, 18, 0.55) !important; border-color: rgba(255, 255, 255, 0.18); }
 body:not(.light-mode):not(.kids-mode, .simple-mode) :is(.quran-search, .quran-chip, .quran-btn, .quran-icon-btn, .guide-back) { background: rgba(10, 30, 18, 0.45) !important; border-color: rgba(255, 255, 255, 0.22); }
 body:not(.light-mode):not(.kids-mode, .simple-mode) :is(.quran-chip[aria-pressed="true"], .quran-btn-primary, .quran-surah-num.is-done, .quran-ayah.is-next .quran-ayah-num) { background: #f4d571 !important; border-color: #f4d571; color: #1a4d2e !important; }
 /* The phone rule turns every element white: keep dark text on gold buttons' inner spans */
