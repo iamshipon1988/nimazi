@@ -233,7 +233,7 @@ function render() {
     const needsTap = typeof DeviceOrientationEvent !== 'undefined' &&
                      typeof DeviceOrientationEvent.requestPermission === 'function';
 
-    if (!('DeviceOrientationEvent' in window)) {
+    if (IS_COMPUTER || !('DeviceOrientationEvent' in window)) {
         showStaticMode();
     } else if (needsTap) {
         el('qiblaStartButton').hidden = false;     // iOS: wait for a tap

@@ -10,7 +10,7 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v42';
+const CACHE_VERSION = 'nimazi-v43';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [
@@ -127,7 +127,10 @@ async function networkFirst(req) {
         if (res.ok) cache.put(req, res.clone());
         return res;
     } catch (e) {
+        // Addresses have no ".html" on nimazi.com (see cleanPageUrls in theme.js), the saved files do
+        const { origin, pathname } = new URL(req.url);
         return (await cache.match(req, { ignoreSearch: true }))
+            || (await cache.match(origin + pathname + '.html'))
             || (await cache.match('index.html'))
             || Response.error();
     }
