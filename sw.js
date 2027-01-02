@@ -10,7 +10,7 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v43';
+const CACHE_VERSION = 'nimazi-v44';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [
@@ -55,6 +55,14 @@ const APP_SHELL = [
     'js/quran.js',
     'js/quran-home.js',
     'js/quran-audio.js',
+    'assets/images/prayer/takbir.webp',
+    'assets/images/prayer/qiyam.webp',
+    'assets/images/prayer/ruku.webp',
+    'assets/images/prayer/standing.webp',
+    'assets/images/prayer/sujood.webp',
+    'assets/images/prayer/jalsa.webp',
+    'assets/images/prayer/tasleem-right.webp',
+    'assets/images/prayer/tasleem-left.webp',
     'assets/images/bg-green-mobile.jpg',
     'assets/images/bg-ramadan.jpg',
     'assets/images/bg-kids.jpg',
