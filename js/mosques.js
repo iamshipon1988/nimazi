@@ -237,3 +237,8 @@ if (document.getElementById('mosqueList')) {
     mosqueEl('mosqueRetry').addEventListener('click', () => (lastPlace ? searchMosques(lastPlace.place, lastPlace.label) : useSavedPlace()));
     useSavedPlace();
 }
+
+// On computers the side bar has its own Mosques item, so Guide is not highlighted there
+if (typeof IS_COMPUTER !== 'undefined' && IS_COMPUTER) {
+    document.querySelector('.side-nav-item.active[href*="guide"]')?.classList.remove('active');
+}

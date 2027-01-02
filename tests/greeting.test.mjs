@@ -37,3 +37,13 @@ test('Qadr shows on the five odd nights, from Maghrib to Fajr', () => {
     assert.equal(at(9, 27, 2), 'qadr 27');    // the same night, after midnight
     assert.equal(at(9, 27, 20), null);
 });
+
+test('the Zakat link shows late in Ramadan, and until a month after Eid al-Adha', () => {
+    const on = (month, day) => context.isZakatSeason({ month, day });
+    for (const [month, day] of [[9, 21], [9, 30], [12, 1], [12, 10], [12, 30], [1, 1], [1, 9]]) {
+        assert.equal(on(month, day), true, `${month}/${day}`);
+    }
+    for (const [month, day] of [[9, 1], [9, 20], [10, 1], [11, 30], [1, 10], [1, 30], [2, 1], [NaN, NaN]]) {
+        assert.equal(on(month, day), false, `${month}/${day}`);
+    }
+});

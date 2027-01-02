@@ -645,18 +645,30 @@ function displayPrayerTimes() {
         grid.appendChild(card);
     });
 
-    // Qibla: last row of the list (it moved out of the bottom bar for the Quran tab)
-    const qibla = document.createElement('a');
-    qibla.href = 'qibla.html';
-    qibla.className = 'home-link prayer-qibla';
-    qibla.innerHTML = `
-        <span class="material-icons home-link-icon" aria-hidden="true">explore</span>
+    // Last row of the list: Qibla, or nearby mosques on a computer, which has no compass.
+    // Late in Ramadan and around Eid al-Adha it is the Zakat calculator everywhere (today's date, not the viewed one).
+    const today = getCachedPrayerTimes(todayDate);
+    const zakatSeason = today && isZakatSeason({ month: Number(today.hijriMonthNumber), day: Number(today.hijriDay) });
+    const link = zakatSeason
+        ? { href: 'https://zakat.nimazi.com/', icon: 'volunteer_activism', title: t('tools.zakat'), sub: t('guide.zakatSub') }
+        : IS_COMPUTER
+        ? { href: 'mosques.html', icon: 'mosque', title: t('mosque.title'), sub: t('mosque.sub') }
+        : { href: 'qibla.html', icon: 'explore', title: t('nav.qibla'), sub: t('guide.qiblaSub') };
+    const row = document.createElement('a');
+    row.href = link.href;
+    row.className = 'home-link prayer-qibla';
+    if (zakatSeason) {
+        row.target = '_blank';
+        row.rel = 'noopener noreferrer';
+    }
+    row.innerHTML = `
+        <span class="material-icons home-link-icon" aria-hidden="true">${link.icon}</span>
         <span class="home-link-text">
-            <span class="home-link-title">${t('nav.qibla')}</span>
-            <span class="home-link-sub">${t('guide.qiblaSub')}</span>
+            <span class="home-link-title">${link.title}</span>
+            <span class="home-link-sub">${link.sub}</span>
         </span>
         <span class="material-icons home-link-chevron" aria-hidden="true">chevron_right</span>`;
-    grid.appendChild(qibla);
+    grid.appendChild(row);
 
 }
 

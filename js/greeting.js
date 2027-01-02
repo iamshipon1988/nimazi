@@ -34,6 +34,14 @@ function greetingFor({ month, day, weekday, now, fajr, maghrib }) {
     return null;
 }
 
+/**
+ * When the Prayer screen's last row links to the Zakat calculator: the last ten days of
+ * Ramadan, and from 1 Dhul Hijjah until a month after Eid al-Adha (back to normal on 10 Muharram).
+ */
+function isZakatSeason({ month, day }) {
+    return (month === 9 && day >= 21) || month === 12 || (month === 1 && day < 10);
+}
+
 /** Called by app.js once a minute while the Prayer screen is open. */
 function showGreetingIfDue() {
     if (document.hidden || document.querySelector('.greeting, [class*="modal"].show')) return;
