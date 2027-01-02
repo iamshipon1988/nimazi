@@ -8181,5 +8181,6 @@ body.kids-mode.settings-dirty .settings-cancel-button { color: #131313; border-c
    html.is-computer comes from theme.js. The page itself still opens from a
    link, showing the direction from north without the phone tips. */
 html.is-computer a:is([href="qibla.html"], [href="/qibla"]) { display: none !important; }
+html:not(.is-computer) .computer-only { display: none !important; }   /* nearby mosques, in its place */
 html.is-computer .qibla-tips { display: none; }
 html.is-computer body .qibla-layout { grid-template-columns: minmax(0, 720px); justify-content: center; }
