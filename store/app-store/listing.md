@@ -92,7 +92,7 @@ No account or login is needed. On first launch, type a city (for example "London
 • Background audio: Quran tab → choose a surah → Listen. Recitations continue with the screen locked and can be controlled from the lock screen. Download saves a surah for offline listening.
 • Motion: the Qibla compass uses the device heading (Qibla page → Start compass).
 
-The app contains no ads, no in-app purchases and no third-party analytics.
+The app contains no ads or third-party analytics. Settings → Nimazi Supporter is an optional auto-renewing subscription for appearance customization. All prayer tools remain free. Restore Purchases is in that same section.
 ```
 
 ## App Privacy ("nutrition label") — suggested answers

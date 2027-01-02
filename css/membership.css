@@ -1,0 +1,90 @@
+/* Loaded only by Capacitor. Keep Light, Simple and Kids independent. */
+body.green-mode[data-palette="Midnight"] {
+    --member-sky: #254576;
+    --member-night: #0c1931;
+    --member-glow: #33598a;
+    --sc-strong: #254576;
+    --sc-ink: #102442;
+    --sc-row: #e4edf9;
+    --sc-pill: #e3eafa;
+}
+body.green-mode[data-palette="Dusk"] {
+    --member-sky: #8d4454;
+    --member-night: #30142c;
+    --member-glow: #a85250;
+    --sc-strong: #73314a;
+    --sc-ink: #461933;
+    --sc-row: #ffebe0;
+    --sc-pill: #f5dfe5;
+}
+body.green-mode[data-member-hour="night"] { --member-sky: var(--member-night); }
+body.green-mode:is([data-palette="Midnight"], [data-palette="Dusk"])::before {
+    background: radial-gradient(ellipse at 78% 28%, var(--member-glow), transparent 58%),
+                linear-gradient(155deg, var(--member-sky), var(--member-night)) !important;
+}
+body.green-mode:is([data-palette="Midnight"], [data-palette="Dusk"]) :is(.quran-ayahs, .quran-card, .quran-surahs, .guide-section) {
+    background: color-mix(in srgb, var(--member-night) 75%, transparent) !important;
+}
+#memberPanel[hidden], #memberPanel [hidden], body.kids-mode #memberPanel, .member-badge { display: none !important; }
+body[data-member-badge="on"] #memberPanel .member-badge {
+    display: inline-block !important;
+    background: #f4d571 !important;
+    color: #192e26;
+    border-radius: 20px;
+    font: 650 13px/1.4 Inter, sans-serif;
+    padding: 3px 9px;
+    margin-inline-start: 6px;
+}
+#memberPanel {
+    margin: 16px 0;
+    border: 1px solid var(--ui-border);
+    border-radius: 18px;
+    padding: 0 16px;
+    text-align: left;
+    font: 16px/1.55 Inter, sans-serif;
+    color: var(--ui-text);
+}
+body.green-mode #memberPanel { background: #0f3026 !important; }
+#memberPanel summary { cursor: pointer; font-weight: 700; padding: 14px 0; }
+#memberPanel p, #memberPanel label { display: block; margin: 0 0 12px; }
+#memberPanel a { color: var(--ui-accent); }
+#memberPanel .member-actions, #memberPanel .member-samples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+#memberPanel .member-samples span {
+    flex: 1;
+    padding: 26px 6px 10px;
+    border-radius: 12px;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(155deg,#33598a,#0c1931) !important;
+}
+#memberPanel .member-samples span + span { background: linear-gradient(155deg,#a85250,#30142c) !important; }
+#memberPanel :is(select,button) {
+    padding: 10px 12px;
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    font: 600 15px/1.4 Inter, sans-serif;
+    background: var(--ui-surface) !important;
+}
+#memberPanel select, #memberPanel #memberBuy {
+    display: block;
+    width: 100%;
+    margin-bottom: 14px;
+    color: #183b2a;
+    background: #fffaf0 !important;
+}
+#memberPanel #memberBuy { background: #f4d571 !important; }
+#memberPanel button:disabled { opacity: .55; }
+#memberPanel input { width: 18px; height: 18px; vertical-align: middle; }
+#memberPanel .member-samples span::before {
+    content: '';
+    display: block;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 8px;
+    background: url('../assets/svg/nimazi-symbol-white.svg') center / contain no-repeat;
+}
+#memberPanel [role=status]:empty { display: none; }
+#memberPanel .member-actions button { flex: 1 1 auto; }
+#memberPanel a { display: inline-block; padding: 8px 0; }

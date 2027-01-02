@@ -5,7 +5,7 @@
 //   npm run build        # www/ only
 //   npm run sync         # www/ + copy into ios/ and android/
 
-import { cpSync, mkdirSync, readdirSync, rmSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync, rmSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,10 +27,15 @@ const INCLUDE = [
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-// Every page at the top level
+// Website builds never load the membership script. Store billing needs an explicit opt-in.
+const sales = process.env.NIMAZI_MEMBERSHIPS === 'store' ? 'enabled' : 'disabled';
 for (const name of readdirSync(root)) {
+    if (name === 'support.html') continue; // External checkout is website-only.
     if (name.endsWith('.html') && !name.startsWith('__') && statSync(join(root, name)).isFile()) {
-        cpSync(join(root, name), join(out, name));
+        const html = readFileSync(join(root, name), 'utf8')
+            .replace('</head>', '<link rel="stylesheet" href="css/membership.css">\n</head>')
+            .replace('</body>', '<script src="js/membership.js" data-sales="' + sales + '"></script>\n</body>');
+        writeFileSync(join(out, name), html);
     }
 }
 

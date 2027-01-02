@@ -1,0 +1,149 @@
+{
+  "identifier": "31D54B41",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_failTransactionsEnabled": false
+  },
+  "subscriptionGroups": [
+    {
+      "id": "100001",
+      "localizations": [
+        {
+          "displayName": "Nimazi Supporter",
+          "description": "Themes and app icons for Nimazi supporters",
+          "locale": "en_US"
+        }
+      ],
+      "name": "Nimazi Supporter",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "101000",
+          "localizations": [
+            {
+              "description": "Access changing themes, launcher icons and an optional badge.",
+              "displayName": "Friend · monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nimazi.ios.supporter.friend-monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Friend · monthly",
+          "subscriptionGroupID": "100001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "19.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "101001",
+          "localizations": [
+            {
+              "description": "Access changing themes, launcher icons and an optional badge.",
+              "displayName": "Friend · yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nimazi.ios.supporter.friend-yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Friend · yearly",
+          "subscriptionGroupID": "100001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "101002",
+          "localizations": [
+            {
+              "description": "Access changing themes, launcher icons and an optional badge.",
+              "displayName": "Supporter · monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nimazi.ios.supporter.supporter-monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Supporter · monthly",
+          "subscriptionGroupID": "100001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "49.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "101003",
+          "localizations": [
+            {
+              "description": "Access changing themes, launcher icons and an optional badge.",
+              "displayName": "Supporter · yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nimazi.ios.supporter.supporter-yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Supporter · yearly",
+          "subscriptionGroupID": "100001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "9.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "101004",
+          "localizations": [
+            {
+              "description": "Access changing themes, launcher icons and an optional badge.",
+              "displayName": "Sustainer · monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nimazi.ios.supporter.sustainer-monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Sustainer · monthly",
+          "subscriptionGroupID": "100001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "99.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "101005",
+          "localizations": [
+            {
+              "description": "Access changing themes, launcher icons and an optional badge.",
+              "displayName": "Sustainer · yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nimazi.ios.supporter.sustainer-yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Sustainer · yearly",
+          "subscriptionGroupID": "100001",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
