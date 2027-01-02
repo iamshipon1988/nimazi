@@ -61,7 +61,7 @@ On first load, an onboarding modal will ask for your location. Type a city name 
 | **Kids** | A sunny day at the mosque | Lanterns |
 | **Simple** | Plain light background, larger text, no photos or effects — easier on the eyes for older readers | Stays plain |
 
-On tablets and desktops, Green, Light and Kids use the **Scene** layout by default: a picture with the sun/moon arc and the next prayer beside a timeline of the day, with the menu along the bottom. **Grid** (prayer cards and a side bar) can be chosen under Settings → Prayer Screen Layout.
+On tablets and desktops, Green, Light and Kids use the **Scene** layout by default: a picture with the sun/moon arc and the next prayer beside a timeline of the day, with the menu along the bottom. On computers it fills the window, and the Quran card is left out. **Grid** (prayer cards and a side bar) can be chosen under Settings → Prayer Screen Layout.
 
 Every theme shows the Ramadan card (Suhoor, Iftar and the countdown) during Ramadan. Ramadan is added by date as `body.is-ramadan`, on top of the chosen theme, and removed after Eid. See `css/themes.css`.
 

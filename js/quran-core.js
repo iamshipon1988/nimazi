@@ -307,7 +307,7 @@ async function renderContinueCard(root, { linkBase = '', onHome = false } = {}) 
             </a>
         </div>
         <div class="quran-progress-wrap">${progressHtml()}</div>
-        ${!onHome && !qState.home ? `<button type="button" class="quran-link-btn" data-action="show-home"><span class="material-icons" aria-hidden="true">add_to_home_screen</span>${escapeHtml(t('quran.showHome'))}</button>` : ''}`;
+        ${!onHome && !qState.home && !IS_COMPUTER ? `<button type="button" class="quran-link-btn" data-action="show-home"><span class="material-icons" aria-hidden="true">add_to_home_screen</span>${escapeHtml(t('quran.showHome'))}</button>` : ''}`;
 
     root.querySelector('[data-action="mark"]').addEventListener('click', () => {
         setReadingPlace([surah, last]);

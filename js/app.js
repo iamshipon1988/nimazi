@@ -567,6 +567,20 @@ async function loadPrayerTimesForCurrentView() {
 }
 
 
+// Time-of-day icons for the rows on computers (Scene layout, css/layout-scene.css)
+function prayerIconMarkup(prayer) {
+    const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>';
+    const halfSun = '<path d="M6.5 15.500a5.500 5.500 0 0 1 11 0z" fill="currentColor"/><path d="M3 15.500h18M6 19h12"/>';
+    const art = {
+        Fajr: halfSun + '<path d="M12 4.500v2.500M5.300 7.800 6.900 9.400M18.700 7.800 17.100 9.400"/>',
+        Dhuhr: sun,
+        Asr: sun,
+        Maghrib: halfSun,
+        Isha: '<path d="M19.500 14.800A8 8 0 1 1 10.200 4.600a6.500 6.500 0 0 0 9.300 10.200z" fill="currentColor"/><path d="m17 4.200.8 1.900 1.900.8-1.900.8-.8 1.900-.8-1.900-1.900-.8 1.900-.8z" fill="currentColor" stroke="none"/>',
+    }[prayer];
+    return art ? `<span class="prayer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">${art}</svg></span>` : '';
+}
+
 // Display prayer times (updated for date navigation)
 function displayPrayerTimes() {
     // All prayer times to display (excluding Imsak for mobile)
@@ -602,8 +616,9 @@ function displayPrayerTimes() {
         card.className = 'prayer-card';
         card.dataset.prayer = prayer.key;
 
-        // Prayer log tick: past days, or today once the prayer's time has started
-        const canTick = prayerTickable(prayer.key, timeString);
+        // Prayer log tick: past days, or today once the prayer's time has started.
+        // On computers it is only in the pop-up, and the row has an icon instead.
+        const canTick = !IS_COMPUTER && prayerTickable(prayer.key, timeString);
         if (canTick) card.classList.add('has-check');
 
         // Check if this is the next prayer (only when viewing today)
@@ -628,6 +643,7 @@ function displayPrayerTimes() {
 
         card.innerHTML = `
             ${canTick ? checkMarkup(prayer.key) : ''}
+            ${IS_COMPUTER ? prayerIconMarkup(prayer.key) : ''}
             <div>
                 <div class="prayer-name">${prayerLabel(prayer.key)}</div>
                 ${rakatsText ? `<div class="prayer-rakats">${rakatsText}</div>` : ''}
@@ -1030,6 +1046,7 @@ function updateDateNavigationUI() {
 
     // Enable/disable navigation buttons based on cache availability
     updateNavigationButtons();
+    updateSundialIcon();   // on desktop the picture is smaller while the badge shows
 }
 
 // Enable/disable navigation buttons
