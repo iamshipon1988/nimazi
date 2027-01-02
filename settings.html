@@ -28,11 +28,12 @@
 <meta name="apple-mobile-web-app-title" content="Nimazi" />
 <meta name="apple-itunes-app" content="app-id=6841256765">
 <link rel="manifest" href="assets/favicon/site.webmanifest" />
+<link rel="stylesheet" href="css/support.css?v=3">
 </head>
 
 <body class="settingsPage">
-<script src="js/theme.js?v=36"></script>
-<script src="js/i18n.js?v=40"></script>
+<script src="js/theme.js?v=37"></script>
+<script src="js/i18n.js?v=42"></script>
 <script src="js/native-alerts.js?v=31"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
@@ -158,6 +159,36 @@
                 </div>
             </div>
 
+            <details id="memberPanel" hidden lang="en" dir="ltr">
+                <summary>Nimazi Supporter <span class="member-badge">★ Supporter</span></summary>
+                <p>Support ongoing development. Every plan includes Midnight and Dusk themes that change with the time of day, matching app icons and an optional badge. Prayer tools remain free.</p>
+                <div class="member-samples" aria-hidden="true"><span>Midnight</span><span>Dusk</span></div>
+                <p id="memberStatus" role="status"></p>
+                <div id="memberJoin" hidden>
+                    <label for="memberPlan">Choose a plan</label>
+                    <select id="memberPlan"></select>
+                    <p>All levels include the same benefits. Your store account is charged when you confirm. Plans renew automatically at the selected price and interval until cancelled. Manage or cancel in your store subscriptions at least 24 hours before renewal.</p>
+                    <button type="button" id="memberBuy">Subscribe</button>
+                </div>
+                <div id="memberOptions" hidden>
+                    <label for="memberPalette">Color palette for the Green theme</label>
+                    <select id="memberPalette">
+                        <option value="">Original</option><option>Midnight</option><option>Dusk</option>
+                    </select>
+                    <label for="memberIcon">Home screen icon outside automatic Ramadan mode</label>
+                    <select id="memberIcon">
+                        <option value="">Original</option><option>Midnight</option><option>Dusk</option>
+                    </select>
+                    <label><input type="checkbox" id="memberBadge"> Show my supporter badge in Settings</label>
+                </div>
+                <div class="member-actions">
+                    <button type="button" id="memberRestore">Restore purchases</button>
+                    <button type="button" id="memberManage" hidden>Manage subscription</button>
+                    <button type="button" id="memberRetry">Check again</button>
+                </div>
+                <p><a href="privacy.html">Privacy</a> · <a id="memberTerms" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Terms of use</a></p>
+            </details>
+
             <h2 class="settings-section-title" data-i18n="settings.app">App</h2>
 
             <div class="form-group">
@@ -277,6 +308,8 @@
             <button class="settings-cancel-button" onclick="cancelSettings()" data-i18n="common.cancel">Cancel</button>
             <button class="settings-save-button" onclick="saveSettings()" data-i18n="common.save">Save</button>
         </div>
+
+        <a href="support.html" class="support-link web-only"><span class="material-icons" aria-hidden="true">favorite_border</span><span data-i18n="support.title">Support Nimazi</span></a>
 
         <div class="settings-copyright">
             <a href="https://nimazi.com" target="_blank" rel="noopener noreferrer">Nimazi</a> by <a href="https://sazzad.me" target="_blank" rel="noopener noreferrer">Sazzad Hossain</a>

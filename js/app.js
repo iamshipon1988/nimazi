@@ -1729,6 +1729,19 @@ document.getElementById('prayerGrid').addEventListener('click', (e) => {
     togglePrayerBell(bell.dataset.prayer);
 }, true);
 
+// Remember the support banner separately from Athan alert preferences.
+const supportHint = document.getElementById('supportHint');
+if (supportHint && !IS_NATIVE_APP) {
+    const key = 'nimazi_support_hint_dismissed';
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(key) === '1'; } catch {}
+    supportHint.hidden = dismissed;
+    supportHint.querySelector('button').addEventListener('click', () => {
+        supportHint.hidden = true;
+        try { localStorage.setItem(key, '1'); } catch {}
+    });
+}
+
 // ---------- "Get alerts when Nimazi is closed" hint ----------
 
 const ALERTS_HINT_KEY = 'nimazi_alerts_hint_dismissed';

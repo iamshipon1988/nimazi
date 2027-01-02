@@ -10,13 +10,16 @@
 //  Bump CACHE_VERSION when the list below changes.
 // ============================================================
 
-const CACHE_VERSION = 'nimazi-v44';
+const CACHE_VERSION = 'nimazi-v48';
 const NETWORK_TIMEOUT_MS = 4000;
 
 const APP_SHELL = [
     './',
     'index.html',
     'guide.html',
+    'css/ask.css',
+    'js/ask.js',
+    'js/ask-library.js',
     'calendar.html',
     'css/calendar.css',
     'js/calendar.js',
@@ -29,6 +32,9 @@ const APP_SHELL = [
     'js/greeting.js',
     'settings.html',
     'about.html',
+    'support.html',
+    'css/support.css?v=3',
+    'js/support.js?v=1',
     'privacy.html',
     'tools.html',
     'tasbih.html',
@@ -37,7 +43,7 @@ const APP_SHELL = [
     'css/themes.css',
     'css/layout-scene.css',
     'js/theme.js',
-    'js/i18n.js',
+    'js/i18n.js?v=42',
     'js/utils.js',
     'js/app.js',
     'js/ramadan.js',

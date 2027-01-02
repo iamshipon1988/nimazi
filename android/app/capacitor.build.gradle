@@ -13,6 +13,7 @@ dependencies {
     implementation project(':capacitor-haptics')
     implementation project(':capacitor-local-notifications')
     implementation project(':capgo-capacitor-media-session')
+    implementation project(':capgo-native-purchases')
 
 }
 

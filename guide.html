@@ -28,11 +28,12 @@
 <meta name="apple-mobile-web-app-title" content="Nimazi" />
 <meta name="apple-itunes-app" content="app-id=6841256765">
 <link rel="manifest" href="assets/favicon/site.webmanifest" />
+<link rel="stylesheet" href="css/ask.css">
 </head>
 
 <body class="guidePage">
-<script src="js/theme.js?v=36"></script>
-<script src="js/i18n.js?v=40"></script>
+<script src="js/theme.js?v=37"></script>
+<script src="js/i18n.js?v=42"></script>
 <script src="js/native-alerts.js?v=31"></script>
 <div class="pattern-overlay"></div>
 <div class="geometric-pattern"></div>
@@ -69,6 +70,22 @@
                         <span class="guide-section-title-group">
                             <span class="guide-section-title" data-i18n="calendar.title">Ramadan calendar</span>
                             <span class="guide-section-subtitle" data-i18n="calendar.sub">Daily Suhoor and Iftar times</span>
+                        </span>
+                    </span>
+                    <span class="material-icons guide-chevron">chevron_right</span>
+                </span>
+            </a>
+        </nav>
+
+        <h2 class="guide-group-title">Explore Islam</h2>
+        <nav class="guide-sections" aria-label="Explore Islam">
+            <a class="guide-section guide-link" href="#ask">
+                <span class="guide-section-header">
+                    <span class="guide-section-title-row">
+                        <span class="material-icons guide-section-icon guide-tool-icon">question_answer</span>
+                        <span class="guide-section-title-group">
+                            <span class="guide-section-title">Ask Nimazi</span>
+                            <span class="guide-section-subtitle">Search answers or ask AI to find a source</span>
                         </span>
                     </span>
                     <span class="material-icons guide-chevron">chevron_right</span>
@@ -293,6 +310,29 @@
             Practices differ slightly between schools of thought (madhhabs). This guide follows widely accepted practice. When in doubt, ask a knowledgeable scholar or your local imam.
         </p>
     </div>
+
+    <article class="guide-topic" id="topic-ask" data-title="Ask Nimazi" hidden>
+        <a class="guide-back" href="guide.html"><span class="material-icons">arrow_back</span><span data-i18n="guide.back">Guide</span></a>
+        <div class="guide-section guide-topic-card ask" lang="en" dir="ltr">
+            <h1 class="guide-section-title">Ask Nimazi</h1>
+            <p>Explore Islam through the Quran and Sahih al-Bukhari. These English study notes await scholarly review. Ask a qualified scholar for personal rulings.</p>
+            <div id="askThread"></div>
+            <form id="askForm" autocomplete="off">
+                <label for="askQuery">What would you like to know?</label>
+                <textarea id="askQuery" required maxlength="500" rows="3" dir="auto" placeholder="Why does Allah allow suffering?" aria-describedby="askPrivacy"></textarea>
+                <p id="askPrivacy">Search stays on this device. AI sends your question and the last matched topic to Cloudflare to find a library answer. Leave out personal details.</p>
+                <div class="ask-actions">
+                    <button type="submit" id="askSubmit">Find with AI</button>
+                    <button type="reset">Clear</button>
+                </div>
+                <p role="status" id="askStatus"></p>
+            </form>
+            <h2>Browse answers</h2>
+            <select id="askTopic" aria-label="Filter library by topic"><option value="">All topics</option></select>
+            <p id="askCount" aria-live="polite"></p>
+            <div id="askResults"></div>
+        </div>
+    </article>
 
     <article class="guide-topic" id="topic-log" data-title="Prayer log" data-i18n-title-key="log.title" hidden>
         <a class="guide-back" href="guide.html">
@@ -1214,5 +1254,6 @@
 <script src="js/utils.js?v=31"></script>
 <script src="js/prayerlog.js?v=29"></script>
 <script src="js/guide.js?v=29"></script>
+<script type="module" src="js/ask.js"></script>
 </body>
 </html>

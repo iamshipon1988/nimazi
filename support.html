@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- No apple-mobile-web-app-status-bar-style on purpose: since iOS 26.1,
+     "black-translucent" makes iOS draw a gradient over the top of the app.
+     With the default style the status bar takes the page/theme colour
+     (set per theme in js/theme.js). -->
+<meta name="theme-color" content="#545d3c">
+
+<title data-i18n="support.title">Support Nimazi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="css/styles.css?v=42" rel="stylesheet">
+<link href="css/themes.css?v=2" rel="stylesheet">
+<link href="css/layout-scene.css?v=3" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/png" href="assets/favicon/favicon-32x32.png" sizes="32x32" />
+<link rel="icon" type="image/png" href="assets/favicon/favicon-16x16.png" sizes="16x16" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
+<link rel="shortcut icon" href="assets/favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Nimazi" />
+<meta name="apple-itunes-app" content="app-id=6841256765">
+<link rel="manifest" href="assets/favicon/site.webmanifest" />
+<link rel="stylesheet" href="css/support.css?v=3">
+</head>
+
+<body class="supportPage">
+<script src="js/theme.js?v=37"></script>
+<script src="js/i18n.js?v=42"></script>
+<script src="js/native-alerts.js?v=31"></script>
+<div class="pattern-overlay"></div>
+<div class="geometric-pattern"></div>
+
+<main class="support-shell">
+    <a href="index.html" class="support-home"><img src="assets/svg/nimazi-symbol-white.svg" width="30" height="30" alt="">Nimazi</a>
+    <article class="support-panel">
+        <header>
+            <h1 data-i18n="support.heading">Help keep Nimazi free</h1>
+            <p data-i18n="support.promise">Prayer times, Athan alerts, the Quran and prayer guides will stay free for everyone, without ads.</p>
+        </header>
+        <section class="support-offer web-only">
+            <h2 data-i18n="support.choice">Give once or monthly</h2>
+            <p data-i18n="support.checkout">Choose an amount on Buy Me a Coffee. For recurring support, select “Make this monthly” before paying.</p>
+            <a class="support-checkout" href="https://buymeacoffee.com/shipon" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="support.button">Continue to Buy Me a Coffee</span><span class="material-icons" aria-hidden="true">open_in_new</span>
+            </a>
+            <small data-i18n="support.recipient">You’ll see Shipon, the profile of Sazzad Hossain, Nimazi’s developer.</small>
+        </section>
+        <section class="support-offer web-only">
+            <h2 data-i18n="support.funds">Where your support goes</h2>
+            <p data-i18n="support.costs">Your contribution helps pay for hosting, the domain, and my time developing and maintaining Nimazi. Everyone gets the same features whether they contribute or not.</p>
+        </section>
+        <footer>
+            <p data-i18n="support.thanks">Sharing Nimazi with a friend or remembering us in your duas helps too.</p>
+            <button type="button" id="supportShare"><span class="material-icons" aria-hidden="true">share</span><span data-i18n="support.share">Share Nimazi</span></button>
+            <span id="shareStatus" role="status" dir="auto"></span>
+        </footer>
+    </article>
+</main>
+<script src="js/utils.js?v=31"></script>
+<script src="js/support.js?v=1"></script>
+</body>
+</html>

@@ -78,6 +78,7 @@ nimazi/
 ├── mosques.html        # Nearby mosques with directions
 ├── tasbih.html         # Tasbih counter
 ├── about.html          # About, credits, and support
+├── support.html        # Voluntary one-time and monthly support (website only)
 │
 ├── js/
 │   ├── theme.js        # Settings, calculation params, Ramadan detection, theme bootstrap

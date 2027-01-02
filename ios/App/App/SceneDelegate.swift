@@ -44,7 +44,9 @@ public class SeasonalIconPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func apply(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             let app = UIApplication.shared
-            let name = call.getBool("ramadan") == true ? "Ramadan" : nil
+            let choice = call.getString("icon") ?? ""
+            let custom = ["Midnight", "Dusk"].contains(choice) ? choice : nil
+            let name = call.getBool("ramadan") == true ? "Ramadan" : custom
             guard app.supportsAlternateIcons, app.applicationState == .active else {
                 call.reject("Icon changes unavailable")
                 return

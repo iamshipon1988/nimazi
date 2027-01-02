@@ -246,7 +246,10 @@ async function syncSeasonalIcon(enabled, date = new Date()) {
     if (enabled && month == null) return;
     const ramadan = enabled && month === 9;
     if (IS_NATIVE_APP) {
-        await window.Capacitor.Plugins.SeasonalIcon.apply({ ramadan });
+        let choice;
+        try { choice = JSON.parse(localStorage.getItem('nimazi_member_style')); } catch {}
+        const icon = choice?.until > Date.now() ? choice.icon : '';
+        await window.Capacitor.Plugins.SeasonalIcon.apply({ ramadan, icon });
     } else {
         const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
         if (icon) icon.href = 'assets/favicon/' + (ramadan ? 'ramadan.svg' : 'favicon.svg');

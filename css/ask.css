@@ -1,0 +1,52 @@
+#topic-ask .ask {
+    padding: clamp(16px, 4vw, 26px);
+    text-align: start;
+    font: 16px/1.6 Inter, system-ui, sans-serif;
+    color: var(--ui-text);
+    overflow-wrap: anywhere;
+}
+#topic-ask .ask :is(p, summary, label, h2, small, span) { color: inherit; }
+.ask p { margin: 10px 0 14px; }
+.ask h2 { margin: 24px 0 10px; font-size: 19px; }
+.ask label, .ask summary { font-weight: 600; }
+.ask summary { cursor: pointer; padding: 13px 0; }
+.ask details { border-top: 1px solid var(--ui-border); }
+.ask details[open] { padding-bottom: 16px; }
+.ask details p { margin-top: 0; }
+.ask section { margin-block: 18px; scroll-margin-top: 24px; }
+.ask section > p { border-inline-start: 3px solid var(--ui-accent); padding-inline-start: 12px; }
+.ask section small { display: block; margin-bottom: 6px; }
+#askCount, #askPrivacy, .ask small, .ask [role=status] { font-size: 14px; }
+.ask-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+#topic-ask .ask :is(textarea, select, button) {
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    padding: 10px 13px;
+    font: inherit;
+    min-height: 44px;
+    color: inherit;
+    cursor: pointer;
+}
+#topic-ask .ask :is(textarea, select) {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    color: #17291e;
+    background: #f3f6f1 !important;
+}
+#topic-ask .ask textarea { cursor: text; resize: vertical; }
+#topic-ask .ask textarea::placeholder { color: #52635a; }
+#topic-ask .ask button { font-weight: 600; font-size: 15px; }
+#topic-ask .ask details button { margin: 12px 10px 0 0; }
+#topic-ask .ask a { color: var(--ui-accent); font-size: 15px; text-underline-offset: 3px; }
+#topic-ask #askSubmit { background: var(--ui-accent) !important; color: var(--ui-accent-ink); }
+#topic-ask #askSubmit:disabled { opacity: .75; cursor: wait; }
+body:not(.light-mode, .simple-mode, .kids-mode) #topic-ask .ask :is(textarea, select) {
+    background: #102719 !important;
+    color: #fff;
+    border-color: #83988b;
+    color-scheme: dark;
+}
+body:not(.light-mode, .simple-mode, .kids-mode) #topic-ask .ask textarea::placeholder { color: #bbc7bf; }
+body.kids-mode #topic-ask .ask a { color: #075867; }
+body.kids-mode #topic-ask #askSubmit { background: #075867 !important; color: white; }
