@@ -16,6 +16,35 @@ if (IS_NATIVE_APP) {
     if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');
 }
 
+// A computer: the main pointer is a mouse or trackpad. Phones and tablets are not, even
+// with a mouse connected. Computers have no compass, so the Qibla links are hidden there.
+const IS_COMPUTER = !IS_NATIVE_APP && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (IS_COMPUTER) document.documentElement.classList.add('is-computer');
+
+// Website addresses without ".html": nimazi.com/guide instead of /guide.html.
+// Only on nimazi.com, where GitHub Pages serves both. The store apps and a local
+// copy need the real file names, so links in the code keep their ".html".
+(function cleanPageUrls() {
+    if (IS_NATIVE_APP || !['nimazi.com', 'www.nimazi.com'].includes(location.hostname)) return;
+    const clean = path => path.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+
+    // Opened from an old link, a bookmark or a notification
+    if (location.pathname.endsWith('.html')) {
+        history.replaceState(history.state, '', clean(location.pathname) + location.search + location.hash);
+    }
+
+    const cleanLink = a => {
+        if (a && a.origin === location.origin && a.pathname.endsWith('.html')) {
+            a.href = clean(a.pathname) + a.search + a.hash;
+        }
+    };
+    document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a[href]').forEach(cleanLink));
+    // Links that scripts add later, just before they are used
+    ['pointerover', 'focusin', 'click', 'auxclick'].forEach(type => {
+        document.addEventListener(type, e => cleanLink(e.target.closest?.('a[href]')), true);
+    });
+})();
+
 // Page transitions: slide forward or back depending on where the new tab sits
 // relative to the one we came from (Prayer, Guide, Quran, Tasbih, Settings;
 // pages opened from the Guide count as one step past it). See css "PAGE TRANSITIONS".

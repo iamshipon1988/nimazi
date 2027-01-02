@@ -103,6 +103,7 @@ The prayer cache in `app.js` stores the parameters it was built with (`calc`) an
 
 ## Tasbih and Prayer Log
 
+- **Page addresses:** write links with `.html` (`guide.html#wudu`). On nimazi.com, `cleanPageUrls` in `js/theme.js` shows them without it; the store apps and local copies need the real file names.
 - **Tasbih** (`tasbih.html`, `js/tasbih.js`): *After Prayer* follows the sequence taught in the Guide (Sahih Muslim): 33/33/33, then the tahlil to complete 100. The count is saved in `localStorage` under `nimazi_tasbih`.
 - **Prayer log:** storage and the log screen are in `js/prayerlog.js`, which loads on the Prayer screen and in the Guide. Ticks happen in `app.js`, on the list or with "Mark as prayed" in the prayer pop-up, and both use `prayerTickable()`. A prayer can be ticked once its time has started, or on any earlier day. The log screen is `guide.html#log`. Data stays on the device, in `localStorage` `nimazi_prayer_log` as `{ "YYYY-MM-DD": { Fajr: 1, … } }`, pruned after about 400 days.
 

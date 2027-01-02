@@ -27,7 +27,7 @@ function loadTheme(native, settings = {}) {
         },
         document: {
             addEventListener: listen,
-            documentElement: { classList, style: {} },
+            documentElement: { classList: { add() {} }, style: {} },
             body: { classList },
             querySelector: selector => selector.startsWith('link') ? favicon : null,
         },
